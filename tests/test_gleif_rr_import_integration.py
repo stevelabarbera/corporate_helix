@@ -56,6 +56,17 @@ class GLEIFRRImporterIntegration(unittest.TestCase):
                 capture_output=True, text=True, check=False,
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
+            audit_proc = subprocess.run(
+                [sys.executable, str(ROOT / "code" / "audit_gleif_rr_source_fidelity.py"),
+                 "--zip", str(source), "--db", str(target), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(audit_proc.returncode, 0,
+                             audit_proc.stdout + audit_proc.stderr)
+            report = json.loads(audit_proc.stdout)
+            self.assertTrue(report["passed"])
+            self.assertEqual(report["counts"]["source_periods"], 3)
+            self.assertEqual(report["counts"]["matched_periods"], 3)
             with sqlite3.connect(target) as con:
                 con.row_factory = sqlite3.Row
                 rows = con.execute("SELECT * FROM relationships").fetchall()
