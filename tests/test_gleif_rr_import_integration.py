@@ -16,6 +16,31 @@ SCRIPT = ROOT / "code" / "build_gleif_rr_index.py"
 
 
 class GLEIFRRImporterIntegration(unittest.TestCase):
+    def test_audit_reader_ignores_nonrecord_metadata_marker(self):
+        from importlib.util import module_from_spec, spec_from_file_location
+        spec = spec_from_file_location(
+            "gleif_fidelity_audit", ROOT / "code" / "audit_gleif_rr_source_fidelity.py"
+        )
+        module = module_from_spec(spec)
+        spec.loader.exec_module(module)
+        # A marker in metadata must not open a relationship wrapper.
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "marker.zip"
+            with zipfile.ZipFile(source, "w", zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr("source.json", """{
+  "metadata": {
+    "field": "RelationshipRecord"
+  },
+  "RelationshipRecord": {
+    "Relationship": {"RelationshipType": "UNKNOWN"},
+    "text": "braces inside a string: { }"
+  },
+  "footer": {"example": "RelationshipRecord"}
+}""")
+            result = list(module.source_records(source))
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0]["text"], "braces inside a string: { }")
+
     def test_build_preserves_all_periods_and_raw_record(self):
         record = {
             "RelationshipRecord": {
