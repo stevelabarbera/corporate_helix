@@ -24,38 +24,44 @@ def scalar(value):
 
 
 def source_records(path):
-    """Walk source ZIP line by line with an independent string-aware JSON brace scanner.
+    """Read each RelationshipRecord object independently of surrounding JSON.
 
-    The Golden Copy layout places RelationshipRecord within its own wrapper
-    object. Unlike the importer, count braces only outside JSON strings.
+    Golden Copy can put the final record's closing brace and top-level
+    closing delimiters on the same line. Stop at the matching object brace,
+    not when the line's net brace count reaches zero. JSON string braces
+    are ignored.
     """
+    opener = re.compile(r'^\s*"RelationshipRecord"\s*:\s*\{')
     with zipfile.ZipFile(path) as archive:
         files = [n for n in archive.namelist() if not n.endswith("/")]
         if len(files) != 1:
             raise ValueError(f"Expected one data file in ZIP, found {len(files)}")
         with archive.open(files[0]) as stream:
-            active = False
             depth = 0
             quoted = False
             escaped = False
             buffer = []
+            active = False
             start_line = None
+            line_number = 0
             for line_number, binary in enumerate(stream, 1):
                 line = binary.decode("utf-8")
                 if not active:
-                    # The Golden Copy may also mention this literal inside
-                    # header/footer metadata. Only a record *property* with
-                    # an object value starts a source relationship.
-                    if not re.match(r'^\s*"RelationshipRecord"\s*:\s*\{', line):
+                    match = opener.match(line)
+                    if not match:
                         continue
-                    start_line = line_number
                     active = True
-                    # The source has one object wrapper per record.
-                    buffer = ["{\n"]
-                    depth = 1
+                    start_line = line_number
+                    depth = 0
                     quoted = escaped = False
-                buffer.append(line)
-                for char in line:
+                    buffer = []
+                    segment = line[match.end() - 1:]
+                else:
+                    segment = line
+
+                # Each record value starts at an opening '{'. Capture its
+                # exact JSON bytes; ignore wrapper delimiters after '}'.
+                for index, char in enumerate(segment):
                     if escaped:
                         escaped = False
                     elif quoted and char == "\\":
@@ -67,13 +73,17 @@ def source_records(path):
                             depth += 1
                         elif char == "}":
                             depth -= 1
-                if depth == 0:
-                    parsed = json.loads("".join(buffer).rstrip().rstrip(","))
-                    if not isinstance(parsed, dict) or "RelationshipRecord" not in parsed:
-                        raise ValueError("Malformed RelationshipRecord wrapper")
-                    yield parsed["RelationshipRecord"]
-                    buffer = []
-                    active = False
+                    if depth == 0:
+                        buffer.append(segment[:index + 1])
+                        result = json.loads("".join(buffer))
+                        if not isinstance(result, dict):
+                            raise ValueError("RelationshipRecord value is not an object")
+                        yield result
+                        active = False
+                        buffer = []
+                        break
+                else:
+                    buffer.append(segment)
             if active:
                 raise ValueError(
                     "Truncated GLEIF relationship source record "
