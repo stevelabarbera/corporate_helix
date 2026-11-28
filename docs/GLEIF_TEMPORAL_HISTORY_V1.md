@@ -37,3 +37,19 @@ python3 -m unittest discover -s tests -p 'test_ma_bidirectional.py' -v
 2. Add immutable multi-snapshot first/last-seen observation history, rather than treating rebuild metadata as historical truth.
 3. Migrate the alternative `code/providers/gleif.py` parser and the root resolver to shared period-aware assessment, after checking baseline root resolution regression risk.
 4. Quantify conflicts, stale periods and missing fields across the full dataset; calibrate recency instead of relying on a provisional fixed heuristic.
+
+
+## Source-to-index fidelity gate (read-only)
+
+Run the independent auditor against the same ZIP used to build v2:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_gleif_rr_import_integration.py' -v
+python3 code/audit_gleif_rr_source_fidelity.py \\
+  --zip "../Gleif_Golden_Copies/20260817-0800-gleif-goldencopy-rr-golden-copy.json.zip" \\
+  --db "data/processed/gleif_rr_history_v2.sqlite"
+```
+
+The auditor uses its own ZIP iterator and source-period extraction, compares semantic raw JSON, checks each period's source ordinal/type/start/end and raw JSON, and reports duplicate source composite keys, database row counts, source/support/period counts, and the number of supported records without periods. A source key collision makes the audit fail closed because the current unique index cannot represent multiple independent source observations under one key.
+
+This is an I/O-intensive read-only scan of the full source ZIP; it does not modify either the original or v2 database. Do not switch consumers to the v2 index until the report has been reviewed.
