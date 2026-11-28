@@ -41,6 +41,36 @@ class GLEIFRRImporterIntegration(unittest.TestCase):
             self.assertEqual(len(result), 1)
             self.assertEqual(result[0]["text"], "braces inside a string: { }")
 
+    def test_audit_reader_last_record_closes_on_top_level_line(self):
+        """The real Golden Copy ends its last object with '}]}', not a bare '}'."""
+        from importlib.util import module_from_spec, spec_from_file_location
+        spec = spec_from_file_location(
+            "gleif_fidelity_audit", ROOT / "code" / "audit_gleif_rr_source_fidelity.py"
+        )
+        module = module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "last-record.zip"
+            with zipfile.ZipFile(source, "w", zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr("source.json", """{
+"RelationshipRecords": [{
+  "RelationshipRecord": {
+    "Relationship": {"RelationshipType": "FIRST"},
+    "text": "escaped quote: \\" and brace }"
+  }
+}, {
+  "RelationshipRecord": {
+    "Relationship": {"RelationshipType": "LAST"},
+    "text": "string with { and }"
+  }]}
+""")
+            records = list(module.source_records(source))
+            self.assertEqual(len(records), 2)
+            self.assertEqual(
+                [r["Relationship"]["RelationshipType"] for r in records],
+                ["FIRST", "LAST"]
+            )
+
     def test_build_preserves_all_periods_and_raw_record(self):
         record = {
             "RelationshipRecord": {
