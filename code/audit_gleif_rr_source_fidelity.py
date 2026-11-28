@@ -46,7 +46,7 @@ def source_records(path):
                     # The Golden Copy may also mention this literal inside
                     # header/footer metadata. Only a record *property* with
                     # an object value starts a source relationship.
-                    if not re.match(r'^\\s*"RelationshipRecord"\\s*:\\s*\\{', line):
+                    if not re.match(r'^\s*"RelationshipRecord"\s*:\s*\{', line):
                         continue
                     start_line = line_number
                     active = True
