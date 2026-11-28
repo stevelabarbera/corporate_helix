@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 import sqlite3
 import sys
@@ -38,11 +39,16 @@ def source_records(path):
             quoted = False
             escaped = False
             buffer = []
-            for binary in stream:
+            start_line = None
+            for line_number, binary in enumerate(stream, 1):
                 line = binary.decode("utf-8")
                 if not active:
-                    if '"RelationshipRecord"' not in line:
+                    # The Golden Copy may also mention this literal inside
+                    # header/footer metadata. Only a record *property* with
+                    # an object value starts a source relationship.
+                    if not re.match(r'^\\s*"RelationshipRecord"\\s*:\\s*\\{', line):
                         continue
+                    start_line = line_number
                     active = True
                     # The source has one object wrapper per record.
                     buffer = ["{\n"]
@@ -69,7 +75,12 @@ def source_records(path):
                     buffer = []
                     active = False
             if active:
-                raise ValueError("Truncated GLEIF relationship source record")
+                raise ValueError(
+                    "Truncated GLEIF relationship source record "
+                    f"(start_line={start_line}, eof_line={line_number}, "
+                    f"depth={depth}, quoted={quoted}, "
+                    f"tail={''.join(buffer[-3:])[-300:]!r})"
+                )
 
 
 def expected_periods(rel):
