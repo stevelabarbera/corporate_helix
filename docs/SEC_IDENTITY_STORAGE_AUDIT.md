@@ -66,3 +66,30 @@ python3 -m unittest discover -s tests -p 'test_ma_cross_source_integration.py' -
 The example URL must match the actual downloaded official source; the tool does not independently verify the content against SEC, so import provenance is a declared URL + source hash rather than cryptographic SEC attestation. Historical aliases are **observations in SEC filings**, not established legal effective dates. Index rows may include natural persons and non-corporate filers: company-type classification is a later task.
 
 **Outstanding:** automated, SEC-compliant downloader, daily refresh state/repair, quarterly reconciliation, better provenance for corrections of existing accession records, and avoid per-query ticker JSON fetch where a sufficiently fresh local index is available. The broad M&A benchmarks remain deferred.
+
+
+## Daily SEC refresh coordinator — implemented code, pending local test gate
+
+`code/refresh_sec_identity_index.py` retrieves the SEC's daily **master** index for a bounded date range, reuses `build_sec_identity_index.import_index`, and emits JSON results. It requires a descriptive, identifiable `--user-agent` containing a contact email; supports only completed dates; skips weekends; limits runs to 31 weekdays by default; paces downloads. HTTP 404 is a **retryable absence**, not success. HTTP 403/429 and network errors stop the run.
+
+Example manual nightly catch-up (dates here are illustrative; use the most recent completed workdays):
+
+```bash
+python3 code/refresh_sec_identity_index.py \
+  --start 2026-11-23 --end 2026-11-27 \
+  --user-agent "Corporate Helix research team contact@example.org" \
+  --db data/processed/sec_identity.sqlite \
+  --cache-dir data/raw/sec_daily_index
+```
+
+Use **your real contact email** in the user agent; the above is a placeholder. Exit code 2 means gaps or revisions requiring review, and the JSON indicates which dates. Re-run a past date window to recover missed days, including dates previously unavailable because of publication delay; holidays may legitimately remain 404. A source URL whose downloaded content SHA-256 differs from a previously imported SHA is cached and marked `SOURCE_REVISED_REVIEW_REQUIRED` without altering the existing SQLite snapshot. That is *detection and quarantine*, **not yet automatic source-revision reconciliation**.
+
+```bash
+python3 -m unittest discover -s tests -p 'test_sec_identity_refresh.py' -v
+python3 -m unittest discover -s tests -p 'test_sec_identity_index.py' -v
+python3 -m unittest discover -s tests -p 'test_sec_identity_bridge.py' -v
+python3 -m unittest discover -s tests -p 'test_ma_bidirectional.py' -v
+python3 -m unittest discover -s tests -p 'test_ma_cross_source_integration.py' -v
+```
+
+A system cron/launchd job and an automated cursor/holiday-aware lookback policy **are not yet configured**. For now, a caller specifies the desired date window; the importer is idempotent when it sees a previously processed index. Do not claim unattended scheduled operation yet. A historical backfill should import quarterly/full `master.idx` snapshots first, then use daily files for incremental refresh. Only discover relevant SEC CIK candidates; never auto-promote an LEI↔CIK association from a name match.
