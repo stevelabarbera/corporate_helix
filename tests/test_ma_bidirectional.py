@@ -190,6 +190,80 @@ class ReverseDiscoveryTests(unittest.TestCase):
         self.assertEqual(calls, ["Z Recent Company"])
         self.assertEqual(report["leads"][0]["research_priority"], 1)
 
+    def test_temporal_support_prioritizes_current_over_stale_snapshot(self):
+        # Legacy snapshot eligibility alone must not override a complete
+        # temporal assessment that says the relationship is historical.
+        historical = edge("A Former Subsidiary", "LEI-OLD")
+        historical.evidence[0]["eligible_by_current_snapshot_as_of"] = True
+        historical.evidence[0]["temporal_assessment"] = {
+            "classification": "HISTORICAL_ONLY",
+            "reasons": ["EXPLICIT_RELATIONSHIP_PERIOD_ENDED"],
+            "as_of_date": "2026-11-26",
+        }
+        current = edge("Z Current Subsidiary", "LEI-NEW")
+        current.evidence[0]["eligible_by_current_snapshot_as_of"] = False
+        current.evidence[0]["temporal_assessment"] = {
+            "classification": "CURRENT_SUPPORTED",
+            "reasons": [], "as_of_date": "2026-11-26",
+        }
+        probed = []
+        report = investigate_l2_leads(
+            seed=seed(), facts=[historical, current],
+            edgar_provider=lambda p, n: probed.append(p.value) or [],
+            max_probes=1,
+        )
+        self.assertEqual(probed, ["Z Current Subsidiary"])
+        self.assertEqual(report["leads"][0]["temporal_classification"], "CURRENT_SUPPORTED")
+        old = next(lead for lead in report["leads"]
+                   if lead["related_lei"] == "LEI-OLD")
+        self.assertEqual(old["temporal_classification"], "HISTORICAL_ONLY")
+        self.assertIn("EXPLICIT_RELATIONSHIP_PERIOD_ENDED", old["temporal_reasons"])
+        self.assertFalse(old["current_ownership_proven"])
+        self.assertFalse(old["asm_scope_authorized"])
+        self.assertEqual(report["leads_found"], 2)
+
+    def test_historical_lead_still_eligible_for_historical_sec_research(self):
+        old = edge("Former Subsidiary", "LEI-OLD")
+        old.evidence[0]["temporal_assessment"] = {
+            "classification": "HISTORICAL_ONLY", "reasons": [],
+            "as_of_date": "2026-11-26",
+        }
+        probed = []
+        report = investigate_l2_leads(
+            seed=seed(), facts=[old],
+            edgar_provider=lambda p, n: probed.append(p.value) or [],
+            max_probes=1,
+        )
+        self.assertEqual(probed, ["Former Subsidiary"])
+        self.assertEqual(report["leads_probed"], 1)
+        self.assertEqual(report["leads"][0]["temporal_classification"], "HISTORICAL_ONLY")
+        self.assertFalse(report["leads"][0]["asm_scope_authorized"])
+
+    def test_duplicate_edges_aggregate_temporal_warning_without_scope_promotion(self):
+        direct = edge("Monsanto Company", "LEI-MONSANTO",
+                      rel="IS_DIRECTLY_CONSOLIDATED_BY")
+        ultimate = edge("Monsanto Company", "LEI-MONSANTO")
+        direct.evidence[0]["temporal_assessment"] = {
+            "classification": "CURRENT_UNRESOLVED",
+            "reasons": ["NO_RECENT_ACCOUNTING_SUPPORT"],
+            "as_of_date": "2026-11-26",
+        }
+        ultimate.evidence[0]["temporal_assessment"] = {
+            "classification": "HISTORICAL_ONLY",
+            "reasons": ["EXPLICIT_RELATIONSHIP_PERIOD_ENDED"],
+            "as_of_date": "2026-11-26",
+        }
+        report = investigate_l2_leads(
+            seed=seed(), facts=[direct, ultimate],
+            edgar_provider=lambda p, n: [], max_probes=0,
+        )
+        self.assertEqual(report["leads_found"], 1)
+        lead = report["leads"][0]
+        self.assertEqual(lead["temporal_classification"], "CURRENT_UNRESOLVED")
+        self.assertEqual(len(lead["temporal_classifications"]), 2)
+        self.assertEqual(len(lead["temporal_reasons"]), 2)
+        self.assertFalse(lead["asm_scope_authorized"])
+
     def test_probe_exception_reports_stage_and_does_not_promote(self):
         def failed(p, n):
             p.metadata["sec_probe"] = {
