@@ -101,7 +101,7 @@ class SecIndexTests(unittest.TestCase):
         valid = row(1234567, "Valid Registrant", "8-K", "2026-02-01",
                     "0001234567-26-000001")
         invalid = ("2345678|Wrong Filing Path|8-K|2026-02-01|"
-                   "edgar/data/1234567/0001234567-26-000002.txt\\n")
+                   "edgar/data/1234567/0001234567-26-000002.txt\n")
         self.write(valid + invalid)
         with self.assertRaisesRegex(ValueError, "CIK/path mismatch"):
             import_index(str(self.path), str(self.index), URL)
