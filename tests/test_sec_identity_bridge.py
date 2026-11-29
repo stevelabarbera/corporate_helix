@@ -69,6 +69,86 @@ class IdentityBridgeTests(unittest.TestCase):
         self.assertEqual(result["status"], "NO_SEC_IDENTITY")
         self.assertIsNone(result["cik"])
 
+    def registrant_csv(self, rows):
+        temp = tempfile.TemporaryDirectory()
+        path = Path(temp.name) / "registrants.csv"
+        with path.open("w", newline="", encoding="utf-8") as fp:
+            out = csv.DictWriter(fp, fieldnames=["cik", "name", "source_url"])
+            out.writeheader()
+            out.writerows(rows)
+        self.addCleanup(temp.cleanup)
+        return str(path)
+
+    def test_unlisted_foreign_registrant_candidate_is_not_lei_verified(self):
+        path = self.registrant_csv([{
+            "cik": "1234567", "name": "Example Foreign AG",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1234567/",
+        }])
+        result = resolve_sec_identity(
+            "Example Foreign AG", "EXAMPLE-LEI", "Agent",
+            registrant_index_path=path, ticker_lookup=lambda n, a: None,
+        )
+        self.assertEqual(result["status"], "REGISTRANT_NAME_CANDIDATE")
+        self.assertEqual(result["cik"], "0001234567")
+        self.assertFalse(result["identity_verified_lei_cik"])
+        self.assertEqual(result["identity_method"], "SEC_REGISTRANT_INDEX_EXACT_NAME")
+
+    def test_registrant_ambiguity_fails_closed(self):
+        path = self.registrant_csv([
+            {"cik": "1234567", "name": "Example Foreign AG",
+             "source_url": "https://www.sec.gov/Archives/edgar/data/1234567/"},
+            {"cik": "2345678", "name": "Example Foreign AG",
+             "source_url": "https://www.sec.gov/Archives/edgar/data/2345678/"},
+        ])
+        result = resolve_sec_identity(
+            "Example Foreign AG", "EXAMPLE-LEI", "Agent",
+            registrant_index_path=path, ticker_lookup=lambda n, a: None,
+        )
+        self.assertEqual(result["status"], "AMBIGUOUS_SEC_REGISTRANT")
+        self.assertIsNone(result["cik"])
+        self.assertEqual(len(result["candidates"]), 2)
+
+    def test_registrant_and_ticker_conflict_fails_closed(self):
+        path = self.registrant_csv([{
+            "cik": "1234567", "name": "Example Foreign AG",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1234567/",
+        }])
+        result = resolve_sec_identity(
+            "Example Foreign AG", "EXAMPLE-LEI", "Agent",
+            registrant_index_path=path, ticker_lookup=lambda n, a: "2345678",
+        )
+        self.assertEqual(result["status"], "AMBIGUOUS_SEC_REGISTRANT")
+        self.assertIsNone(result["cik"])
+
+    def test_verified_crosswalk_precedes_registrant_conflicts(self):
+        crosswalk = self.write_csv([{
+            "lei": "EXAMPLE", "cik": "1234567",
+            "verification_status": "VERIFIED",
+            "evidence_url": "https://www.sec.gov/Archives/edgar/data/1234567/",
+        }])
+        path = self.registrant_csv([{
+            "cik": "2345678", "name": "Example Foreign AG",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2345678/",
+        }])
+        result = resolve_sec_identity(
+            "Example Foreign AG", "EXAMPLE", "Agent",
+            crosswalk_path=crosswalk, registrant_index_path=path,
+            ticker_lookup=lambda n, a: None,
+        )
+        self.assertEqual(result["status"], "VERIFIED_CROSSWALK")
+        self.assertEqual(result["cik"], "0001234567")
+
+    def test_invalid_registrant_source_not_accepted(self):
+        path = self.registrant_csv([{
+            "cik": "1234567", "name": "Example Foreign AG",
+            "source_url": "https://example.com/not-sec",
+        }])
+        result = resolve_sec_identity(
+            "Example Foreign AG", None, "Agent",
+            registrant_index_path=path, ticker_lookup=lambda n, a: None,
+        )
+        self.assertEqual(result["status"], "NO_SEC_IDENTITY")
+
     def test_malformed_cik_rejected(self):
         for value in ["LEI-ABC", "0", "12345678901", "1a2"]:
             self.assertIsNone(normalize_cik(value))
