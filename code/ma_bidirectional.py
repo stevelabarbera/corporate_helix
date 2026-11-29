@@ -161,6 +161,9 @@ def investigate_l2_leads(
             "relationship_dates": [],
             "registration_statuses": [],
             "eligible_by_current_snapshot": [],
+            "temporal_classifications": [],
+            "temporal_reasons": [],
+            "temporal_as_of_dates": [],
             "decision": "NOT_PROBED",
             "sec_events": [],
             "parent_sec_events": [],
@@ -174,10 +177,40 @@ def investigate_l2_leads(
             lead["registration_statuses"].append(ev["registration_status"])
         if "eligible_by_current_snapshot_as_of" in ev:
             lead["eligible_by_current_snapshot"].append(bool(ev["eligible_by_current_snapshot_as_of"]))
+        temporal = ev.get("temporal_assessment")
+        if isinstance(temporal, dict):
+            classification = temporal.get("classification")
+            if classification in ("CURRENT_SUPPORTED", "CURRENT_UNRESOLVED", "HISTORICAL_ONLY"):
+                lead["temporal_classifications"].append(classification)
+            lead["temporal_reasons"].extend(temporal.get("reasons") or [])
+            if temporal.get("as_of_date"):
+                lead["temporal_as_of_dates"].append(temporal["as_of_date"])
 
+    # A historical relationship can be valuable for discovering a historical
+    # SEC transaction, but is never evidence of current corporate control.
+    for lead in leads.values():
+        classes = lead["temporal_classifications"]
+        lead["temporal_classification"] = (
+            "CURRENT_SUPPORTED" if "CURRENT_SUPPORTED" in classes
+            else "CURRENT_UNRESOLVED" if "CURRENT_UNRESOLVED" in classes
+            else "HISTORICAL_ONLY" if classes and set(classes) == {"HISTORICAL_ONLY"}
+            else "NOT_ASSESSED"
+        )
+        lead["temporal_reasons"] = sorted(set(lead["temporal_reasons"]))
+        lead["temporal_as_of_dates"] = sorted(set(lead["temporal_as_of_dates"]))
+        lead["current_ownership_proven"] = False
+        lead["asm_scope_authorized"] = False
+
+    temporal_rank = {
+        "CURRENT_SUPPORTED": 0,
+        "CURRENT_UNRESOLVED": 1,
+        "NOT_ASSESSED": 2,
+        "HISTORICAL_ONLY": 3,
+    }
     # Deterministic research priority, not acquisition-date inference.
     ranked = sorted(leads.values(), key=lambda x: (
         0 if x["direction"] == "SEED_IS_CHILD" else 1,
+        temporal_rank[x["temporal_classification"]],
         0 if any(x["eligible_by_current_snapshot"]) else 1,
         0 if "PUBLISHED" in x["registration_statuses"] else 1,
         -max((int(d[:4]) for d in x["relationship_dates"] if d[:4].isdigit()), default=0),
@@ -207,7 +240,7 @@ def investigate_l2_leads(
         )
     for idx, lead in enumerate(ranked, 1):
         lead["research_priority"] = idx
-        lead["priority_basis"] = "DIRECT_PARENT_FIRST_THEN_CURRENT_ELIGIBILITY_REGISTRATION_RECENCY"
+        lead["priority_basis"] = "DIRECT_PARENT_FIRST_THEN_TEMPORAL_SUPPORT_ELIGIBILITY_REGISTRATION_RECENCY"
     attempted = ranked[:max_probes]
     for lead in attempted:
         probe = HelixFact(
@@ -270,5 +303,7 @@ def investigate_l2_leads(
             "parent_side_sec_evidence_is_review_only": True,
             "seed_filing_evidence_is_review_only": True,
             "indirect_family_edges_excluded": True,
+            "temporal_support_is_not_ownership_proof": True,
+            "historical_leads_remain_researchable": True,
         },
     }
