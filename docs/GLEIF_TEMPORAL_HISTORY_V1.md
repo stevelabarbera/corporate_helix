@@ -75,3 +75,25 @@ python3 -m unittest discover -s tests -p 'test_gleif_temporal.py' -v
 ```
 
 Next: verify the full real-data CLI with `--rr-index data/processed/gleif_rr_history_v2.sqlite` explicitly and bounded `--gleif-sec-probes`, inspect weak/missing SEC CIK coverage; audit other graph consumers for alternate eligibility logic before changing default indices or expanding evaluation.
+
+
+## SEC registrant discovery beyond tickers — initial integration slice (2026-11-29)
+
+The SEC's `company_tickers.json` lookup is useful but not exhaustive for historical/foreign/unlisted registrants. We introduced **optional, explicitly sourced** CSV candidate discovery without changing the verified LEI↔CIK authority boundary.
+
+- `code/sec_identity_bridge.py:discover_registrant_candidates` matches normalized **whole** registrant names to `cik,name,source_url` CSV rows. The `source_url` must point to a `https://www.sec.gov/` page; the provided URL is provenance only, **not independent validation of row contents**. Source rows must be curated from SEC records before use.
+- A single match becomes `REGISTRANT_NAME_CANDIDATE` for bounded SEC investigation; `identity_verified_lei_cik=False`. Conflicting CIKs, including conflicts against SEC ticker lookup, become `AMBIGUOUS_SEC_REGISTRANT`, no selected CIK.
+- Independently audited `VERIFIED_CROSSWALK` remains highest authority. **A name match is never a verified LEI→CIK mapping**, and a non-filing entity should not be assigned a CIK by inference.
+- `code/run_company_ma_expansion.py` accepts `--sec-registrant-index path/to/registrants.csv`, and records method, source, ambiguity/coverage diagnostics on each SEC probe. Omitted flag preserves prior ticker/crosswalk behavior.
+- This is *not yet automated comprehensive SEC registrant enumeration*. A curated SEC-derived CSV is required for cases outside `company_tickers.json`; do not claim this resolves Bayer until the source identifies an actual eligible SEC filer.
+
+Test:
+
+```bash
+git pull --ff-only
+python3 -m unittest discover -s tests -p 'test_sec_identity_bridge.py' -v
+python3 -m unittest discover -s tests -p 'test_ma_bidirectional.py' -v
+python3 -m unittest discover -s tests -p 'test_ma_cross_source_integration.py' -v
+```
+
+Follow-up: build an official SEC registrant index ingestion job with verifiable source metadata, and verify whether Bayer AG has a direct eligible SEC filing CIK; otherwise pivot to buyer/counterparty-side SEC research. Keep M&A saturation benchmarks deferred until integration complete.
