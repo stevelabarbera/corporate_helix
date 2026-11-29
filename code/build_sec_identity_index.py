@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Import SEC EDGAR master.idx filing records into a local, auditable SQLite index.
+
+This is an OFFLINE index importer: download the official SEC master.idx first.
+SEC company.idx contains the same filing records but is fixed-width; master.idx
+is pipe delimited and avoids truncating historically long registrant names.
+Filing-index name observations are NOT proof of legal name effective periods or
+of an LEI-to-CIK association.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import re
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+from providers.edgar_resolver import identity_key
+
+SEC_ARCHIVES = "https://www.sec.gov/Archives/"
+_PATH_RE = re.compile(r"^edgar/data/(\\d+)/([0-9]{10}-[0-9]{2}-[0-9]{6})\\.txt$")
+_DATE_RE = re.compile(r"^\\d{4}-\\d{2}-\\d{2}$")
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS sec_entities(
+    cik TEXT PRIMARY KEY,
+    most_recent_observed_name TEXT NOT NULL,
+    latest_filing_date TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sec_names(
+    cik TEXT NOT NULL,
+    observed_name TEXT NOT NULL,
+    normalized_name TEXT NOT NULL,
+    first_filing_date TEXT NOT NULL,
+    last_filing_date TEXT NOT NULL,
+    PRIMARY KEY (cik, observed_name),
+    FOREIGN KEY(cik) REFERENCES sec_entities(cik)
+);
+CREATE INDEX IF NOT EXISTS idx_sec_names_lookup ON sec_names(normalized_name);
+CREATE TABLE IF NOT EXISTS sec_filing_refs(
+    accession TEXT PRIMARY KEY,
+    cik TEXT NOT NULL,
+    observed_name TEXT NOT NULL,
+    form TEXT NOT NULL,
+    filing_date TEXT NOT NULL,
+    archive_path TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    source_index_url TEXT NOT NULL,
+    FOREIGN KEY(cik) REFERENCES sec_entities(cik)
+);
+CREATE INDEX IF NOT EXISTS idx_sec_filing_refs_cik_date ON sec_filing_refs(cik, filing_date);
+CREATE TABLE IF NOT EXISTS sec_import_runs(
+    source_sha256 TEXT PRIMARY KEY,
+    source_index_url TEXT NOT NULL,
+    imported_at TEXT NOT NULL,
+    record_count INTEGER NOT NULL,
+    new_filings INTEGER NOT NULL
+);
+"""
+
+
+def parse_master_idx(text: str):
+    """Yield validated filing rows; never silently skip malformed data rows."""
+    started = False
+    for number, line in enumerate(text.splitlines(), 1):
+        if not started:
+            if line.startswith("CIK|Company Name|Form Type|Date Filed|Filename"):
+                started = True
+            continue
+        if not line.strip() or set(line.strip()) == {"-"}:
+            continue
+        pieces = line.split("|")
+        if len(pieces) != 5:
+            raise ValueError(f"Malformed master.idx line {number}: expected five fields")
+        raw_cik, name, form, filing_date, filename = (p.strip() for p in pieces)
+        if not raw_cik.isdecimal() or not (1 <= int(raw_cik) <= 9999999999):
+            raise ValueError(f"Invalid CIK on line {number}")
+        cik = raw_cik.zfill(10)
+        match = _PATH_RE.fullmatch(filename)
+        if not match or int(match.group(1)) != int(cik):
+            raise ValueError(f"Invalid accession or CIK/path mismatch on line {number}")
+        if not _DATE_RE.fullmatch(filing_date):
+            raise ValueError(f"Invalid filing date on line {number}")
+        try:
+            datetime.strptime(filing_date, "%Y-%m-%d")
+        except ValueError as exc:
+            raise ValueError(f"Invalid calendar date on line {number}") from exc
+        if not name or not form or not identity_key(name):
+            raise ValueError(f"Missing name/form on line {number}")
+        yield {
+            "cik": cik, "name": name, "normalized": identity_key(name),
+            "form": form, "date": filing_date, "path": filename,
+            "accession": match.group(2),
+        }
+    if not started:
+        raise ValueError("Missing master.idx pipe-delimited header")
+
+
+def import_index(db_path: str, index_path: str, source_url: str) -> dict:
+    """Transactional and idempotent by source content hash AND accession."""
+    if not source_url.startswith("https://www.sec.gov/Archives/edgar/"):
+        raise ValueError("source_url must be an official SEC EDGAR archive index URL")
+    source_bytes = Path(index_path).read_bytes()
+    source_hash = hashlib.sha256(source_bytes).hexdigest()
+    records = list(parse_master_idx(source_bytes.decode("utf-8-sig", "replace")))
+    if not records:
+        raise ValueError("Empty SEC index; refusing to record success")
+    path = Path(db_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(path) as conn:
+        conn.execute("PRAGMA foreign_keys=ON")
+        conn.executescript(SCHEMA)
+        if conn.execute("SELECT 1 FROM sec_import_runs WHERE source_sha256=?", (source_hash,)).fetchone():
+            return {"status": "ALREADY_IMPORTED", "records": len(records), "new_filings": 0}
+        new_filings = 0
+        with conn:
+            for r in records:
+                existing = conn.execute("SELECT archive_path,cik FROM sec_filing_refs WHERE accession=?",
+                                        (r["accession"],)).fetchone()
+                if existing:
+                    if existing != (r["path"], r["cik"]):
+                        raise ValueError(f"Conflicting SEC filing accession: {r['accession']}")
+                    continue
+                conn.execute("""
+                    INSERT INTO sec_entities(cik,most_recent_observed_name,latest_filing_date)
+                    VALUES(?,?,?) ON CONFLICT(cik) DO UPDATE SET
+                    most_recent_observed_name=CASE WHEN excluded.latest_filing_date >
+                    sec_entities.latest_filing_date THEN excluded.most_recent_observed_name
+                    ELSE sec_entities.most_recent_observed_name END,
+                    latest_filing_date=MAX(sec_entities.latest_filing_date,excluded.latest_filing_date)
+                """, (r["cik"], r["name"], r["date"]))
+                conn.execute("""
+                    INSERT INTO sec_names(cik,observed_name,normalized_name,first_filing_date,last_filing_date)
+                    VALUES(?,?,?,?,?) ON CONFLICT(cik,observed_name) DO UPDATE SET
+                    first_filing_date=MIN(first_filing_date,excluded.first_filing_date),
+                    last_filing_date=MAX(last_filing_date,excluded.last_filing_date)
+                """, (r["cik"], r["name"], r["normalized"], r["date"], r["date"]))
+                conn.execute("""
+                    INSERT INTO sec_filing_refs(accession,cik,observed_name,form,filing_date,
+                                                 archive_path,source_url,source_index_url)
+                    VALUES(?,?,?,?,?,?,?,?)
+                """, (r["accession"],r["cik"],r["name"],r["form"],r["date"],
+                      r["path"], SEC_ARCHIVES+r["path"], source_url))
+                new_filings += 1
+            conn.execute("""
+                INSERT INTO sec_import_runs(source_sha256,source_index_url,imported_at,record_count,new_filings)
+                VALUES(?,?,?,?,?)
+            """, (source_hash,source_url,datetime.now(timezone.utc).isoformat(),len(records),new_filings))
+    return {"status":"IMPORTED","records":len(records),"new_filings":new_filings}
+
+
+def main() -> None:
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--index", required=True, help="Downloaded SEC master.idx file")
+    ap.add_argument("--source-url", required=True, help="Original official SEC archive URL")
+    ap.add_argument("--db", default="data/processed/sec_identity.sqlite")
+    args=ap.parse_args()
+    print(import_index(args.db,args.index,args.source_url))
+
+
+if __name__=="__main__":
+    main()
