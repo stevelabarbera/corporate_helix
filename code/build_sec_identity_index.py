@@ -19,8 +19,8 @@ from pathlib import Path
 from providers.edgar_resolver import identity_key
 
 SEC_ARCHIVES = "https://www.sec.gov/Archives/"
-_PATH_RE = re.compile(r"^edgar/data/(\\d+)/([0-9]{10}-[0-9]{2}-[0-9]{6})\\.txt$")
-_DATE_RE = re.compile(r"^\\d{4}-\\d{2}-\\d{2}$")
+_PATH_RE = re.compile(r"^edgar/data/(\d+)/([0-9]{10}-[0-9]{2}-[0-9]{6})\.txt$")
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sec_entities(
