@@ -32,6 +32,8 @@ def main() -> int:
     ap.add_argument("--lei-index", default="data/processed/gleif_lei.sqlite")
     ap.add_argument("--sec-cik-crosswalk", default=None,
                     help="Audited CSV: lei,cik,verification_status,evidence_url")
+    ap.add_argument("--sec-registrant-index", default=None,
+                    help="Optional SEC registrant-name CSV: cik,name,source_url (discovery-only)")
     ap.add_argument("--rr-index", default="data/processed/gleif_rr.sqlite")
     ap.add_argument("--max-iterations", type=int, default=10)
     ap.add_argument("--max-gleif-edges", type=int, default=150)
@@ -80,6 +82,7 @@ def main() -> int:
             resolved = resolve_sec_identity(
                 pivot.value, identifiers.get("lei"), agent,
                 crosswalk_path=args.sec_cik_crosswalk,
+                registrant_index_path=args.sec_registrant_index,
             )
             cik = resolved.get("cik")
             diagnostics.update({
@@ -88,6 +91,9 @@ def main() -> int:
                 "identity_verified_lei_cik": resolved.get("identity_verified_lei_cik", resolved["status"] == "VERIFIED_CROSSWALK"),
                 "crosswalk_status": resolved.get("crosswalk_status"),
                 "identity_evidence_url": resolved.get("identity_evidence_url"),
+                "registrant_index_status": resolved.get("registrant_index_status"),
+                "registrant_name": resolved.get("registrant_name"),
+                "identity_candidates": resolved.get("candidates"),
             })
         if not cik:
             return None
