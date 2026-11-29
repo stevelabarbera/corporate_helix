@@ -185,7 +185,9 @@ def resolve_sec_identity(
         return {
             "status": "REGISTRANT_NAME_CANDIDATE",
             "cik": candidate["cik"],
-            "identity_method": "SEC_REGISTRANT_INDEX_EXACT_NAME",
+            "identity_method": ("SEC_SQLITE_INDEX_EXACT_NAME"
+                                if candidate["source"] == "SEC_SQLITE_INDEX"
+                                else "SEC_REGISTRANT_INDEX_EXACT_NAME"),
             "identity_evidence_url": candidate["evidence_url"],
             "registrant_name": candidate["registrant_name"],
             "crosswalk_status": linked["status"],
@@ -198,6 +200,6 @@ def resolve_sec_identity(
         "cik": None, "identity_method": "SEC_NAME_DISCOVERY",
         "crosswalk_status": linked["status"],
         "registrant_index_status": registrants["status"],
-            "sec_index_status": sqlite_registrants["status"],
+        "sec_index_status": sqlite_registrants["status"],
         "identity_verified_lei_cik": False,
     }
