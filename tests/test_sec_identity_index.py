@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
 from build_sec_identity_index import import_index, parse_master_idx
+from sec_identity_bridge import resolve_sec_identity
 
 URL = "https://www.sec.gov/Archives/edgar/full-index/2026/QTR4/master.idx"
 HEADER = ("Description: Master Index of EDGAR Dissemination Feed\n"
@@ -67,6 +68,31 @@ class SecIndexTests(unittest.TestCase):
         with sqlite3.connect(self.path) as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM sec_entities").fetchone()[0], 2)
             self.assertEqual(db.execute("SELECT COUNT(*) FROM sec_names WHERE normalized_name='shared name'").fetchone()[0], 2)
+
+    def test_bridge_resolves_sqlite_candidate_without_lei_verification(self):
+        self.write(row(1234567, "Example Foreign AG", "20-F", "2026-02-01",
+                       "0001234567-26-000001"))
+        import_index(str(self.path), str(self.index), URL)
+        result = resolve_sec_identity("Example Foreign AG", "EXAMPLE-LEI", "Agent",
+                                      sec_index_db_path=str(self.path),
+                                      ticker_lookup=lambda n, a: None)
+        self.assertEqual(result["status"], "REGISTRANT_NAME_CANDIDATE")
+        self.assertEqual(result["identity_method"], "SEC_SQLITE_INDEX_EXACT_NAME")
+        self.assertEqual(result["cik"], "0001234567")
+        self.assertFalse(result["identity_verified_lei_cik"])
+
+    def test_bridge_ambiguous_sqlite_names_fail_closed(self):
+        self.write(row(1234567, "Same Name AG", "20-F", "2026-02-01",
+                       "0001234567-26-000001")+
+                   row(2345678, "Same Name AG", "20-F", "2026-02-02",
+                       "0002345678-26-000001"))
+        import_index(str(self.path), str(self.index), URL)
+        result = resolve_sec_identity("Same Name AG", None, "Agent",
+                                      sec_index_db_path=str(self.path),
+                                      ticker_lookup=lambda n, a: None)
+        self.assertEqual(result["status"], "AMBIGUOUS_SEC_REGISTRANT")
+        self.assertIsNone(result["cik"])
+        self.assertEqual(len(result["candidates"]), 2)
 
     def test_bad_record_rolls_back(self):
         self.write(row(1234567, "Valid Registrant", "8-K", "2026-02-01",
