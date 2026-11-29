@@ -53,3 +53,25 @@ python3 code/audit_gleif_rr_source_fidelity.py \\
 The auditor uses its own ZIP iterator and source-period extraction, compares semantic raw JSON, checks each period's source ordinal/type/start/end and raw JSON, and reports duplicate source composite keys, database row counts, source/support/period counts, and the number of supported records without periods. A source key collision makes the audit fail closed because the current unique index cannot represent multiple independent source observations under one key.
 
 This is an I/O-intensive read-only scan of the full source ZIP; it does not modify either the original or v2 database. Do not switch consumers to the v2 index until the report has been reviewed.
+
+
+## SEC–GLEIF integration: temporal propagation (2026-11-29)
+
+The source-to-index audit completed **PASS** for all 258,887 supported RR relationships and 591,239 typed period entries (three ZIP reader integration tests passed locally). The independent ZIP reader sees 484,559 total records versus 484,558 from the importer, a one-record *unsupported* final-wrapper discrepancy, which should be separately corrected before generalizing the scanner.
+
+The integration workstream is resumed; broad cohort and saturation benchmarks remain deferred. This slice:
+
+- `ma_bidirectional.py`: group direct/ultimate edge assessments per counterparty; expose classifications, reason codes and as-of dates; rank current-supported evidence before unresolved/legacy/historical evidence **within the same seed/relationship direction**. Do not suppress historical leads: SEC research may find past acquisitions and divestitures.
+- `ma_cross_source.py`: carry temporal classification and reasons into each SEC↔GLEIF evidence association and its summary link. Explicit `asm_scope_authorized=False`; a matching SEC parser candidate cannot upgrade GLEIF current-ownership certainty.
+- All cross-source associations and reverse SEC probe results remain REVIEW-only and non-pivot.
+
+Focused checks (not the deferred large-scale benchmarks):
+
+```bash
+git pull --ff-only
+python3 -m unittest discover -s tests -p 'test_ma_bidirectional.py' -v
+python3 -m unittest discover -s tests -p 'test_ma_cross_source_integration.py' -v
+python3 -m unittest discover -s tests -p 'test_gleif_temporal.py' -v
+```
+
+Next: verify the full real-data CLI with `--rr-index data/processed/gleif_rr_history_v2.sqlite` explicitly and bounded `--gleif-sec-probes`, inspect weak/missing SEC CIK coverage; audit other graph consumers for alternate eligibility logic before changing default indices or expanding evaluation.
