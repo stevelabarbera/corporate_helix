@@ -115,6 +115,22 @@ class CrossSourceTests(unittest.TestCase):
                   for edge in edges for ev in edge.evidence
                   if ev.get("type") == "SEC_GLEIF_CANDIDATE_ASSOCIATION"]
         self.assertEqual(set(stages), {"COMPLETION_CANDIDATE_REVIEW"})
+        # This legacy fixture has no registration status / full periods.
+        # Matching an SEC event must not upgrade its unresolved GLEIF edge.
+        self.assertTrue(all(
+            link["temporal_classification"] == "CURRENT_UNRESOLVED"
+            and not link["asm_scope_authorized"]
+            for link in audit["links"]
+        ))
+        associations = [
+            ev for edge in edges for ev in edge.evidence
+            if ev.get("type") == "SEC_GLEIF_CANDIDATE_ASSOCIATION"
+        ]
+        self.assertTrue(all(
+            ev["gleif_temporal_classification"] == "CURRENT_UNRESOLVED"
+            and not ev["asm_scope_authorized"]
+            for ev in associations
+        ))
         self.assertFalse(audit["policy"]["gleif_infers_acquisition"])
         self.assertEqual(result.iterations_run, 1)
 
