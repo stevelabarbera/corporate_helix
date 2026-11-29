@@ -91,6 +91,18 @@ def join_evidence(result: ExpansionResult,
                         "filing_date": sec.get("filing_date"),
                     },
                     "relation_fact_key": edge.value,
+                    # The association only aligns two pieces of evidence.
+                    # Explicitly carry period support to the join output; it
+                    # cannot promote historical L2 evidence to current scope.
+                    "gleif_temporal_classification": edge.metadata.get(
+                        "temporal_classification", "NOT_ASSESSED"
+                    ),
+                    "gleif_temporal_reasons": next((
+                        a.get("temporal_assessment", {}).get("reasons", [])
+                        for a in edge.evidence
+                        if a.get("type") == "GLEIF_L2_ACCOUNTING_RELATIONSHIP"
+                    ), []),
+                    "asm_scope_authorized": False,
                     "decision": "REVIEW_ONLY_NOT_TRANSACTION_CORROBORATION",
                 }
                 if linked not in edge.evidence:
@@ -101,6 +113,10 @@ def join_evidence(result: ExpansionResult,
                         "candidate": candidate.value,
                         "candidate_lei": candidate_lei,
                         "relationship": edge.value,
+                        "temporal_classification": edge.metadata.get(
+                            "temporal_classification", "NOT_ASSESSED"
+                        ),
+                        "asm_scope_authorized": False,
                         "status": "REVIEW_ONLY",
                     })
     result.facts = list(facts.values())
