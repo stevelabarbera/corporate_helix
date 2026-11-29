@@ -95,13 +95,30 @@ class SecIndexTests(unittest.TestCase):
         self.assertEqual(len(result["candidates"]), 2)
 
     def test_bad_record_rolls_back(self):
-        self.write(row(1234567, "Valid Registrant", "8-K", "2026-02-01",
-                       "0001234567-26-000001")+
-                   row(2345678, "Wrong Filing Path", "8-K", "2026-02-01",
-                       "0001234567-26-000002"))
-        with self.assertRaises(ValueError):
+        # The CIK in the SEC archive directory must match the record's CIK.
+        # An accession-number prefix is not guaranteed to match: a filing
+        # agent may submit on behalf of the actual registrant.
+        valid = row(1234567, "Valid Registrant", "8-K", "2026-02-01",
+                    "0001234567-26-000001")
+        invalid = ("2345678|Wrong Filing Path|8-K|2026-02-01|"
+                   "edgar/data/1234567/0001234567-26-000002.txt\\n")
+        self.write(valid + invalid)
+        with self.assertRaisesRegex(ValueError, "CIK/path mismatch"):
             import_index(str(self.path), str(self.index), URL)
         self.assertFalse(self.path.exists())
+
+    def test_filing_agent_accession_prefix_may_differ_from_registrant(self):
+        self.write(row(2345678, "Agent-Filed Registrant", "8-K", "2026-02-01",
+                       "0001234567-26-000002"))
+        result = import_index(str(self.path), str(self.index), URL)
+        self.assertEqual(result["new_filings"], 1)
+        with sqlite3.connect(self.path) as db:
+            filing = db.execute(
+                "SELECT cik, accession, archive_path FROM sec_filing_refs"
+            ).fetchone()
+        self.assertEqual(filing[0], "0002345678")
+        self.assertEqual(filing[1], "0001234567-26-000002")
+        self.assertTrue(filing[2].startswith("edgar/data/2345678/"))
 
     def test_missing_header_fails_closed(self):
         with self.assertRaises(ValueError):
