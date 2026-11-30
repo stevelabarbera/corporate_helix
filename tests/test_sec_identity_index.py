@@ -166,6 +166,28 @@ class SecIndexTests(unittest.TestCase):
         repeated = import_index(str(self.path), str(self.index), other_url)
         self.assertEqual(repeated["status"], "ALREADY_IMPORTED")
 
+    def test_realistic_daily_header_file_name_alias_and_spacing(self):
+        payload = (
+            "Description:           Daily Index of EDGAR Dissemination Feed\n"
+            "Last Data Received:    Nov 24, 2026\n"
+            "Comments:              webmaster@sec.gov\n"
+            "Anonymous FTP:         ftp://ftp.sec.gov/edgar/\n"
+            "CIK | Company Name | Form Type | Date Filed | File Name\n"
+            "-------------------------------------------------------\n"
+        )
+        payload += row(1234567, "Daily Registrant Inc", "8-K", "2026-11-24",
+                       "0001234567-26-000001")
+        self.index.write_text(payload, encoding="utf-8")
+        result = import_index(str(self.path), str(self.index), URL)
+        self.assertEqual(result["new_filings"], 1)
+
+    def test_unknown_daily_header_shows_diagnostic_candidates(self):
+        payload = ("Description: Daily Index of EDGAR Dissemination Feed\n"
+                   "CIK|Registrant|Form|Filing Date|Unknown Column\n"
+                   "1234567|Example|8-K|2026-11-24|unknown\n")
+        with self.assertRaisesRegex(ValueError, "header_candidates"):
+            list(parse_master_idx(payload))
+
     def test_missing_header_fails_closed(self):
         with self.assertRaises(ValueError):
             list(parse_master_idx("not an EDGAR index\n"))
