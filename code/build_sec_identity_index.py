@@ -76,9 +76,15 @@ def parse_master_idx(text: str):
             if header == tuple("".join(part.split()) for part in expected_headers):
                 started = True
             continue
-        if not line.strip() or set(line.strip()) == {"-"}:
+        if not line.strip():
             continue
         pieces = line.split("|")
+        # Actual SEC master indexes place a dashed ruler after the header.
+        # Some variants include pipe column boundaries. Skip ONLY a line
+        # whose nonempty cells consist entirely of separator glyphs.
+        if all(not part.strip() or set(part.strip()) <= {"-", "="}
+               for part in pieces):
+            continue
         if len(pieces) != 5:
             raise ValueError(f"Malformed master.idx line {number}: expected five fields")
         raw_cik, name, form, filing_date, filename = (p.strip() for p in pieces)
@@ -89,7 +95,10 @@ def parse_master_idx(text: str):
         if not match or int(match.group(1)) != int(cik):
             raise ValueError(f"Invalid accession or CIK/path mismatch on line {number}")
         if not _DATE_RE.fullmatch(filing_date):
-            raise ValueError(f"Invalid filing date on line {number}")
+            raise ValueError(
+                f"Invalid filing date on line {number}: {filing_date[:40]!r}; "
+                f"row_preview={line[:160]!r}"
+            )
         try:
             datetime.strptime(filing_date, "%Y-%m-%d")
         except ValueError as exc:
