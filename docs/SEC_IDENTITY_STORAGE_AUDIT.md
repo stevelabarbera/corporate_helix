@@ -93,3 +93,10 @@ python3 -m unittest discover -s tests -p 'test_ma_cross_source_integration.py' -
 ```
 
 A system cron/launchd job and an automated cursor/holiday-aware lookback policy **are not yet configured**. For now, a caller specifies the desired date window; the importer is idempotent when it sees a previously processed index. Do not claim unattended scheduled operation yet. A historical backfill should import quarterly/full `master.idx` snapshots first, then use daily files for incremental refresh. Only discover relevant SEC CIK candidates; never auto-promote an LEI↔CIK association from a name match.
+
+
+### Import-run identity correction (2026-11-30)
+
+The source content checksum **alone is not a unique SEC index ingestion identity**: distinct daily source URLs may have identical bytes (for example repeated/empty-change filing sets). Original `sec_import_runs(source_sha256 PRIMARY KEY)` incorrectly marked the second URL as already imported and omitted its provenance. The unique key is now `(source_index_url, source_sha256)`, while the filing accession remains the deduplication key for `sec_filing_refs`. The importer automatically and transactionally migrates the legacy `sec_import_runs` table on the next invocation without dropping recorded history. A focused offline test recreates the old schema, migrates it, and verifies two distinct URLs sharing the same hash remain independently recorded. Also verified by the existing repeated-accession refresh test after local rerun (pending).
+
+Run both importer and refresh suites after pulling. Do not delete or recreate local `sec_identity.sqlite` to implement this fix; migration is in place.
