@@ -64,9 +64,16 @@ CREATE TABLE IF NOT EXISTS sec_import_runs(
 def parse_master_idx(text: str):
     """Yield validated filing rows; never silently skip malformed data rows."""
     started = False
-    for number, line in enumerate(text.splitlines(), 1):
+    # SEC historical indexes differ slightly in header spacing and whether
+    # the last column is called "Filename" or "File Name".
+    expected_headers = (
+        "cik", "company name", "form type", "date filed", "filename"
+    )
+    lines = text.splitlines()
+    for number, line in enumerate(lines, 1):
         if not started:
-            if line.startswith("CIK|Company Name|Form Type|Date Filed|Filename"):
+            header = tuple("".join(part.lower().split()) for part in line.split("|"))
+            if header == tuple("".join(part.split()) for part in expected_headers):
                 started = True
             continue
         if not line.strip() or set(line.strip()) == {"-"}:
@@ -95,7 +102,15 @@ def parse_master_idx(text: str):
             "accession": match.group(2),
         }
     if not started:
-        raise ValueError("Missing master.idx pipe-delimited header")
+        # Expose potential header lines without dumping any full SEC response.
+        candidates = [
+            line.strip()[:180] for line in lines[:30]
+            if "CIK" in line.upper() or "|" in line or "FILE NAME" in line.upper()
+        ][:5]
+        raise ValueError(
+            "Missing master.idx pipe-delimited header; "
+            f"header_candidates={candidates!r}"
+        )
 
 
 def migrate_import_runs(conn: sqlite3.Connection) -> None:
