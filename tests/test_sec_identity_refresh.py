@@ -19,8 +19,10 @@ MON = date(2026, 11, 23)
 TUE = date(2026, 11, 24)
 
 
-def index(day: date, *, name="Sample Registrant", cik=1234567):
-    acc = f"{cik:010d}-{day.year % 100:02d}-000001"
+def index(day: date, *, name="Sample Registrant", cik=1234567, accession=None):
+    # Different simulated days must represent distinct filings by default.
+    # A deliberately repeated accession can be supplied to test deduplication.
+    acc = accession or f"{cik:010d}-{day.year % 100:02d}-{day.timetuple().tm_yday:06d}"
     return (HEADER + f"{cik}|{name}|8-K|{day:%Y-%m-%d}|"
             f"edgar/data/{cik}/{acc}.txt\n").encode()
 
@@ -53,6 +55,21 @@ class RefreshTests(unittest.TestCase):
                          ["ALREADY_IMPORTED", "IMPORTED"])
         with sqlite3.connect(self.db) as conn:
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM sec_filing_refs").fetchone()[0], 2)
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM sec_import_runs").fetchone()[0], 2)
+
+    def test_repeat_accession_in_later_index_is_not_a_new_filing(self):
+        a, b = daily_master_url(MON), daily_master_url(TUE)
+        filing_id = "0001234567-26-000123"
+        # Identical filing records can occur in separate published source
+        # files; preserving both source imports must not duplicate a filing.
+        repeated = index(MON, accession=filing_id)
+        second = (HEADER + f"1234567|Sample Registrant|8-K|{MON:%Y-%m-%d}|"
+                  f"edgar/data/1234567/{filing_id}.txt\\n").encode()
+        result = self.run_refresh(files={a: repeated, b: second})
+        self.assertEqual(result["status"], "COMPLETE")
+        self.assertEqual([r["new_filings"] for r in result["results"]], [1, 0])
+        with sqlite3.connect(self.db) as conn:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM sec_filing_refs").fetchone()[0], 1)
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM sec_import_runs").fetchone()[0], 2)
 
     def test_changed_source_quarantined_without_silent_mutation(self):
