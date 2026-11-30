@@ -90,6 +90,21 @@ class RefreshTests(unittest.TestCase):
             self.run_refresh(MON, MON, files={url: b"<html>ACCESS DENIED</html>"})
         self.assertFalse(Path(self.db).exists())
 
+    def test_invalid_sec_payload_exposes_safe_diagnostics(self):
+        url = daily_master_url(MON)
+        with self.assertRaisesRegex(ValueError, "preview=.*SEC access denied"):
+            self.run_refresh(MON, MON, files={url: b"SEC access denied: invalid request"})
+        self.assertFalse(Path(self.db).exists())
+
+    def test_placeholder_contact_email_rejected_before_fetch(self):
+        calls = []
+        with self.assertRaisesRegex(ValueError, "real contact email"):
+            refresh(self.db, self.cache, MON, MON,
+                    agent="CorporateHelix Research your-email@example.com",
+                    fetcher=lambda u, a: calls.append(u))
+        self.assertEqual(calls, [])
+        self.assertFalse(Path(self.db).exists())
+
     def test_bounds_and_missing_identity(self):
         with self.assertRaisesRegex(ValueError, "exceeds"):
             self.run_refresh(files={}, max_days=1)
