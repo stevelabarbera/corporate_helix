@@ -51,11 +51,12 @@ CREATE TABLE IF NOT EXISTS sec_filing_refs(
 );
 CREATE INDEX IF NOT EXISTS idx_sec_filing_refs_cik_date ON sec_filing_refs(cik, filing_date);
 CREATE TABLE IF NOT EXISTS sec_import_runs(
-    source_sha256 TEXT PRIMARY KEY,
+    source_sha256 TEXT NOT NULL,
     source_index_url TEXT NOT NULL,
     imported_at TEXT NOT NULL,
     record_count INTEGER NOT NULL,
-    new_filings INTEGER NOT NULL
+    new_filings INTEGER NOT NULL,
+    PRIMARY KEY (source_index_url, source_sha256)
 );
 """
 
@@ -97,8 +98,41 @@ def parse_master_idx(text: str):
         raise ValueError("Missing master.idx pipe-delimited header")
 
 
+def migrate_import_runs(conn: sqlite3.Connection) -> None:
+    """Upgrade legacy hash-only keys without losing any source run evidence.
+
+    Earlier indexes keyed import runs by hash alone, accidentally merging
+    distinct SEC index URLs with identical contents. Preserve existing rows;
+    new writes use the (source_index_url, source_sha256) composite key.
+    """
+    columns = conn.execute("PRAGMA table_info(sec_import_runs)").fetchall()
+    pk = [column[1] for column in sorted(columns, key=lambda c: c[5]) if column[5]]
+    if pk == ["source_index_url", "source_sha256"]:
+        return
+    if pk != ["source_sha256"]:
+        raise ValueError(f"Unsupported sec_import_runs schema: primary key {pk}")
+    conn.execute("ALTER TABLE sec_import_runs RENAME TO sec_import_runs_legacy")
+    conn.execute("""
+        CREATE TABLE sec_import_runs(
+            source_sha256 TEXT NOT NULL,
+            source_index_url TEXT NOT NULL,
+            imported_at TEXT NOT NULL,
+            record_count INTEGER NOT NULL,
+            new_filings INTEGER NOT NULL,
+            PRIMARY KEY (source_index_url, source_sha256)
+        )
+    """)
+    conn.execute("""
+        INSERT INTO sec_import_runs
+            (source_sha256, source_index_url, imported_at, record_count, new_filings)
+        SELECT source_sha256, source_index_url, imported_at, record_count, new_filings
+        FROM sec_import_runs_legacy
+    """)
+    conn.execute("DROP TABLE sec_import_runs_legacy")
+
+
 def import_index(db_path: str, index_path: str, source_url: str) -> dict:
-    """Transactional and idempotent by source content hash AND accession."""
+    """Transactional and idempotent by source URL + content hash AND accession."""
     if not source_url.startswith("https://www.sec.gov/Archives/edgar/"):
         raise ValueError("source_url must be an official SEC EDGAR archive index URL")
     source_bytes = Path(index_path).read_bytes()
@@ -111,10 +145,14 @@ def import_index(db_path: str, index_path: str, source_url: str) -> dict:
     with sqlite3.connect(path) as conn:
         conn.execute("PRAGMA foreign_keys=ON")
         conn.executescript(SCHEMA)
-        if conn.execute("SELECT 1 FROM sec_import_runs WHERE source_sha256=?", (source_hash,)).fetchone():
-            return {"status": "ALREADY_IMPORTED", "records": len(records), "new_filings": 0}
         new_filings = 0
         with conn:
+            migrate_import_runs(conn)
+            if conn.execute(
+                "SELECT 1 FROM sec_import_runs WHERE source_index_url=? AND source_sha256=?",
+                (source_url, source_hash),
+            ).fetchone():
+                return {"status": "ALREADY_IMPORTED", "records": len(records), "new_filings": 0}
             for r in records:
                 existing = conn.execute("SELECT archive_path,cik FROM sec_filing_refs WHERE accession=?",
                                         (r["accession"],)).fetchone()
