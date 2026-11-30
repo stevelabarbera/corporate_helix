@@ -8,7 +8,7 @@ review, never silently overwrite historical evidence.
 from __future__ import annotations
 
 import argparse
-from datetime import date, timedelta, datetime, timezone
+from datetime import date, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -37,12 +37,28 @@ def days_between(start: date, end: date):
         day += timedelta(days=1)
 
 
+def response_preview(data: bytes, limit: int = 160) -> str:
+    """Sanitized bounded text sample, for diagnosing invalid SEC responses."""
+    preview = data[:limit].decode("utf-8", errors="replace")
+    return "".join(ch if ch.isprintable() else " " for ch in preview)
+
+
 def fetch_index(url: str, agent: str) -> bytes | None:
     """Only 404 is a missing index. Other failures halt the run for retry."""
     req = Request(url, headers={"User-Agent": agent, "Accept-Encoding": "identity"})
     try:
         with urlopen(req, timeout=45) as response:
+            content_type = response.headers.get("Content-Type", "")
             data = response.read()
+            # Some access-control/error responses arrive as HTTP 200 HTML.
+            # Do not let them masquerade as valid SEC index downloads.
+            if data.lstrip().lower().startswith((b"<!doctype html", b"<html")):
+                raise ValueError(
+                    f"SEC returned HTML instead of a master index at {url}; "
+                    f"Content-Type={content_type!r}, bytes={len(data)}, "
+                    f"preview={response_preview(data)!r}. "
+                    "Use a real contact email in --user-agent and check SEC access."
+                )
     except HTTPError as exc:
         if exc.code == 404:
             return None
@@ -78,8 +94,8 @@ def refresh(
     """Refresh a bounded date window; revisions and 404s remain explicit."""
     if not agent.strip() or agent.strip().lower() in {"agent", "python", "corporate helix"}:
         raise ValueError("Provide an identifying SEC User-Agent with a contact email")
-    if "@" not in agent:
-        raise ValueError("SEC User-Agent must include a contact email")
+    if "@" not in agent or "example.com" in agent.lower() or "example.org" in agent.lower():
+        raise ValueError("SEC User-Agent must include a real contact email, not an example placeholder")
     dates = list(days_between(start, end))
     if not dates:
         return {"status": "NO_WEEKDAYS", "results": []}
@@ -103,7 +119,16 @@ def refresh(
         sha = hashlib.sha256(content).hexdigest()
         # Validate BEFORE caching or importing; malformed responses must not
         # become successful snapshots.
-        rows = list(parse_master_idx(content.decode("utf-8-sig", "replace")))
+        try:
+            rows = list(parse_master_idx(content.decode("utf-8-sig", "replace")))
+        except ValueError as exc:
+            raise ValueError(
+                f"Invalid SEC master index at {url}: {exc}; "
+                f"bytes={len(content)}, sha256={sha}, "
+                f"preview={response_preview(content)!r}. "
+                "No index was imported. Verify the SEC response and "
+                "use a genuine contact email in --user-agent."
+            ) from exc
         if not rows:
             raise ValueError(f"Empty SEC master index at {url}")
         target = cache / f"master.{day:%Y%m%d}.{sha[:12]}.idx"
