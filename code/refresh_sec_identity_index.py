@@ -94,7 +94,7 @@ def refresh(
     """Refresh a bounded date window; revisions and 404s remain explicit."""
     if not agent.strip() or agent.strip().lower() in {"agent", "python", "corporate helix"}:
         raise ValueError("Provide an identifying SEC User-Agent with a contact email")
-    if "@" not in agent or "example.com" in agent.lower() or "example.org" in agent.lower():
+    if "@" not in agent or "your-email@" in agent.lower() or "example.com" in agent.lower():
         raise ValueError("SEC User-Agent must include a real contact email, not an example placeholder")
     dates = list(days_between(start, end))
     if not dates:
