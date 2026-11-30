@@ -100,3 +100,10 @@ A system cron/launchd job and an automated cursor/holiday-aware lookback policy 
 The source content checksum **alone is not a unique SEC index ingestion identity**: distinct daily source URLs may have identical bytes (for example repeated/empty-change filing sets). Original `sec_import_runs(source_sha256 PRIMARY KEY)` incorrectly marked the second URL as already imported and omitted its provenance. The unique key is now `(source_index_url, source_sha256)`, while the filing accession remains the deduplication key for `sec_filing_refs`. The importer automatically and transactionally migrates the legacy `sec_import_runs` table on the next invocation without dropping recorded history. A focused offline test recreates the old schema, migrates it, and verifies two distinct URLs sharing the same hash remain independently recorded. Also verified by the existing repeated-accession refresh test after local rerun (pending).
 
 Run both importer and refresh suites after pulling. Do not delete or recreate local `sec_identity.sqlite` to implement this fix; migration is in place.
+
+
+### First live-fetch diagnostic (2026-11-30)
+
+The first attempted live import of the official 2026-11-24 daily master index failed **before SQLite mutation** with `Missing master.idx pipe-delimited header`. The user's command still carried the documentation placeholder `your-email@example.com` in `--user-agent`. The SEC official directory lists `master.20261124.idx`, but the bytes delivered to that client have not yet been inspected, so access rejection is **suspected, not proven**. The SEC documents that automated clients should identify their company and contact in User-Agent headers.
+
+The downloader now rejects that placeholder early, detects HTTP-200 HTML response bodies, and on invalid index content reports source URL, byte length, SHA-256, and a short sanitized preview. Nothing is cached or imported when parsing fails. The validation helper also protects injected/test fetchers. Do not include passwords, API keys, or private contents in the User-Agent. Re-run with a genuine contact email and check the diagnostic preview if SEC still returns unexpected bytes.
