@@ -120,6 +120,52 @@ class SecIndexTests(unittest.TestCase):
         self.assertEqual(filing[1], "0001234567-26-000002")
         self.assertTrue(filing[2].startswith("edgar/data/2345678/"))
 
+    def test_migrate_legacy_hash_only_import_runs_and_keep_both_sources(self):
+        import hashlib
+        self.write(row(1234567, "Legacy Registrant", "8-K", "2026-02-01",
+                       "0001234567-26-000001"))
+        first = import_index(str(self.path), str(self.index), URL)
+        self.assertEqual(first["new_filings"], 1)
+        source_hash = hashlib.sha256(self.index.read_bytes()).hexdigest()
+        # Emulate a SQLite database created by the previous importer version.
+        with sqlite3.connect(self.path) as db:
+            db.execute("ALTER TABLE sec_import_runs RENAME TO sec_import_runs_new")
+            db.execute("""
+                CREATE TABLE sec_import_runs(
+                    source_sha256 TEXT PRIMARY KEY,
+                    source_index_url TEXT NOT NULL,
+                    imported_at TEXT NOT NULL,
+                    record_count INTEGER NOT NULL,
+                    new_filings INTEGER NOT NULL
+                )
+            """)
+            db.execute("""
+                INSERT INTO sec_import_runs
+                SELECT source_sha256,source_index_url,imported_at,record_count,new_filings
+                FROM sec_import_runs_new
+            """)
+            db.execute("DROP TABLE sec_import_runs_new")
+        other_url = "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR1/master.20260202.idx"
+        result = import_index(str(self.path), str(self.index), other_url)
+        self.assertEqual(result["status"], "IMPORTED")
+        self.assertEqual(result["new_filings"], 0)
+        with sqlite3.connect(self.path) as db:
+            rows = db.execute("""
+                SELECT source_index_url,source_sha256 FROM sec_import_runs
+                ORDER BY source_index_url
+            """).fetchall()
+            self.assertEqual(len(rows), 2)
+            self.assertEqual({r[0] for r in rows}, {URL, other_url})
+            self.assertEqual({r[1] for r in rows}, {source_hash})
+            keys = db.execute("PRAGMA table_info(sec_import_runs)").fetchall()
+            self.assertEqual(
+                [r[1] for r in sorted(keys, key=lambda r:r[5]) if r[5]],
+                ["source_index_url", "source_sha256"],
+            )
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM sec_filing_refs").fetchone()[0], 1)
+        repeated = import_index(str(self.path), str(self.index), other_url)
+        self.assertEqual(repeated["status"], "ALREADY_IMPORTED")
+
     def test_missing_header_fails_closed(self):
         with self.assertRaises(ValueError):
             list(parse_master_idx("not an EDGAR index\n"))
