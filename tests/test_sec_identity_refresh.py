@@ -64,7 +64,7 @@ class RefreshTests(unittest.TestCase):
         # files; preserving both source imports must not duplicate a filing.
         repeated = index(MON, accession=filing_id)
         second = (HEADER + f"1234567|Sample Registrant|8-K|{MON:%Y-%m-%d}|"
-                  f"edgar/data/1234567/{filing_id}.txt\\n").encode()
+                  f"edgar/data/1234567/{filing_id}.txt\n").encode()
         result = self.run_refresh(files={a: repeated, b: second})
         self.assertEqual(result["status"], "COMPLETE")
         self.assertEqual([r["new_filings"] for r in result["results"]], [1, 0])
