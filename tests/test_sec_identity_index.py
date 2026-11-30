@@ -181,6 +181,24 @@ class SecIndexTests(unittest.TestCase):
         result = import_index(str(self.path), str(self.index), URL)
         self.assertEqual(result["new_filings"], 1)
 
+    def test_pipe_delimited_header_separator_skipped_but_bad_dates_rejected(self):
+        header = (
+            "Description: Daily Index of EDGAR Dissemination Feed\n"
+            "CIK|Company Name|Form Type|Date Filed|File Name\n"
+            "----------|--------------------|-----------|------------|-----------\n"
+        )
+        self.index.write_text(
+            header + row(1234567, "Valid SEC Registrant", "8-K", "2026-11-24",
+                         "0001234567-26-000001"),
+            encoding="utf-8",
+        )
+        result = import_index(str(self.path), str(self.index), URL)
+        self.assertEqual(result["new_filings"], 1)
+        bad = header + row(1234567, "Invalid Date Registrant", "8-K",
+                           "2026-13-99", "0001234567-26-000002")
+        with self.assertRaisesRegex(ValueError, "Invalid calendar date"):
+            list(parse_master_idx(bad))
+
     def test_unknown_daily_header_shows_diagnostic_candidates(self):
         payload = ("Description: Daily Index of EDGAR Dissemination Feed\n"
                    "CIK|Registrant|Form|Filing Date|Unknown Column\n"
