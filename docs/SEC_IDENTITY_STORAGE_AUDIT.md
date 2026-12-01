@@ -119,3 +119,10 @@ The November 24 live response reached the row parser: the header was recognized 
 A real SEC `2026-11-24` index filing row showed the fourth field as **`20261124`** (compact `YYYYMMDD`), rather than the previously assumed `YYYY-MM-DD`. The first observed row was `1000249|FIRST EAGLE VARIABLE FUNDS|497|20261124|edgar/data/1000249/0000930413-26-003527.txt`. Importer now accepts both date spellings, validates real calendar dates, and stores only ISO `YYYY-MM-DD` in entity/name/filing tables, preserving lexical date comparisons. The accession prefix differs from the archive-directory CIK (legitimate filer-agent case) and was already supported.
 
 Regression tests were added for the exact observed daily row, date normalization, impossible dates and malformed compact dates. Pull and run the SEC index and refresh suites before retrying the live source. The previously failed response was **not** imported.
+
+
+### Repeated accession across CIKs — live SEC index fix (2026-12-01)
+
+The 2026-11-24 live import passed date/header validation, then encountered `Conflicting SEC filing accession: 0001628280-26-075804`. The earlier `sec_filing_refs(accession PRIMARY KEY)` incorrectly assumed one accession appears under at most one registrant CIK. SEC index associations can refer to the same submission under different CIK archive directories; **the key for indexed filing attribution is `(cik, accession)`**. A new migration preserves legacy rows while replacing the primary key, and the importer uses `WHERE cik=? AND accession=?` for deduplication. Identical observations remain idempotent, while a single CIK/accession pointing to a different archive path remains a conflict. This is not a filing-date regression.
+
+The migration executes automatically on the next import; do not delete or rebuild the index. Offline regression tests cover two CIK rows sharing an accession, migration from the old accession-only schema, and identical-row deduplication. The previous live attempt exited before committing the failed index (the importer processes in one transaction).
