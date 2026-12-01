@@ -199,6 +199,33 @@ class SecIndexTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid calendar date"):
             list(parse_master_idx(bad))
 
+    def test_actual_sec_compact_date_record_normalized_to_iso(self):
+        # First real SEC daily index row observed for 2026-11-24.
+        record = ("1000249|FIRST EAGLE VARIABLE FUNDS|497|20261124|"
+                  "edgar/data/1000249/0000930413-26-003527.txt\n")
+        self.write(record)
+        parsed = list(parse_master_idx(self.index.read_text()))
+        self.assertEqual(parsed[0]["date"], "2026-11-24")
+        self.assertEqual(parsed[0]["cik"], "0001000249")
+        self.assertEqual(parsed[0]["accession"], "0000930413-26-003527")
+        self.assertEqual(import_index(str(self.path), str(self.index), URL)["new_filings"], 1)
+        with sqlite3.connect(self.path) as db:
+            filing = db.execute(
+                "SELECT filing_date, cik, accession FROM sec_filing_refs"
+            ).fetchone()
+            self.assertEqual(filing, ("2026-11-24", "0001000249",
+                                      "0000930413-26-003527"))
+
+    def test_compact_date_invalid_calendar_and_non_date_rejected(self):
+        for value, error in [("20261399", "Invalid calendar date"),
+                             ("2026112X", "Invalid filing date"),
+                             ("20260230", "Invalid calendar date")]:
+            with self.subTest(value=value):
+                payload = HEADER + row(1234567, "Bad Date Inc", "8-K", value,
+                                       "0001234567-26-000001")
+                with self.assertRaisesRegex(ValueError, error):
+                    list(parse_master_idx(payload))
+
     def test_unknown_daily_header_shows_diagnostic_candidates(self):
         payload = ("Description: Daily Index of EDGAR Dissemination Feed\n"
                    "CIK|Registrant|Form|Filing Date|Unknown Column\n"
