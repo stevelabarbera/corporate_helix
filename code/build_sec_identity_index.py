@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS sec_names(
 );
 CREATE INDEX IF NOT EXISTS idx_sec_names_lookup ON sec_names(normalized_name);
 CREATE TABLE IF NOT EXISTS sec_filing_refs(
-    accession TEXT PRIMARY KEY,
+    accession TEXT NOT NULL,
     cik TEXT NOT NULL,
     observed_name TEXT NOT NULL,
     form TEXT NOT NULL,
@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS sec_filing_refs(
     archive_path TEXT NOT NULL,
     source_url TEXT NOT NULL,
     source_index_url TEXT NOT NULL,
+    PRIMARY KEY (cik, accession),
     FOREIGN KEY(cik) REFERENCES sec_entities(cik)
 );
 CREATE INDEX IF NOT EXISTS idx_sec_filing_refs_cik_date ON sec_filing_refs(cik, filing_date);
@@ -125,6 +126,49 @@ def parse_master_idx(text: str):
         )
 
 
+def migrate_filing_refs(conn: sqlite3.Connection) -> None:
+    """Preserve old filing rows while upgrading accession-only primary keys.
+
+    SEC master indexes can list the same submission accession beneath multiple
+    registrant CIK archive directories. Each (CIK, accession) represents a
+    distinct index attribution; an accession alone is not sufficient.
+    """
+    columns = conn.execute("PRAGMA table_info(sec_filing_refs)").fetchall()
+    pk = [col[1] for col in sorted(columns, key=lambda col: col[5]) if col[5]]
+    if pk == ["cik", "accession"]:
+        return
+    if pk != ["accession"]:
+        raise ValueError(f"Unsupported sec_filing_refs schema: primary key {pk}")
+    conn.execute("ALTER TABLE sec_filing_refs RENAME TO sec_filing_refs_legacy")
+    conn.execute("""
+        CREATE TABLE sec_filing_refs(
+            accession TEXT NOT NULL,
+            cik TEXT NOT NULL,
+            observed_name TEXT NOT NULL,
+            form TEXT NOT NULL,
+            filing_date TEXT NOT NULL,
+            archive_path TEXT NOT NULL,
+            source_url TEXT NOT NULL,
+            source_index_url TEXT NOT NULL,
+            PRIMARY KEY (cik, accession),
+            FOREIGN KEY(cik) REFERENCES sec_entities(cik)
+        )
+    """)
+    conn.execute("""
+        INSERT INTO sec_filing_refs
+            (accession,cik,observed_name,form,filing_date,archive_path,
+             source_url,source_index_url)
+        SELECT accession,cik,observed_name,form,filing_date,archive_path,
+               source_url,source_index_url
+        FROM sec_filing_refs_legacy
+    """)
+    conn.execute("DROP TABLE sec_filing_refs_legacy")
+    conn.execute("""
+        CREATE INDEX IF NOT EXISTS idx_sec_filing_refs_cik_date
+        ON sec_filing_refs(cik, filing_date)
+    """)
+
+
 def migrate_import_runs(conn: sqlite3.Connection) -> None:
     """Upgrade legacy hash-only keys without losing any source run evidence.
 
@@ -175,17 +219,23 @@ def import_index(db_path: str, index_path: str, source_url: str) -> dict:
         new_filings = 0
         with conn:
             migrate_import_runs(conn)
+            migrate_filing_refs(conn)
             if conn.execute(
                 "SELECT 1 FROM sec_import_runs WHERE source_index_url=? AND source_sha256=?",
                 (source_url, source_hash),
             ).fetchone():
                 return {"status": "ALREADY_IMPORTED", "records": len(records), "new_filings": 0}
             for r in records:
-                existing = conn.execute("SELECT archive_path,cik FROM sec_filing_refs WHERE accession=?",
-                                        (r["accession"],)).fetchone()
+                existing = conn.execute(
+                    "SELECT archive_path FROM sec_filing_refs WHERE cik=? AND accession=?",
+                    (r["cik"], r["accession"]),
+                ).fetchone()
                 if existing:
-                    if existing != (r["path"], r["cik"]):
-                        raise ValueError(f"Conflicting SEC filing accession: {r['accession']}")
+                    if existing[0] != r["path"]:
+                        raise ValueError(
+                            f"Conflicting SEC filing path for CIK {r['cik']} "
+                            f"accession {r['accession']}"
+                        )
                     continue
                 conn.execute("""
                     INSERT INTO sec_entities(cik,most_recent_observed_name,latest_filing_date)
