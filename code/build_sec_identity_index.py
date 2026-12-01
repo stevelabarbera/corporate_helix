@@ -20,7 +20,7 @@ from providers.edgar_resolver import identity_key
 
 SEC_ARCHIVES = "https://www.sec.gov/Archives/"
 _PATH_RE = re.compile(r"^edgar/data/(\d+)/([0-9]{10}-[0-9]{2}-[0-9]{6})\.txt$")
-_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_DATE_RE = re.compile(r"^(?:\d{8}|\d{4}-\d{2}-\d{2})$")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sec_entities(
@@ -100,14 +100,17 @@ def parse_master_idx(text: str):
                 f"row_preview={line[:160]!r}"
             )
         try:
-            datetime.strptime(filing_date, "%Y-%m-%d")
+            # Daily SEC master indexes use YYYYMMDD; quarterly/full indexes
+            # may use YYYY-MM-DD. Persist ISO dates consistently for ordering.
+            source_format = "%Y%m%d" if len(filing_date) == 8 else "%Y-%m-%d"
+            normalized_date = datetime.strptime(filing_date, source_format).date().isoformat()
         except ValueError as exc:
             raise ValueError(f"Invalid calendar date on line {number}") from exc
         if not name or not form or not identity_key(name):
             raise ValueError(f"Missing name/form on line {number}")
         yield {
             "cik": cik, "name": name, "normalized": identity_key(name),
-            "form": form, "date": filing_date, "path": filename,
+            "form": form, "date": normalized_date, "path": filename,
             "accession": match.group(2),
         }
     if not started:
