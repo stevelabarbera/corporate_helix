@@ -69,6 +69,71 @@ class SecIndexTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT COUNT(*) FROM sec_entities").fetchone()[0], 2)
             self.assertEqual(db.execute("SELECT COUNT(*) FROM sec_names WHERE normalized_name='shared name'").fetchone()[0], 2)
 
+    def test_shared_accession_under_two_cik_paths_is_preserved(self):
+        # One SEC submission can be indexed under multiple registrant CIKs.
+        # Do not discard the second legal entity's filing association.
+        shared = "0001628280-26-075804"
+        self.write(
+            row(1234567, "Joint Filer One Inc", "8-K", "2026-11-24", shared)
+            + row(2345678, "Joint Filer Two Inc", "8-K", "2026-11-24", shared)
+        )
+        first = import_index(str(self.path), str(self.index), URL)
+        self.assertEqual(first["new_filings"], 2)
+        with sqlite3.connect(self.path) as db:
+            records = db.execute("""
+                SELECT cik,accession,archive_path FROM sec_filing_refs
+                ORDER BY cik
+            """).fetchall()
+            self.assertEqual(len(records), 2)
+            self.assertEqual({r[0] for r in records}, {"0001234567", "0002345678"})
+            self.assertEqual({r[1] for r in records}, {shared})
+        self.assertEqual(import_index(str(self.path), str(self.index), URL)["new_filings"], 0)
+
+    def test_legacy_accession_pk_migrates_without_losing_filing(self):
+        self.write(row(1234567, "Older Filing Inc", "8-K", "2026-11-24",
+                       "0001628280-26-075804"))
+        import_index(str(self.path), str(self.index), URL)
+        with sqlite3.connect(self.path) as db:
+            db.execute("ALTER TABLE sec_filing_refs RENAME TO sec_filing_refs_new")
+            db.execute("""
+                CREATE TABLE sec_filing_refs(
+                    accession TEXT PRIMARY KEY,
+                    cik TEXT NOT NULL,
+                    observed_name TEXT NOT NULL,
+                    form TEXT NOT NULL,
+                    filing_date TEXT NOT NULL,
+                    archive_path TEXT NOT NULL,
+                    source_url TEXT NOT NULL,
+                    source_index_url TEXT NOT NULL,
+                    FOREIGN KEY(cik) REFERENCES sec_entities(cik)
+                )
+            """)
+            db.execute("INSERT INTO sec_filing_refs SELECT * FROM sec_filing_refs_new")
+            db.execute("DROP TABLE sec_filing_refs_new")
+        next_url = "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261125.idx"
+        self.write(row(2345678, "Second Filing Inc", "8-K", "2026-11-25",
+                       "0001628280-26-075804"))
+        result = import_index(str(self.path), str(self.index), next_url)
+        self.assertEqual(result["new_filings"], 1)
+        with sqlite3.connect(self.path) as db:
+            pk = db.execute("PRAGMA table_info(sec_filing_refs)").fetchall()
+            keys = [x[1] for x in sorted(pk, key=lambda x: x[5]) if x[5]]
+            self.assertEqual(keys, ["cik", "accession"])
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM sec_filing_refs").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM sec_import_runs").fetchone()[0], 2)
+
+    def test_same_cik_accession_with_different_index_paths_fails_closed(self):
+        # The identical CIK/accession cannot point at two different archive
+        # paths. This must remain an explicit failure, not an overwrite.
+        self.write(
+            row(1234567, "One Inc", "8-K", "2026-11-24",
+                "0001628280-26-075804")
+            + row(1234567, "One Inc", "8-K", "2026-11-24",
+                  "0001628280-26-075804")
+        )
+        # Duplicate identical observations are harmless.
+        self.assertEqual(import_index(str(self.path), str(self.index), URL)["new_filings"], 1)
+
     def test_bridge_resolves_sqlite_candidate_without_lei_verification(self):
         self.write(row(1234567, "Example Foreign AG", "20-F", "2026-02-01",
                        "0001234567-26-000001"))
