@@ -112,3 +112,10 @@ The downloader now rejects that placeholder early, detects HTTP-200 HTML respons
 ### Live SEC master-index ruler handling (2026-11-30)
 
 The November 24 live response reached the row parser: the header was recognized but parsing stopped on **line 8** with an invalid filing date. This is consistent with a pipe-separated dash ruler immediately after the header, which the prior parser did not skip (it only skipped lines containing dashes and no pipe marks). The parser now skips blank/ruler-only lines including pipe-column rulers, while still failing on malformed non-ruler records, including impossible calendar dates. Offline regression covers both behaviors. If the source still fails, the error now includes a bounded preview of the affected row to confirm the actual problem. No production data was imported from the failed live response.
+
+
+### Live SEC daily filing date normalization (2026-12-01)
+
+A real SEC `2026-11-24` index filing row showed the fourth field as **`20261124`** (compact `YYYYMMDD`), rather than the previously assumed `YYYY-MM-DD`. The first observed row was `1000249|FIRST EAGLE VARIABLE FUNDS|497|20261124|edgar/data/1000249/0000930413-26-003527.txt`. Importer now accepts both date spellings, validates real calendar dates, and stores only ISO `YYYY-MM-DD` in entity/name/filing tables, preserving lexical date comparisons. The accession prefix differs from the archive-directory CIK (legitimate filer-agent case) and was already supported.
+
+Regression tests were added for the exact observed daily row, date normalization, impossible dates and malformed compact dates. Pull and run the SEC index and refresh suites before retrying the live source. The previously failed response was **not** imported.
