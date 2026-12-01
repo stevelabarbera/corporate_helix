@@ -122,9 +122,8 @@ class SecIndexTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT COUNT(*) FROM sec_filing_refs").fetchone()[0], 2)
             self.assertEqual(db.execute("SELECT COUNT(*) FROM sec_import_runs").fetchone()[0], 2)
 
-    def test_same_cik_accession_with_different_index_paths_fails_closed(self):
-        # The identical CIK/accession cannot point at two different archive
-        # paths. This must remain an explicit failure, not an overwrite.
+    def test_same_cik_accession_identical_rows_deduplicated(self):
+        # Duplicate observations for one CIK and accession are harmless.
         self.write(
             row(1234567, "One Inc", "8-K", "2026-11-24",
                 "0001628280-26-075804")
