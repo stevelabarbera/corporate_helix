@@ -126,3 +126,27 @@ Regression tests were added for the exact observed daily row, date normalization
 The 2026-11-24 live import passed date/header validation, then encountered `Conflicting SEC filing accession: 0001628280-26-075804`. The earlier `sec_filing_refs(accession PRIMARY KEY)` incorrectly assumed one accession appears under at most one registrant CIK. SEC index associations can refer to the same submission under different CIK archive directories; **the key for indexed filing attribution is `(cik, accession)`**. A new migration preserves legacy rows while replacing the primary key, and the importer uses `WHERE cik=? AND accession=?` for deduplication. Identical observations remain idempotent, while a single CIK/accession pointing to a different archive path remains a conflict. This is not a filing-date regression.
 
 The migration executes automatically on the next import; do not delete or rebuild the index. Offline regression tests cover two CIK rows sharing an accession, migration from the old accession-only schema, and identical-row deduplication. The previous live attempt exited before committing the failed index (the importer processes in one transaction).
+
+
+## Historical quarterly backfill (2026-12-02)
+
+The SEC provides completed historical quarterly `master.idx` files under `https://www.sec.gov/Archives/edgar/full-index/YYYY/QTRn/master.idx`. The current quarter's `full-index` is **mutable**, so `code/backfill_sec_identity_quarters.py` deliberately restricts input to completed quarters. EDGAR historical index availability dates to 1994/1995; early-era source formats still require real-source validation before a complete historical run.
+
+The backfill downloads **index metadata only**, never the underlying filing documents, and calls the same strict `parse_master_idx` and transactional `import_index` as daily refresh. It saves each validated source under `data/raw/sec_quarterly_index/master.YYYY.QTRn.<sha-prefix>.idx`, records source URL plus complete SHA-256 in `sec_import_runs`, and resumes idempotently on reruns. Changed same-URL content is cached for review and never automatically replaces previously imported evidence. HTTP 404 is reported as a gap; other HTTP errors stop the run. Default maximum is four completed quarters per invocation; 1-second pause between requests. This is deliberately **not** an unsupervised decades-long scheduler.
+
+First controlled pilot, after running offline tests:
+
+```bash
+git pull --ff-only
+python3 -m unittest discover -s tests -p 'test_sec_identity_quarterly_backfill.py' -v
+python3 -m unittest discover -s tests -p 'test_sec_identity_index.py' -v
+python3 code/backfill_sec_identity_quarters.py \
+  --start 2026-Q3 --end 2026-Q3 \
+  --user-agent "CorporateHelix_Research REAL_EMAIL" \
+  --db data/processed/sec_identity.sqlite \
+  --cache-dir data/raw/sec_quarterly_index
+```
+
+Replace `REAL_EMAIL` with a genuine contact address; do not commit it into source code. The verified SEC directory lists 2026 Q3 `master.idx` (~26 MB), a *completed* quarter. Compare output `records` with `new_filings`; their difference can include repeated CIK/accession rows or previously indexed daily filings, and is **not automatically an ingestion error**. After the pilot: `PRAGMA integrity_check`, inspect `sec_entities`, `sec_names`, `sec_filing_refs`, `sec_import_runs`, then expand a bounded historical window and measure new name/CIK candidates and M&A recall. A file-availability gap is not the same as an absence of filings. Never promote a SEC name match to a proven LEI↔CIK crosswalk or ASM ownership claim.
+
+**Status:** quarterly coordinator and seven offline tests committed; live quarterly import and local tests pending user execution. The November 24 daily import previously reported success (6,471 records, 6,385 new filing associations).
