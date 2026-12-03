@@ -120,6 +120,52 @@ class IdentityBridgeTests(unittest.TestCase):
         self.assertEqual(result["status"], "AMBIGUOUS_SEC_REGISTRANT")
         self.assertIsNone(result["cik"])
 
+    def test_live_target_collision_retains_research_without_lei_verification(self):
+        path = self.registrant_csv([
+            {"cik": "27419", "name": "TARGET CORP",
+             "source_url": "https://www.sec.gov/Archives/edgar/data/27419/a.txt"},
+            {"cik": "1586554", "name": "Target Group Inc.",
+             "source_url": "https://www.sec.gov/Archives/edgar/data/1586554/b.txt"},
+        ])
+        result = resolve_sec_identity(
+            "Target Corporation", None, "Agent",
+            registrant_index_path=path, ticker_lookup=lambda n, a: "27419"
+        )
+        self.assertEqual(result["cik"], "0000027419")
+        self.assertEqual(result["status"], "TICKER_CANDIDATE_WITH_LOOSE_NAME_COLLISIONS")
+        self.assertEqual(result["collision_ciks"], ["0001586554"])
+        self.assertTrue(result["identity_review_required"])
+        self.assertFalse(result["identity_verified_lei_cik"])
+        self.assertEqual(len(result["candidates"]), 2)
+
+    def test_two_strict_cik_name_matches_still_block(self):
+        path = self.registrant_csv([
+            {"cik": "27419", "name": "TARGET CORP",
+             "source_url": "https://www.sec.gov/Archives/edgar/data/27419/a.txt"},
+            {"cik": "1586554", "name": "Target Corporation",
+             "source_url": "https://www.sec.gov/Archives/edgar/data/1586554/b.txt"},
+        ])
+        result = resolve_sec_identity(
+            "Target Corporation", None, "Agent",
+            registrant_index_path=path, ticker_lookup=lambda n, a: "27419"
+        )
+        self.assertEqual(result["status"], "AMBIGUOUS_SEC_REGISTRANT")
+        self.assertIsNone(result["cik"])
+
+    def test_no_ticker_strict_match_does_not_choose_from_ambiguity(self):
+        path = self.registrant_csv([
+            {"cik": "27419", "name": "TARGET CORP",
+             "source_url": "https://www.sec.gov/Archives/edgar/data/27419/a.txt"},
+            {"cik": "1586554", "name": "Target Group Inc.",
+             "source_url": "https://www.sec.gov/Archives/edgar/data/1586554/b.txt"},
+        ])
+        result = resolve_sec_identity(
+            "Target Corporation", None, "Agent",
+            registrant_index_path=path, ticker_lookup=lambda n, a: None
+        )
+        self.assertEqual(result["status"], "AMBIGUOUS_SEC_REGISTRANT")
+        self.assertIsNone(result["cik"])
+
     def test_verified_crosswalk_precedes_registrant_conflicts(self):
         crosswalk = self.write_csv([{
             "lei": "EXAMPLE", "cik": "1234567",
