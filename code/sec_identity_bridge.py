@@ -8,11 +8,32 @@ must have one unambiguous CIK. Ambiguous or unverified entries never pivot.
 from __future__ import annotations
 
 import csv
+import re
 import sqlite3
 from pathlib import Path
 from typing import Any, Callable
 
 from providers.edgar_resolver import identity_key, resolve_cik_by_name
+
+
+def _disambiguation_key(name: str) -> str:
+    """Conservative second-pass name check; preserve substantive GROUP/HOLDINGS.
+
+    The broad EDGAR identity_key deliberately removes these words for recall,
+    which conflates 'Target Corp' with 'Target Group Inc'. Never use this
+    narrower check as verification of ownership or of an LEI/CIK relationship.
+    """
+    from providers.edgar_resolver import _EDGAR_DISAMBIGUATION_TAG_RE
+    stripped = _EDGAR_DISAMBIGUATION_TAG_RE.sub("", name or "")
+    normalized = re.sub(r"[^a-z0-9 ]+", " ", stripped.casefold())
+    words = normalized.split()
+    if words and words[0] == "the":
+        words = words[1:]
+    legal_forms = {
+        "corp", "corporation", "inc", "incorporated", "co", "company",
+        "llc", "ltd", "limited", "plc", "ab", "publ",
+    }
+    return " ".join(word for word in words if word not in legal_forms)
 
 
 def normalize_cik(value: Any) -> str | None:
@@ -161,6 +182,32 @@ def resolve_sec_identity(
     # an arbitrary selection of a convenient filing identity.
     combined = reg_ids | ({cik} if cik else set())
     if len(combined) > 1:
+        # The broad matching key optimizes recall, not precision. The exact
+        # ticker-derived CIK may still have an independently matching SEC
+        # registrant name even when another filer's *loose* normalized name
+        # collides (Target Corp vs Target Group Inc is a live example).
+        # Preserve the alternate candidates for review rather than silently
+        # suppressing otherwise recoverable SEC research. Never use this
+        # override if the preferred name has no strict corroboration or if
+        # two distinct CIKs have the same strict name.
+        strict = _disambiguation_key(name)
+        strict_matches = {
+            r["cik"] for r in candidates
+            if strict and _disambiguation_key(r["registrant_name"]) == strict
+        }
+        if cik and strict_matches == {cik}:
+            return {
+                "status": "TICKER_CANDIDATE_WITH_LOOSE_NAME_COLLISIONS",
+                "cik": cik, "identity_method": "SEC_TICKERS_WITH_STRICT_NAME_CORROBORATION",
+                "identity_verified_lei_cik": False,
+                "crosswalk_status": linked["status"],
+                "registrant_index_status": registrants["status"],
+                "sec_index_status": sqlite_registrants["status"],
+                "candidates": candidates,
+                "ticker_candidate_cik": cik,
+                "collision_ciks": sorted(combined - {cik}),
+                "identity_review_required": True,
+            }
         return {
             "status": "AMBIGUOUS_SEC_REGISTRANT",
             "cik": None, "identity_method": "SEC_NAME_DISCOVERY",
