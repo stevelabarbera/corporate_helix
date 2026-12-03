@@ -98,6 +98,8 @@ def main() -> int:
                 "sec_index_status": resolved.get("sec_index_status"),
                 "registrant_name": resolved.get("registrant_name"),
                 "identity_candidates": resolved.get("candidates"),
+                "identity_review_required": resolved.get("identity_review_required", False),
+                "identity_collision_ciks": resolved.get("collision_ciks", []),
             })
         if not cik:
             return None
