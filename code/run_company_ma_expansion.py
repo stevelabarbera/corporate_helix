@@ -182,6 +182,7 @@ def main() -> int:
             max_additional=args.max_sec_research_ciks,
             fetch_fn=lambda cik: fetch_ma_filings(cik, agent),
             extract_fn=research_extract,
+            sec_index_db_path=args.sec_index_db,
         )
 
     if args.json:
