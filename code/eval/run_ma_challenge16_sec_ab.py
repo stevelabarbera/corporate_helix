@@ -45,6 +45,17 @@ def stats(raw):
         "sec_probe": root_sec_probe(raw),
         "edgar_candidates_seen": (raw.get("cross_source") or {}).get("edgar_candidates_seen"),
         "relationship_facts": (raw.get("cross_source") or {}).get("relationship_facts"),
+        "sec_candidate_research": {
+            "investigated_additional": (raw.get("sec_candidate_research") or {}).get("investigated_additional", 0),
+            "deferred": (raw.get("sec_candidate_research") or {}).get("deferred", 0),
+            "research_paths": [
+                {"cik": c.get("cik"), "status": c.get("research_status"),
+                 "filings": c.get("filings_retrieved"),
+                 "sections": c.get("sections_retrieved"),
+                 "ma_leads": len(c.get("ma_leads") or [])}
+                for c in (raw.get("sec_candidate_research") or {}).get("candidates", [])
+            ],
+        },
     }
 
 
@@ -57,6 +68,7 @@ def run_expansion(company, *, mode, args, path):
         "--max-sec-candidates", str(args.max_sec_candidates),
         "--max-gleif-edges", str(args.max_gleif_edges),
         "--gleif-sec-probes", str(args.gleif_sec_probes),
+        "--max-sec-research-ciks", str(args.max_sec_research_ciks),
         "--lei-index", str(args.lei_index),
         "--rr-index", str(args.rr_index),
         "--json",
@@ -100,6 +112,8 @@ def main():
     ap.add_argument("--max-sec-candidates", type=int, default=30)
     ap.add_argument("--max-gleif-edges", type=int, default=150)
     ap.add_argument("--gleif-sec-probes", type=int, default=0)
+    ap.add_argument("--max-sec-research-ciks", type=int, default=0,
+                    help="Additional SEC CIK research paths per query (0 disables)")
     ap.add_argument("--limit", type=int, default=0,
                     help="Pilot first N cohort entries; 0 runs the whole cohort")
     ap.add_argument("--sec-user-agent", default=os.environ.get("SEC_USER_AGENT"))
@@ -117,6 +131,8 @@ def main():
     companies = study["companies"]
     if len(companies) != 16:
         ap.error(f"Expected 16 companies, got {len(companies)}")
+    if args.max_sec_research_ciks < 0:
+        ap.error("--max-sec-research-ciks must be >= 0")
     if args.limit < 0:
         ap.error("--limit must be >= 0")
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -127,6 +143,7 @@ def main():
         "max_sec_candidates": args.max_sec_candidates,
         "max_gleif_edges": args.max_gleif_edges,
         "gleif_sec_probes": args.gleif_sec_probes,
+        "max_sec_research_ciks": args.max_sec_research_ciks,
         "sec_index_db": str(args.sec_index_db),
         "lei_index": str(args.lei_index), "rr_index": str(args.rr_index),
     }
@@ -166,7 +183,7 @@ def main():
                   f"sections={probe.get('sections_retrieved')}", flush=True)
         config = (f"{ident}|as_of={args.as_of}|iterations={args.max_iterations}|"
                   f"candidates={args.max_sec_candidates}|edges={args.max_gleif_edges}|"
-                  f"reverse={args.gleif_sec_probes}")
+                  f"reverse={args.gleif_sec_probes}|research={args.max_sec_research_ciks}")
         snapshot_paths = {}
         for mode in ("baseline", "enabled"):
             path = args.output_dir / f"{ident}_{mode}.snapshot.json"
