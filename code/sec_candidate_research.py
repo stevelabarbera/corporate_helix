@@ -7,9 +7,42 @@ expansion graph. Keep evidence explicitly tied to the CIK it came from.
 from __future__ import annotations
 
 from typing import Any, Callable
+import sqlite3
+from pathlib import Path
 
 from iterative_expansion import HelixFact
 from sec_identity_bridge import normalize_cik
+
+
+def enrich_form_evidence(candidates: list[dict], index_path: str | None):
+    """Attach observed SEC index form counts; never infer legal identity."""
+    if not index_path or not Path(index_path).is_file():
+        return candidates
+    try:
+        with sqlite3.connect(f"file:{Path(index_path).resolve().as_posix()}?mode=ro",
+                             uri=True) as conn:
+            for candidate in candidates:
+                forms = conn.execute(
+                    "SELECT form, COUNT(*) FROM sec_filing_refs WHERE cik=? "
+                    "GROUP BY form ORDER BY form",
+                    (candidate["cik"],)
+                ).fetchall()
+                candidate["observed_form_counts"] = {form: count for form, count in forms}
+                form_names = {form.upper() for form, _ in forms}
+                names = " ".join(candidate.get("registrant_names") or []).upper()
+                if "/ADR" in names or form_names == {"F-6"}:
+                    role = "ADR_DEPOSITARY_PROGRAM_CANDIDATE"
+                elif form_names and form_names <= {"D", "D/A"}:
+                    role = "FORM_D_OFFERING_ONLY_OBSERVED"
+                elif form_names & {"10-K", "10-Q", "20-F", "40-F", "8-K", "6-K"}:
+                    role = "ISSUER_REPORTING_FORMS_OBSERVED"
+                else:
+                    role = "UNKNOWN"
+                candidate["filing_role_evidence"] = role
+    except sqlite3.DatabaseError:
+        for candidate in candidates:
+            candidate["filing_role_evidence"] = "INDEX_QUERY_ERROR"
+    return candidates
 
 
 def plan_candidates(probe: dict[str, Any], *, max_additional: int):
@@ -65,13 +98,15 @@ def research_candidates(
     seed_name: str, probe: dict[str, Any], *, max_additional: int,
     fetch_fn: Callable[[str], dict[str, Any]],
     extract_fn: Callable[[str, dict[str, Any]], list] | None = None,
+    sec_index_db_path: str | None = None,
 ):
     """Research each additional CIK separately; failures don't erase other paths.
 
     extract_fn accepts (seed_name, fetched_data) and returns HelixFact-like
     objects; callers must not push returned research leads into trusted graph.
     """
-    planned = plan_candidates(probe, max_additional=max_additional)
+    planned = enrich_form_evidence(
+        plan_candidates(probe, max_additional=max_additional), sec_index_db_path)
     for candidate in planned:
         if candidate["research_status"] != "PENDING":
             continue
