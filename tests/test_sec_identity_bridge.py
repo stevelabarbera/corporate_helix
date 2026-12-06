@@ -195,6 +195,32 @@ class IdentityBridgeTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "NO_SEC_IDENTITY")
 
+    def test_selected_registrant_still_preserves_research_inventory(self):
+        path = self.registrant_csv([{
+            "cik": "2074122", "name": "Constellation Software Inc./ADR",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2074122/filing.txt",
+        }])
+        result = resolve_sec_identity(
+            "Constellation Software", None, "Agent",
+            registrant_index_path=path, ticker_lookup=lambda n, a: None,
+        )
+        self.assertEqual(result["cik"], "0002074122")
+        self.assertEqual(result["candidates"][0]["cik"], "0002074122")
+        self.assertFalse(result["identity_verified_lei_cik"])
+
+    def test_selected_ticker_keeps_other_name_candidates_for_research(self):
+        path = self.registrant_csv([{
+            "cik": "27419", "name": "Target Corporation",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/27419/a.txt",
+        }])
+        result = resolve_sec_identity(
+            "Target Corporation", None, "Agent",
+            registrant_index_path=path, ticker_lookup=lambda n, a: "27419",
+        )
+        self.assertEqual(result["status"], "TICKER_EXACT_NAME_CANDIDATE")
+        self.assertEqual(result["candidates"][0]["cik"], "0000027419")
+        self.assertFalse(result["identity_verified_lei_cik"])
+
     def test_malformed_cik_rejected(self):
         for value in ["LEI-ABC", "0", "12345678901", "1a2"]:
             self.assertIsNone(normalize_cik(value))
