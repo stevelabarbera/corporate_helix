@@ -2,10 +2,12 @@
 from __future__ import annotations
 import sys
 import unittest
+import sqlite3
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
-from sec_candidate_research import plan_candidates, research_candidates
+from sec_candidate_research import plan_candidates, research_candidates, enrich_form_evidence
 from iterative_expansion import HelixFact
 
 
@@ -80,6 +82,29 @@ class CandidateResearchTests(unittest.TestCase):
                                      fetch_fn=fetch)
         self.assertEqual([r["research_status"] for r in result["candidates"]],
                          ["RESEARCH_ERROR", "NO_QUALIFYING_MA_FILINGS"])
+
+    def test_form_evidence_separates_adr_and_issuer_reporting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sec.sqlite"
+            with sqlite3.connect(path) as conn:
+                conn.execute("CREATE TABLE sec_filing_refs(cik TEXT, form TEXT)")
+                conn.executemany(
+                    "INSERT INTO sec_filing_refs(cik,form) VALUES (?,?)",
+                    [("0002074122", "F-6"), ("0001113678", "20-F"),
+                     ("0002093695", "D")],
+                )
+            candidates = [
+                {"cik": "0002074122", "registrant_names": ["Constellation Software Inc./ADR"]},
+                {"cik": "0001113678", "registrant_names": ["Constellation Software Inc"]},
+                {"cik": "0002093695", "registrant_names": ["CVC Capital Partners plc"]},
+            ]
+            result = enrich_form_evidence(candidates, str(path))
+            self.assertEqual(result[0]["filing_role_evidence"],
+                             "ADR_DEPOSITARY_PROGRAM_CANDIDATE")
+            self.assertEqual(result[1]["filing_role_evidence"],
+                             "ISSUER_REPORTING_FORMS_OBSERVED")
+            self.assertEqual(result[2]["filing_role_evidence"],
+                             "FORM_D_OFFERING_ONLY_OBSERVED")
 
     def test_zero_budget_preserves_all_leads(self):
         probe = {"cik": None, "ticker_candidate_cik": "111",
