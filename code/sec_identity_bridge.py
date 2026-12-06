@@ -178,6 +178,9 @@ def resolve_sec_identity(
     candidates_by_cik = {r["cik"]: r for r in all_candidates}
     reg_ids = set(candidates_by_cik)
     candidates = list(candidates_by_cik.values())
+    # Research-only inventory: retain candidates even when a single CIK is selected.
+    # The caller must never treat these as verified identity links.
+    candidate_inventory = {"candidates": candidates, "ticker_candidate_cik": cik}
     # A mismatch across two SEC-derived name sources requires review, not
     # an arbitrary selection of a convenient filing identity.
     combined = reg_ids | ({cik} if cik else set())
@@ -203,16 +206,14 @@ def resolve_sec_identity(
                 "crosswalk_status": linked["status"],
                 "registrant_index_status": registrants["status"],
                 "sec_index_status": sqlite_registrants["status"],
-                "candidates": candidates,
-                "ticker_candidate_cik": cik,
+                **candidate_inventory,
                 "collision_ciks": sorted(combined - {cik}),
                 "identity_review_required": True,
             }
         return {
             "status": "AMBIGUOUS_SEC_REGISTRANT",
             "cik": None, "identity_method": "SEC_NAME_DISCOVERY",
-            "candidates": candidates,
-            "ticker_candidate_cik": cik,
+            **candidate_inventory,
             "registrant_index_status": registrants["status"],
             "sec_index_status": sqlite_registrants["status"],
             "crosswalk_status": linked["status"],
@@ -226,6 +227,7 @@ def resolve_sec_identity(
             "registrant_index_status": registrants["status"],
             "sec_index_status": sqlite_registrants["status"],
             "identity_verified_lei_cik": False,
+            **candidate_inventory,
         }
     if len(reg_ids) == 1:
         candidate = candidates[0]
@@ -241,6 +243,7 @@ def resolve_sec_identity(
             "registrant_index_status": registrants["status"],
             "sec_index_status": sqlite_registrants["status"],
             "identity_verified_lei_cik": False,
+            **candidate_inventory,
         }
     return {
         "status": "NO_SEC_IDENTITY",
@@ -249,4 +252,5 @@ def resolve_sec_identity(
         "registrant_index_status": registrants["status"],
         "sec_index_status": sqlite_registrants["status"],
         "identity_verified_lei_cik": False,
+        **candidate_inventory,
     }
