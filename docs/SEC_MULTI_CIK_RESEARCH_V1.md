@@ -74,3 +74,46 @@ conceivable CIKs on the internet. The primary path still uses the original
 identity resolution/trust rules, so this change cannot directly enhance trusted
 graph facts yet. Moving review-only SEC evidence into a later adjudication
 process is a separate task.
+
+## Candidate discovery v2 pilot (2026-12-06)
+
+The selected SEC identity now retains its complete local SEC-name candidate inventory
+in the root `sec_probe.identity_candidates`, even if a single CIK was selected.
+This is research metadata, never verified identity or ASM scope.
+
+Optional `--sec-research-alias "Alternate documented name"` can be repeated to
+query existing registrant-name and SEC SQLite indexes with additional names.
+These aliases only augment the independent research paths; they do not alter
+the trusted identity decision. This does **not** magically discover unknown
+CIKs absent from the available indexes. An alias match must be sourced.
+
+Each candidate research path now includes `observed_form_counts` and
+`filing_role_evidence` when `--sec-index-db` exists. Labels distinguish
+ADR/ F-6 observations, Form D-only observations, issuer periodic-report
+forms, and unknown. They are filing-role **evidence**, not legal-identity
+proofs: SEC filing registrants and issuers can have different relationships,
+and observed forms reflect only the indexed time coverage.
+
+For a Constellation alternate-name pilot, use a name actually found in a
+current official SEC source, for example:
+
+```bash
+python3 code/run_company_ma_expansion.py \
+  --company "Constellation Software" \
+  --sec-index-db data/processed/sec_identity.sqlite \
+  --sec-research-alias "Constellation Software Inc" \
+  --max-sec-research-ciks 4 --json \
+  > data/eval/sec_identity_ab/constellation_multicik_v2.json
+```
+
+Keep v1 output files intact. Run both regression modules:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_sec_identity_bridge.py' -v
+python3 -m unittest discover -s tests -p 'test_sec_candidate_research.py' -v
+```
+
+**Outstanding:** Explicitly discover unindexed issuer CIKs through independently
+sourced SEC registrant evidence and expand the candidate generator without
+implicitly mapping ADR, offering, and operating issuer registrations together.
+The existing SEC M&A form retrieval allowlist is unchanged.
