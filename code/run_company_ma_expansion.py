@@ -41,6 +41,8 @@ def main() -> int:
     ap.add_argument("--max-iterations", type=int, default=10)
     ap.add_argument("--max-gleif-edges", type=int, default=150)
     ap.add_argument("--max-sec-candidates", type=int, default=100)
+    ap.add_argument("--sec-research-alias", action="append", default=[],
+                    help="Additional documented names to research (repeatable, research-only)")
     ap.add_argument("--max-sec-research-ciks", type=int, default=0,
                     help="Max additional SEC CIK candidates to research independently")
     ap.add_argument("--gleif-sec-probes", type=int, default=0,
@@ -159,8 +161,24 @@ def main() -> int:
             )
             return list(provider(research_pivot, 0))
 
+        research_probe = dict(seed.metadata.get("sec_probe") or {})
+        if args.sec_research_alias:
+            alternatives = list(research_probe.get("identity_candidates") or [])
+            for alias in dict.fromkeys(args.sec_research_alias):
+                alternate = resolve_sec_identity(
+                    alias, None, agent,
+                    registrant_index_path=args.sec_registrant_index,
+                    sec_index_db_path=args.sec_index_db,
+                )
+                for item in alternate.get("candidates") or []:
+                    alternatives.append({**item, "source": "ALIAS:" + alias + ":" + item.get("source", "SEC_NAME")})
+                if alternate.get("ticker_candidate_cik"):
+                    alternatives.append({"cik": alternate["ticker_candidate_cik"],
+                                         "source": "ALIAS:" + alias + ":SEC_TICKER_CANDIDATE",
+                                         "registrant_name": alias})
+            research_probe["identity_candidates"] = alternatives
         candidate_research = research_candidates(
-            seed.value, seed.metadata.get("sec_probe") or {},
+            seed.value, research_probe,
             max_additional=args.max_sec_research_ciks,
             fetch_fn=lambda cik: fetch_ma_filings(cik, agent),
             extract_fn=research_extract,
