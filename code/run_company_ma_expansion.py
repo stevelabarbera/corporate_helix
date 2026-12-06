@@ -22,6 +22,7 @@ from ma_cross_source import run_integrated
 from ma_bidirectional import investigate_l2_leads
 from providers.edgar_resolver import fetch_ma_filings
 from sec_identity_bridge import resolve_sec_identity, normalize_cik
+from sec_candidate_research import research_candidates
 
 
 def main() -> int:
@@ -40,12 +41,16 @@ def main() -> int:
     ap.add_argument("--max-iterations", type=int, default=10)
     ap.add_argument("--max-gleif-edges", type=int, default=150)
     ap.add_argument("--max-sec-candidates", type=int, default=100)
+    ap.add_argument("--max-sec-research-ciks", type=int, default=0,
+                    help="Max additional SEC CIK candidates to research independently")
     ap.add_argument("--gleif-sec-probes", type=int, default=0,
                     help="Number of distinct L2 counterparties to investigate with SEC (default: 0)")
     ap.add_argument("--as-of", default=None,
                     help="GLEIF snapshot eligibility date YYYY-MM-DD")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
+    if args.max_sec_research_ciks < 0:
+        ap.error("--max-sec-research-ciks must be nonnegative")
 
     seed = HelixFact(
         fact_type="COMPANY", value=args.company, identifier=args.cik,
@@ -100,6 +105,7 @@ def main() -> int:
                 "identity_candidates": resolved.get("candidates"),
                 "identity_review_required": resolved.get("identity_review_required", False),
                 "identity_collision_ciks": resolved.get("collision_ciks", []),
+                "ticker_candidate_cik": resolved.get("ticker_candidate_cik"),
             })
         if not cik:
             return None
@@ -138,11 +144,34 @@ def main() -> int:
         max_probes=args.gleif_sec_probes,
     )
 
+    # Secondary research is deliberately outside trusted graph expansion.
+    # Candidate CIKs and their extracted leads remain separate and REVIEW-only.
+    candidate_research = None
+    if args.max_sec_research_ciks:
+        def research_extract(company_name, payload):
+            research_pivot = HelixFact(
+                fact_type="COMPANY", value=company_name, source="SEC_RESEARCH",
+                confidence="LOW", status="REVIEW", pivot_eligible=False,
+            )
+            provider = EdgarMAExpansionProvider(
+                fetch_filings_fn=lambda pivot: payload,
+                authorize_pivot_fn=None,
+            )
+            return list(provider(research_pivot, 0))
+
+        candidate_research = research_candidates(
+            seed.value, seed.metadata.get("sec_probe") or {},
+            max_additional=args.max_sec_research_ciks,
+            fetch_fn=lambda cik: fetch_ma_filings(cik, agent),
+            extract_fn=research_extract,
+        )
+
     if args.json:
         print(json.dumps({
             **result.to_dict(),
             "cross_source": integration,
             "gleif_to_sec_research": reverse,
+            "sec_candidate_research": candidate_research,
         }, indent=2, ensure_ascii=False))
         return 0
 
@@ -155,6 +184,9 @@ def main() -> int:
     print(f"Facts       : {len(result.facts)}")
     print(f"GLEIF edges : {integration['relationship_facts']}")
     print(f"SEC links   : {len(integration['links'])}")
+    if candidate_research is not None:
+        print("Additional SEC CIKs researched:", candidate_research["investigated_additional"])
+        print("SEC CIK paths deferred:", candidate_research["deferred"])
     print(f"L2 leads    : {reverse['leads_found']} ({reverse['leads_probed']} SEC-probed)")
     print()
     for fact in result.facts:
