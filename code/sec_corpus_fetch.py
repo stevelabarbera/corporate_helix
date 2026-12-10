@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Fetch one indexed SEC accession and its complete directory into local corpus.
+
+Network requests are strictly bounded to official SEC archive paths and sent
+serially with explicit pacing. Indexing/document ingestion is restartable:
+already archived bytes are checked before being reused. Failed requests are
+recorded, never interpreted as 'no M&A'. This does not invoke M&A extraction.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sqlite3
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from sec_corpus_manifest import (
+    SEC_ARCHIVE, archive_document, document_url, enumerate_documents,
+    initialize, normalize_cik, utcnow, validate_accession,
+)
+
+NETWORK_SCHEMA = """
+CREATE TABLE IF NOT EXISTS corpus_fetch_failures(
+    cik TEXT NOT NULL,
+    accession TEXT NOT NULL,
+    filename TEXT NOT NULL,
+    error TEXT NOT NULL,
+    attempted_at TEXT NOT NULL,
+    PRIMARY KEY(cik,accession,filename)
+);
+"""
+
+class SecFetcher:
+    def __init__(self, user_agent, *, delay=0.5, retries=2, timeout=45,
+                 max_bytes=100_000_000, transport=None, sleeper=None):
+        if not user_agent or "example.com" in user_agent or "YOUR_REAL" in user_agent:
+            raise ValueError("Set SEC_USER_AGENT with genuine contact information")
+        if delay < 0.11 or retries < 0 or max_bytes < 1024:
+            raise ValueError("Unsafe rate limit, retry count or byte cap")
+        self.user_agent = user_agent
+        self.delay = delay
+        self.retries = retries
+        self.timeout = timeout
+        self.max_bytes = max_bytes
+        self.transport = transport or urllib.request.urlopen
+        self.sleeper = sleeper or time.sleep
+        self._requests = 0
+
+    def get(self, url):
+        if not url.startswith(SEC_ARCHIVE + "/"):
+            raise ValueError("SEC archive URL required")
+        last = None
+        for attempt in range(self.retries + 1):
+            if self._requests:
+                self.sleeper(self.delay * (2 ** attempt))
+            self._requests += 1
+            req = urllib.request.Request(url, headers={
+                "User-Agent": self.user_agent, "Accept-Encoding": "identity"})
+            try:
+                with self.transport(req, timeout=self.timeout) as response:
+                    # Avoid reading an unbounded remote response.
+                    content = response.read(self.max_bytes + 1)
+                    if len(content) > self.max_bytes:
+                        raise ValueError(f"SEC response exceeds {self.max_bytes} bytes")
+                    if not content:
+                        raise ValueError("Empty SEC response")
+                    return content
+            except urllib.error.HTTPError as exc:
+                last = exc
+                if exc.code not in (429, 500, 502, 503, 504):
+                    raise
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last = exc
+        raise last
+
+def _record_failure(db_path, cik, accession, filename, error, *, is_listing):
+    with sqlite3.connect(db_path) as db:
+        initialize(db)
+        db.executescript(NETWORK_SCHEMA)
+        with db:
+            db.execute(
+                "INSERT INTO corpus_fetch_failures VALUES (?,?,?,?,?) "
+                "ON CONFLICT(cik,accession,filename) DO UPDATE SET "
+                "error=excluded.error,attempted_at=excluded.attempted_at",
+                (cik, accession, filename, str(error)[:900], utcnow()),
+            )
+            if is_listing:
+                db.execute("UPDATE corpus_filings SET listing_status='FAILED' "
+                           "WHERE cik=? AND accession=?", (cik, accession))
+            else:
+                db.execute(
+                    "UPDATE corpus_documents SET status='FAILED', error_reason=? "
+                    "WHERE cik=? AND accession=? AND filename=? "
+                    "AND status NOT IN ('ANALYZED','ANALYZED_NO_MA')",
+                    (str(error)[:900], cik, accession, filename),
+                )
+
+def _clear_failure(db_path, cik, accession, name):
+    with sqlite3.connect(db_path) as db:
+        with db:
+            db.execute("DELETE FROM corpus_fetch_failures WHERE "
+                       "cik=? AND accession=? AND filename=?", (cik, accession, name))
+
+def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
+                    max_documents=None):
+    """Fetch the saved directory list and every pending file (or bounded sample).
+
+    max_documents is for deliberate pilot tests; it does not change inventory.
+    """
+    cik = normalize_cik(cik)
+    accession = validate_accession(accession)
+    if max_documents is not None and max_documents < 0:
+        raise ValueError("max_documents must be >= 0")
+    with sqlite3.connect(db_path) as db:
+        initialize(db)
+        db.executescript(NETWORK_SCHEMA)
+        row = db.execute(
+            "SELECT listing_file,listing_status FROM corpus_filings "
+            "WHERE cik=? AND accession=?", (cik, accession)).fetchone()
+    if row is None:
+        raise ValueError("Unknown filing; seed submissions before fetching")
+
+    result = {"cik": cik, "accession": accession, "listing": None,
+              "documents_downloaded": 0, "documents_reused": 0,
+              "document_errors": [], "deferred_budget": 0}
+    listing_file, listing_status = row
+    if listing_status == "ENUMERATED" and listing_file and Path(listing_file).is_file():
+        listing_path = Path(listing_file)
+        result["listing"] = "REUSED"
+    else:
+        listing_url = (f"{SEC_ARCHIVE}/{int(cik)}/{accession.replace('-', '')}/index.json")
+        try:
+            listing_bytes = fetcher.get(listing_url)
+            with tempfile.TemporaryDirectory() as tmp:
+                temporary = Path(tmp) / "index.json"
+                temporary.write_bytes(listing_bytes)
+                enumerate_documents(db_path, cik, accession, temporary, archive_dir)
+            result["listing"] = "FETCHED"
+            _clear_failure(db_path, cik, accession, "@listing")
+        except Exception as exc:
+            _record_failure(db_path, cik, accession, "@listing",
+                            f"{type(exc).__name__}: {exc}", is_listing=True)
+            result["listing"] = "FAILED"
+            result["listing_error"] = f"{type(exc).__name__}: {exc}"
+            return result
+
+    with sqlite3.connect(db_path) as db:
+        docs = db.execute(
+            "SELECT filename,source_url,status,sha256,stored_path "
+            "FROM corpus_documents WHERE cik=? AND accession=? ORDER BY filename",
+            (cik, accession)).fetchall()
+    attempted = 0
+    for filename, url, status, digest, stored in docs:
+        if status in ("DOWNLOADED", "ANALYZED", "ANALYZED_NO_MA") and stored and Path(stored).is_file():
+            result["documents_reused"] += 1
+            continue
+        if max_documents is not None and attempted >= max_documents:
+            result["deferred_budget"] += 1
+            continue
+        attempted += 1
+        try:
+            # Never use an untrusted stored URL for outbound requests: derive
+            # the SEC-only destination from validated accession+filename.
+            expected_url = document_url(cik, accession, filename)
+            if url != expected_url:
+                raise ValueError("Manifest URL does not match validated SEC archive path")
+            content = fetcher.get(expected_url)
+            with tempfile.TemporaryDirectory() as tmp:
+                temporary = Path(tmp) / "document"
+                temporary.write_bytes(content)
+                archive_document(db_path, cik, accession, filename, temporary, archive_dir)
+            result["documents_downloaded"] += 1
+            _clear_failure(db_path, cik, accession, filename)
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}"
+            _record_failure(db_path, cik, accession, filename, error, is_listing=False)
+            result["document_errors"].append({"filename": filename, "error": error})
+    return result
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--db", default="data/processed/sec_corpus.sqlite")
+    parser.add_argument("--archive-dir", default="data/raw/sec_corpus")
+    parser.add_argument("--cik", required=True)
+    parser.add_argument("--accession", required=True)
+    parser.add_argument("--max-documents", type=int, default=None,
+                        help="Optional pilot cap on new document downloads")
+    parser.add_argument("--delay", type=float, default=0.5)
+    parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--max-bytes", type=int, default=100_000_000)
+    args = parser.parse_args()
+    agent = os.environ.get("SEC_USER_AGENT", "")
+    fetcher = SecFetcher(agent, delay=args.delay, retries=args.retries,
+                         max_bytes=args.max_bytes)
+    print(json.dumps(fetch_accession(args.db, args.cik, args.accession,
+                                     args.archive_dir, fetcher,
+                                     max_documents=args.max_documents),
+                     indent=2, sort_keys=True))
+
+if __name__ == "__main__":
+    main()
