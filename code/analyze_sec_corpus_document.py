@@ -14,6 +14,7 @@ import sqlite3
 from pathlib import Path
 
 from parsers.edgar_ma_extractor import EdgarMAExtractor
+from parsers.sec_dated_share_purchase import detect_dated_corporate_share_purchases
 from providers.edgar_resolver import _decode_filing_bytes, strip_html
 from sec_corpus_manifest import normalize_cik, validate_accession
 
@@ -82,6 +83,10 @@ def inspect_document(db_path, cik, accession, filename, *,
                 "pivot_eligible": False,
                 "asm_scope_authorized": False,
             })
+    # Independent, document-wide precise narrative observations. Keeping
+    # these separate from production parser events makes recall improvements
+    # measurable without modifying established parser or trust semantics.
+    share_purchase_observations = detect_dated_corporate_share_purchases(text)
     return {
         "schema": PILOT_VERSION,
         "source": {"cik": cik, "accession": accession, "form": form,
@@ -94,6 +99,7 @@ def inspect_document(db_path, cik, accession, filename, *,
             "chunk_characters": chunk_chars, "overlap_characters": overlap_chars,
             "chunks_analyzed": len(chunks),
             "raw_event_candidates": len(candidates),
+            "dated_share_purchase_observations": len(share_purchase_observations),
             "completed_event_candidates": sum(
                 e["event"].get("status") == "COMPLETED" for e in candidates),
             "full_text_analyzed_without_form_or_keyword_prefilter": True,
@@ -101,6 +107,7 @@ def inspect_document(db_path, cik, accession, filename, *,
         },
         "chunks": chunk_results,
         "candidates": candidates,
+        "dated_share_purchase_observations": share_purchase_observations,
         "warning": "Candidates are heuristic research observations, not verified deals or ownership.",
     }
 
@@ -128,6 +135,7 @@ def main():
         "output": str(output), "source": report["source"],
         "analysis": report["analysis"],
         "sample_candidates": report["candidates"][:5],
+        "dated_share_purchase_observations": report["dated_share_purchase_observations"],
     }, indent=2, sort_keys=True, default=str))
 
 if __name__ == "__main__":
