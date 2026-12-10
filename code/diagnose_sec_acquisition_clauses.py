@@ -39,10 +39,22 @@ def diagnostic(text, *, cap=50):
         # matches to names elsewhere in a large subsidiary table.
         before = text[max(0,m.start()-180):m.start()]
         after = text[m.end():min(len(text),m.end()+310)]
-        trigger = EXISTING_DONE.search(text[max(0,m.start()-140):m.end()+110])
-        # Existing _target_after receives text immediately after done_re,
-        # which may begin with a nationality/location descriptor.
-        target_window = text[trigger.end():trigger.end()+150] if trigger and trigger.start() <= m.start() else ""
+        # Match a trigger that ACTUALLY contains this acquisition verb,
+        # not merely a different trigger located somewhere in the context.
+        context_start = max(0, m.start() - 140)
+        context = text[context_start:m.end()+110]
+        verb_relative = m.start() - context_start
+        trigger = next(
+            (candidate for candidate in EXISTING_DONE.finditer(context)
+             if candidate.start() <= verb_relative < candidate.end()),
+            None,
+        )
+        # Regex match coordinates above are relative to 'context'; map
+        # back to absolute document offsets before slicing the target.
+        # The original implementation forgot context_start, so a match
+        # at char ~33087 incorrectly sliced text near the table of contents.
+        target_start = context_start + trigger.end() if trigger else None
+        target_window = text[target_start:target_start+150] if target_start is not None else ""
         patterns = {
             "suffix_entity": bool(ENT.match(target_window)),
             "legal_form_entity": bool(ENT_LEGALFORM.match(target_window)),
