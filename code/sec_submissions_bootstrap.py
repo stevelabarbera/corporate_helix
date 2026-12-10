@@ -15,11 +15,9 @@ import json
 import re
 import sqlite3
 from pathlib import Path
-from urllib.parse import quote
 
 from sec_corpus_manifest import (
-    SCHEMA, SEC_ARCHIVE, initialize, normalize_cik, utcnow, validate_accession,
-    safe_filename,
+    SEC_ARCHIVE, initialize, normalize_cik, utcnow, validate_accession,
 )
 
 BASE_URL = "https://data.sec.gov/submissions/"
@@ -80,12 +78,14 @@ def _records(payload):
         seen.add(accession)
         if not isinstance(form, str) or not form.strip() or not isinstance(date, str) or not _ISODATE.fullmatch(date):
             raise ValueError(f"Invalid form/date for {accession}")
-        # Filing primaryDocument may be empty in SEC metadata, especially for
-        # older or unusual filings; preserve the filing regardless.
-        if primary:
-            safe_filename(primary)
-        elif not isinstance(primary, str):
-            raise ValueError("Invalid primaryDocument type")
+        # The SEC submissions primaryDocument field is metadata, NOT a
+        # filename we open or join to a local filesystem path. Real historical
+        # filings can contain relative paths, percent signs or other atypical
+        # names. Retain the original value verbatim: rejecting it here loses
+        # the entire filing inventory. Validate paths only at the later point
+        # where we build an archive URL or filesystem destination.
+        if not isinstance(primary, str):
+            raise ValueError(f"Invalid primaryDocument type for {accession}")
         records.append((accession, form, date, primary))
     return records
 
