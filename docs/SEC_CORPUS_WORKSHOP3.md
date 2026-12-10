@@ -34,6 +34,19 @@ CIK `0001113678` and confirmed that F-7 accession
 - The fetcher is **not** a bulk backfill engine, historical refresh scheduler,
   parser or ownership verification step.
 
+## First local regression defect and fix (2026-12-10)
+
+User ran five network-free fetch tests. Four passed; one failed:
+`test_full_manifest_and_restart_without_duplicate_download` expected two
+document HTTP downloads but received three. The mocked SEC listing includes
+`index.json`, which is itself the file already requested to enumerate the
+accession. The downloader unnecessarily fetched it again and the fixture
+inconsistently expected it to fail. Updated code to archive the **already
+preserved listing bytes** as the `index.json` document entry, without a
+duplicate HTTP request or consuming the new-document download budget.
+Updated expected counts and added a zero-budget regression test. **Fix is
+committed but awaits user's local rerun; no live SEC fetch verified.**
+
 ## Test before any network request
 
 ```bash
