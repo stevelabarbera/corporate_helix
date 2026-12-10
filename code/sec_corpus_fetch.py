@@ -148,6 +148,10 @@ def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
             result["listing_error"] = f"{type(exc).__name__}: {exc}"
             return result
 
+    # The accession listing is itself often listed as index.json. Its exact
+    # bytes are already archived by enumerate_documents(); register those
+    # bytes as the document too, without making a second SEC HTTP request.
+    # This does not consume the optional budget for *new* downloads.
     with sqlite3.connect(db_path) as db:
         docs = db.execute(
             "SELECT filename,source_url,status,sha256,stored_path "
@@ -157,6 +161,27 @@ def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
     for filename, url, status, digest, stored in docs:
         if status in ("DOWNLOADED", "ANALYZED", "ANALYZED_NO_MA") and stored and Path(stored).is_file():
             result["documents_reused"] += 1
+            continue
+        if filename == "index.json":
+            try:
+                expected_url = document_url(cik, accession, filename)
+                if url != expected_url:
+                    raise ValueError("Manifest URL does not match validated SEC archive path")
+                # listing_path comes from the preserved original SEC listing,
+                # not a constructed or untrusted filesystem path.
+                if result["listing"] == "FETCHED":
+                    with sqlite3.connect(db_path) as db:
+                        listing_path = Path(db.execute(
+                            "SELECT listing_file FROM corpus_filings WHERE cik=? AND accession=?",
+                            (cik, accession)).fetchone()[0])
+                archive_document(db_path, cik, accession, filename,
+                                 listing_path, archive_dir)
+                result["documents_reused"] += 1
+                _clear_failure(db_path, cik, accession, filename)
+            except Exception as exc:
+                error = f"{type(exc).__name__}: {exc}"
+                _record_failure(db_path, cik, accession, filename, error, is_listing=False)
+                result["document_errors"].append({"filename": filename, "error": error})
             continue
         if max_documents is not None and attempted >= max_documents:
             result["deferred_budget"] += 1
