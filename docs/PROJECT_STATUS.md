@@ -31,6 +31,16 @@ CVC independently researched two ambiguous candidate CIKs; Constellation
 still only exposed ADR-related CIK `0002074122`, not issuer-candidate
 `0001113678`. This is *not* a full SEC corpus or full-document parser.
 
+**Workshop 3 in progress (2026-12-10):** User's real SEC submissions
+bootstrap yielded **77 filings**, and querying the corpus confirmed the
+previously missing `0001193125-23-205060` **F-7 on 2023-08-07** as PENDING.
+Implemented a paced, explicitly scoped **one-accession** archive fetcher
+(`code/sec_corpus_fetch.py`) with manifest enumeration, SHA-256 original
+bytes, resumable downloads, bounded document budget, and persistent errors;
+[offline tests](../tests/test_sec_corpus_fetch.py) authored but **not yet
+executed locally**, and no live document fetch/analysis is claimed. Next:
+test locally, then fetch the single Constellation filing/exhibits.
+
 **Workshop 2 source-coverage gap confirmed (2026-12-10):** User measured
 1,545,479 filing refs in `sec_identity.sqlite`, **zero from 2023** and
 **zero for Constellation issuer CIK `0001113678`**. Local Workshop 1 corpus
