@@ -27,6 +27,18 @@ The SEC submissions API is a metadata source; document retrieval still
 requires subsequent archive accession listing/document requests. All-source
 coverage requires checking master.idx, older archives and access limitations.
 
+## Real-source regression found (2026-12-10)
+
+The first user run of the official Constellation submissions JSON failed in
+`_records` because the `primaryDocument` metadata did not satisfy
+`safe_filename()` (single-name archive path validation). This **should not
+block filing inventory**: the field is only preserved as evidence and is not
+used for a filesystem path or document URL in this importer. Commit
+`b9c4a7c` preserves all string values verbatim (including unusual historical
+names/relative paths); additional tests ensure fidelity. Path validation
+remains mandatory downstream when resolving actual document URLs and archive
+locations. **The fix awaits the user's local test and real-source rerun.**
+
 ## Test
 
 ```bash
