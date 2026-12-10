@@ -20,6 +20,12 @@ SEC identity/research regression tests successfully** on 2026-12-07.
 CIK fanout is opt-in and evidence-only; full-corpus ingestion and full
 document-analysis remain **NOT IMPLEMENTED**.
 
+**Workshop 1 partial delivery (2026-12-10):** Initial **offline** corpus manifest,
+raw SHA-256 evidence archive and five regression tests committed on the
+active branch; see [SEC_CORPUS_WORKSHOP1.md](SEC_CORPUS_WORKSHOP1.md).
+The tests are authored but **not yet run locally**, and the live downloader,
+full historical backfill, attachment retrieval and analysis queue remain open.
+
 ### MVP execution order
 
 1. [ ] **P0 SEC corpus schema and source manifest:** all filing records for
