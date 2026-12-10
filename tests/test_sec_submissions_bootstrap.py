@@ -64,6 +64,31 @@ class SubmissionBootstrapTests(unittest.TestCase):
             ).fetchone()[0], 2)
         self.assertEqual(self.invoke()["distinct_filing_records"], 2)
 
+    def test_primary_document_metadata_preserved_without_path_interpretation(self):
+        # SEC submission entries are metadata, not filenames to open.
+        # Historical records may contain nested paths or other unusual names.
+        original = json.loads(self.main.read_text())
+        for value in ("folder/report.htm", "legacy%20report.htm",
+                      "../odd-sec-literal", "https://example.invalid/doc.htm", ""):
+            original["filings"]["recent"]["primaryDocument"] = [value]
+            self.main.write_text(json.dumps(original), encoding="utf-8")
+            report = self.invoke()
+            self.assertEqual(report["distinct_filing_records"], 2)
+            with sqlite3.connect(self.db) as conn:
+                value_saved = conn.execute(
+                    "SELECT primary_document FROM corpus_filing_sources "
+                    "WHERE accession=? ORDER BY rowid DESC LIMIT 1",
+                    (self.acc,)
+                ).fetchone()[0]
+            self.assertEqual(value_saved, value)
+
+    def test_nonstring_primary_document_rejected(self):
+        data = json.loads(self.main.read_text())
+        data["filings"]["recent"]["primaryDocument"] = [None]
+        self.main.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "Invalid primaryDocument type"):
+            self.invoke()
+
     def test_rejects_missing_continuation_without_partial_ingest(self):
         self.older.unlink()
         with self.assertRaisesRegex(ValueError, "Missing SEC continuation"):
