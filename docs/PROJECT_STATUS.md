@@ -31,6 +31,15 @@ CVC independently researched two ambiguous candidate CIKs; Constellation
 still only exposed ADR-related CIK `0002074122`, not issuer-candidate
 `0001113678`. This is *not* a full SEC corpus or full-document parser.
 
+**Workshop 1 incremental code committed (2026-12-10):** [SEC corpus runbook](SEC_CORPUS_WORKSHOP1.md),
+`code/sec_corpus_manifest.py`, and `tests/test_sec_corpus_manifest.py`.
+From already-imported SEC master.idx rows, seed all forms/dates for one CIK;
+load a **locally saved** official accession `index.json`; record every
+attachment; preserve individual raw document bytes by SHA-256; report
+pending/downloading/analysis gaps. **No live archive downloader, automatic
+analysis, or local test execution has been verified yet**. Existing M&A
+retriever behavior is unchanged.
+
 **Next work:** Inventory **all SEC forms and exhibits**, starting with
 Constellation CIK `0001113678` and its 2023 F-7 EX-2.1. Persist raw
 documents and a SQLite document manifest; add resumable downloads and
