@@ -31,6 +31,19 @@ CVC independently researched two ambiguous candidate CIKs; Constellation
 still only exposed ADR-related CIK `0002074122`, not issuer-candidate
 `0001113678`. This is *not* a full SEC corpus or full-document parser.
 
+**Workshop 4 extraction pilot staged (2026-12-10):** User verified that
+`d484096dex21.htm` is locally archived with matching SHA-256:
+498,564 raw bytes and 166,835 normalized characters, with WideOrbit
+and Topicus references, acquisition narrative and material subsidiary lists.
+These matches are **not yet validated M&A events**. Added
+`code/analyze_sec_corpus_document.py` to run the existing extractor
+against **all overlapping text chunks** of one archived document, preserving
+source offsets and returning REVIEW-only evidence in a separate JSON
+artifact. Four offline regression tests and
+[Workshop 4 runbook](SEC_CORPUS_WORKSHOP4.md) added. Local tests and
+real parser output **not yet verified**; document analysis status remains
+DOWNLOADED until versioned-state support is implemented.
+
 **Workshop 3 in progress (2026-12-10):** User's real SEC submissions
 bootstrap yielded **77 filings**, and querying the corpus confirmed the
 previously missing `0001193125-23-205060` **F-7 on 2023-08-07** as PENDING.
