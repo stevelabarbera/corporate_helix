@@ -31,6 +31,19 @@ CVC independently researched two ambiguous candidate CIKs; Constellation
 still only exposed ADR-related CIK `0002074122`, not issuer-candidate
 `0001113678`. This is *not* a full SEC corpus or full-document parser.
 
+**Workshop 2 source-coverage gap confirmed (2026-12-10):** User measured
+1,545,479 filing refs in `sec_identity.sqlite`, **zero from 2023** and
+**zero for Constellation issuer CIK `0001113678`**. Local Workshop 1 corpus
+seed consequently returned zero records (complete=false), not evidence
+that the SEC has no filings. Added independent, offline SEC submissions
+bootstrap `code/sec_submissions_bootstrap.py`, tests and
+[SEC_SUBMISSIONS_WORKSHOP2.md](SEC_SUBMISSIONS_WORKSHOP2.md).
+The importer preserves original submissions JSON, **requires all declared
+older continuation pages**, checks disagreements, and adds missing filings
+to the existing corpus without replacing master.idx provenance. **Not yet
+validated on the user's Mac; live document downloader and parser remain
+outstanding.**
+
 **Workshop 1 incremental code committed (2026-12-10):** [SEC corpus runbook](SEC_CORPUS_WORKSHOP1.md),
 `code/sec_corpus_manifest.py`, and `tests/test_sec_corpus_manifest.py`.
 From already-imported SEC master.idx rows, seed all forms/dates for one CIK;
