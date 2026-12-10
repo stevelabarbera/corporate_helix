@@ -73,3 +73,45 @@ network requests and never updates document analysis status.
    accession and then other filings, reporting failures/unsupported.
 5. Run independently labeled known-transaction recall baselines; raw
    keyword mention counts do not measure recall.
+
+## Actual full-text result + focused grammar audit (2026-12-10)
+
+User's real exhibit run with the **validated** `en_core_web_sm` ensemble
+successfully analyzed all 166,835 characters in 16 chunks, but returned
+**0 raw and 0 completed events**. Chunk-level fused ORG counts were:
+`12,15,5,3,1,0,12,0,0,0,2,0,4,6,4,0` (sum **64
+organization observations**, not 64 unique companies). Eight chunks
+contained zero fused ORGs. Neither discovery nor parsing transport failed;
+this is a demonstrated **extractor recall miss**, not evidence that no
+acquisitions occurred.
+
+The current `REGISTRANT_ACQUISITION_NARRATIVE` rule does contain a
+trigger for `the Company acquired 100% of the shares of`, but its
+`_target_after` function requires a fused ORG starting at the very next
+character. The actual sample continues `Netherlands based Total Specific
+Solutions (TSS) B.V.`; a geographic descriptor + parenthetical abbreviation
++ Dutch legal suffix may evade recognition/handoff even when the verb trigger
+matched. This is a hypothesis to validate on the actual archived bytes;
+don't modify the production extractor before examining the evidence.
+
+A new **read-only, no-model/no-network** diagnostic,
+`code/diagnose_sec_acquisition_clauses.py`, enumerates all acquired/acquire/
+acquisition/purchased/merged terms, shows local excerpts, checks the
+existing trigger and suffix-entity start conditions, and preserves the
+report as JSON. It does not create an M&A event or change corpus state.
+Its 3 tests are authored but not locally executed yet.
+
+```bash
+git pull --ff-only
+python3 -m unittest discover -s tests -p 'test_diagnose_sec_acquisition_clauses.py' -v
+python3 code/diagnose_sec_acquisition_clauses.py \
+  --db data/processed/sec_corpus.sqlite \
+  --cik 0001113678 \
+  --accession 0001193125-23-205060 \
+  --filename d484096dex21.htm \
+  --out data/eval/sec_corpus/constellation_f7_ex21_grammar_audit.json
+```
+
+Inspect real source hits before implementing any new M&A grammar. Separate
+dated completed acquisitions from previous dispositions, future proposals,
+subsidiary-table mentions and parent/subsidiary reorganization descriptions.
