@@ -73,8 +73,11 @@ class FullDocumentPilotTests(unittest.TestCase):
         chunks = list(iter_chunks(text,chunk_chars=1200,overlap_chars=200))
         self.assertEqual(chunks[0][:2],(0,1200))
         self.assertEqual(chunks[-1][1],len(text))
-        self.assertEqual("".join(x[2][:1000] for x in chunks[:-1]) + chunks[-1][2],
-                         text)
+        reconstructed = chunks[0][2]
+        for start, end, body in chunks[1:]:
+            overlap = len(reconstructed) - start
+            reconstructed += body[overlap:]
+        self.assertEqual(reconstructed, text)
         with self.assertRaises(ValueError):
             list(iter_chunks(text,chunk_chars=900))
     def test_rejects_unsupported_document_type_without_changing_status(self):
