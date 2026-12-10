@@ -115,3 +115,27 @@ python3 code/diagnose_sec_acquisition_clauses.py \
 Inspect real source hits before implementing any new M&A grammar. Separate
 dated completed acquisitions from previous dispositions, future proposals,
 subsidiary-table mentions and parent/subsidiary reorganization descriptions.
+
+## Real acquisition-clause audit and diagnostic offset correction
+
+User ran all 3 initial diagnostic tests: **PASS**. Real source:
+72 acquisition-related verb occurrences, 70 displayed contexts.
+Two highly relevant explicit source narratives:
+- TSS: `On December 31, 2013, the Company acquired 100% of the
+  shares of Netherlands based Total Specific Solutions (TSS) B.V.`
+- WideOrbit: `On February 23, 2023, the Company purchased 100% of the
+  shares of WideOrbit, a US-based vertical market software provider.`
+
+The diagnostic printed `existing_trigger=True` for TSS but incorrectly
+showed `Target starts: AL INFORMATION FORM TABLE OF CONTENTS...`.
+That is a **diagnostic coordinate bug**: matching in a truncated context
+returns *relative* offsets, but slicing the full document failed to
+add the context start. Fixed to use absolute document offsets and require
+the trigger span to actually contain the inspected verb, rather than
+an unrelated nearby match (`25b3b09`). Added two regression tests
+for 33k-character prefix/absolute offsets and verb association
+(`581888f`). Rerun tests and source diagnostic after pull.
+
+These passages are document-reported historical transaction evidence,
+but the production parser still found **zero** events in full-text
+analysis. They do not establish *current* ownership.
