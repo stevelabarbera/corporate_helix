@@ -64,14 +64,17 @@ class SecArchiveFetchTests(unittest.TestCase):
         result = fetch_accession(self.db, CIK, ACCESSION, self.archive, self.fetcher)
         self.assertEqual(result["listing"], "FETCHED")
         self.assertEqual(result["documents_downloaded"], 2)
-        self.assertEqual(len(result["document_errors"]), 1)
+        self.assertEqual(len(result["document_errors"]), 0)
+        self.assertEqual(result["documents_reused"], 1)
+        self.assertEqual(self.calls.count(ROOT + "/index.json"), 1)
         self.assertEqual(coverage(self.db, CIK)["documents"], 3)
         self.assertEqual(coverage(self.db, CIK)["document_states"],
-                         {"DOWNLOADED": 2, "FAILED": 1})
+                         {"DOWNLOADED": 3})
         again = fetch_accession(self.db, CIK, ACCESSION, self.archive, self.fetcher)
         self.assertEqual(again["listing"], "REUSED")
-        self.assertEqual(again["documents_reused"], 2)
-        self.assertEqual(again["document_errors"][0]["filename"], "index.json")
+        self.assertEqual(again["documents_reused"], 3)
+        self.assertEqual(again["document_errors"], [])
+        self.assertEqual(self.calls.count(ROOT + "/index.json"), 1)
         self.assertEqual(self.calls.count(ROOT + "/primary.htm"), 1)
         self.assertFalse(coverage(self.db, CIK)["complete"])
 
@@ -79,9 +82,24 @@ class SecArchiveFetchTests(unittest.TestCase):
         result = fetch_accession(self.db, CIK, ACCESSION, self.archive,
                                  self.fetcher, max_documents=1)
         self.assertEqual(result["documents_downloaded"], 1)
-        self.assertEqual(result["deferred_budget"], 2)
+        self.assertEqual(result["documents_reused"], 1)
+        self.assertEqual(result["deferred_budget"], 1)
         self.assertEqual(coverage(self.db, CIK)["document_states"],
-                         {"DOWNLOADED": 1, "PENDING": 2})
+                         {"DOWNLOADED": 2, "PENDING": 1})
+
+    def test_zero_new_document_budget_still_preserves_listing_once(self):
+        result = fetch_accession(self.db, CIK, ACCESSION, self.archive,
+                                 self.fetcher, max_documents=0)
+        self.assertEqual(result["documents_downloaded"], 0)
+        self.assertEqual(result["documents_reused"], 1)
+        self.assertEqual(result["deferred_budget"], 2)
+        self.assertEqual(self.calls, [ROOT + "/index.json"])
+        with sqlite3.connect(self.db) as db:
+            stored = db.execute(
+                "SELECT stored_path FROM corpus_documents WHERE cik=? "
+                "AND accession=? AND filename='index.json'",
+                (CIK, ACCESSION)).fetchone()[0]
+        self.assertEqual(Path(stored).read_bytes(), self.listing)
 
     def test_failure_on_listing_is_visible_and_retryable(self):
         self.fail.add(ROOT + "/index.json")
