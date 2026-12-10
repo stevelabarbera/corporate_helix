@@ -139,3 +139,47 @@ for 33k-character prefix/absolute offsets and verb association
 These passages are document-reported historical transaction evidence,
 but the production parser still found **zero** events in full-text
 analysis. They do not establish *current* ownership.
+
+## First review-only narrative recovery (source-grounded)
+
+User reran corrected diagnostic. 72 verb occurrences, first 70 shown;
+at char ~33087 `existing_trigger=True` and target start correctly
+`Netherlands based Total Specific Solutions (TSS) B.V.` with all legacy
+start-of-target entity patterns false. At char ~43576 WideOrbit has
+`existing_trigger=False` because the legacy acquisition rule does not
+include `the Company purchased 100% of the shares of WideOrbit`.
+This confirms **two distinct grammar/target handoff failures**.
+
+Added `code/parsers/sec_dated_share_purchase.py` with an intentionally
+narrow, document-wide, dated share-purchase detector; integrated its
+**separate** observations into `analyze_sec_corpus_document.py` output.
+Observations contain exact document offsets, source text, original target
+text, candidate target name, date, stake and explicit REVIEW-only trust
+flags. No production `EdgarMAExtractor` changes, no graphs, no current
+ownership or ASM scope inference, and no document-state mutation.
+
+Regressions in `tests/test_sec_dated_share_purchase.py` use the two
+actual observed SEC sentence structures and negatives for generic
+strategy, subsidiary lists, financial debentures, stock purchases,
+minority-interest narration, future and undated transactions. **Tests
+not yet run on user's Mac**. This is a precision-first pilot; it will
+not identify the full universe of SEC acquisition grammars.
+
+```bash
+git pull --ff-only
+python3 -m unittest discover -s tests -p 'test_sec_dated_share_purchase.py' -v
+python3 -m unittest discover -s tests -p 'test_analyze_sec_corpus_document.py' -v
+
+python3 code/analyze_sec_corpus_document.py \
+  --db data/processed/sec_corpus.sqlite \
+  --cik 0001113678 \
+  --accession 0001193125-23-205060 \
+  --filename d484096dex21.htm \
+  --out data/eval/sec_corpus/constellation_f7_ex21_fulltext_pilot.json
+```
+
+Expect a new field `dated_share_purchase_observations` in the
+analysis statistics and the detailed output, **but verify actual
+observations before claiming successful recovery**. Production parser
+raw/completed event counts may remain zero; these are intentionally
+separate counters.
