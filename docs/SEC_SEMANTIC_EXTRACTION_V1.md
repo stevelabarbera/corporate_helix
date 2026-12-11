@@ -91,3 +91,24 @@ parser baseline remains unchanged.
    extraction, resolution and current ownership.
 5. Implement cross-sentence references and broader legal transaction
    semantics only after baseline behavior and error analysis.
+
+## Result update — 2026-12-11 (cloud session, not user Mac)
+
+- Ran all outstanding Workshop 1–4 + semantic tests in a clean cloud environment
+  (Python 3.13, spaCy `en_core_web_sm`): 33/34 passed; the single failure was the
+  intended acceptance test (TSS target missed).
+- Root cause: `en_core_web_sm` parses `Netherlands based Total Specific Solutions (TSS) B.V.`
+  with `based` as a verb whose object is the company name, detaching it from the
+  `shares of` chain. Fix: `_name_run()`, a parse-independent fallback that reads
+  the contiguous proper-name run (incl. parenthetical acronym, legal suffix and one
+  `X based` descriptor) from the of-object, then strips the geo descriptor.
+- Added `primary_target` (longest clean name run) as a reviewer-display field — NOT
+  a resolved identity; all trust flags unchanged (REVIEW, no ASM scope).
+- Semantic tests now 5/5 (2 new: TSS → `Total Specific Solutions (TSS) B.V.`,
+  WideOrbit → `WideOrbit` without appositive). Negative controls still emit nothing.
+- Full suite: 597 passed, 2 pre-existing unrelated failures
+  (`test_ma_s2_comparison` needs non-shallow git history;
+  `test_helix_company_root_resolution` expects NTT to resolve, which the newer
+  conservative identity policy now routes to REVIEW_REQUIRED).
+- **Still not run:** full-document semantic pilot on the archived EX-2.1 (lives on
+  user Mac; SEC hosts not reachable from cloud session).

@@ -67,6 +67,47 @@ def _participant_surface(token, sentence):
     hi=min(hi,sentence.end)
     return token.doc[lo:hi].text.strip(" \n\t,;")
 
+_NAME_PUNCT = {"(", ")", "&", "-", ".", ",", "'s"}
+_LEGAL_SUFFIX = re.compile(r"^(?:B\.?V\.?|N\.?V\.?|Inc\.?|LLC|Ltd\.?|Limited|GmbH|AG|S\.?A\.?|plc|Corp\.?|Corporation|Co\.?|L\.?P\.?|S\.?r\.?l\.?|AB|Oy|A/S|SAS|Pty)$", re.I)
+
+def _name_run(token, sentence):
+    """Parse-independent fallback: contiguous proper-name run from token.
+
+    Small spaCy models often misparse descriptors such as
+    'Netherlands based Total Specific Solutions (TSS) B.V.' (treating
+    'based' as a verb), which detaches the real company name from the
+    'shares of' chain. Starting at the of-object, read forward over
+    proper nouns, parenthetical acronyms, legal suffixes and a single
+    'based' descriptor. Stops at the first ordinary word, so appositives
+    like ', a US-based vertical market software provider' are excluded.
+    Returns exact source surface text or None.
+    """
+    if token.pos_ != "PROPN":
+        return None
+    doc=token.doc
+    end=token.i+1
+    i=token.i+1
+    while i < sentence.end:
+        t=doc[i]
+        nxt=doc[i+1] if i+1 < sentence.end else None
+        if t.pos_=="PROPN" or _LEGAL_SUFFIX.match(t.text):
+            end=i+1
+        elif t.lower_ in {"based","-based"} and nxt is not None and nxt.pos_=="PROPN":
+            pass
+        elif t.text in {"(",")","&","-","."}:
+            pass
+        elif t.text=="," and nxt is not None and _LEGAL_SUFFIX.match(nxt.text):
+            pass
+        else:
+            break
+        i+=1
+    # Include a closing parenthesis that belongs to the run.
+    span=doc[token.i:end]
+    text=span.text
+    if text.count("(") > text.count(")") and end < sentence.end and doc[end].text==")":
+        text=doc[token.i:end+1].text
+    return text.strip(" \n\t,;") or None
+
 def _reported_date(sentence):
     m=_DATE.search(sentence.text)
     return m.group(0) if m else None
@@ -105,7 +146,17 @@ def extract_semantic_candidates(text, *, nlp):
             # children, but never invent a target from an unlinked name.
             targets.extend(_walk_of_chain(verb))
             target_names=[]
+            run_names=[]
             for candidate in targets:
+                # Prefer the clean proper-name run (fallback for parser
+                # misattachment); keep the dependency surface as well.
+                run=_name_run(candidate,sentence)
+                if run:
+                    run=_GEO_DESCRIPTOR.sub("",run).strip()
+                    if run and run not in target_names:
+                        target_names.append(run)
+                    if run and run not in run_names:
+                        run_names.append(run)
                 name=_participant_surface(candidate,sentence)
                 name=_GEO_DESCRIPTOR.sub("",name).strip()
                 if name and name not in target_names:
@@ -125,6 +176,9 @@ def extract_semantic_candidates(text, *, nlp):
                 "predicate":verb.text,
                 "actor_candidates":buyers,
                 "target_candidates":target_names,
+                # Longest clean proper-name run; a display convenience for
+                # reviewers, NOT a resolved identity.
+                "primary_target":(max(run_names,key=len) if run_names else None),
                 "reported_date":date,
                 "ownership_percentage":percent.group(0) if percent else None,
                 "start_char":sentence.start_char,

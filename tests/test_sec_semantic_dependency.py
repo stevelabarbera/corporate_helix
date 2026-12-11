@@ -52,3 +52,30 @@ class SemanticDependencyPilotTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+
+class PrimaryTargetTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import spacy
+            cls.nlp=spacy.load("en_core_web_sm")
+        except Exception as exc:  # pragma: no cover
+            raise unittest.SkipTest(f"spaCy model unavailable: {exc}")
+
+    def _primary(self,text):
+        rows=extract_semantic_candidates(text,nlp=self.nlp)
+        self.assertEqual(len(rows),1,rows)
+        return rows[0]
+
+    def test_tss_primary_target_survives_descriptor_misparse(self):
+        row=self._primary(TSS)
+        self.assertEqual(row["primary_target"],"Total Specific Solutions (TSS) B.V.")
+        self.assertEqual(row["reported_date"],"December 31, 2013")
+        self.assertEqual(row["review_status"],"REVIEW")
+        self.assertFalse(row["asm_scope_authorized"])
+
+    def test_wideorbit_primary_target_excludes_appositive(self):
+        row=self._primary(WIDE)
+        self.assertEqual(row["primary_target"],"WideOrbit")
+        self.assertEqual(row["reported_date"],"February 23, 2023")
