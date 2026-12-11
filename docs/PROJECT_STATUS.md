@@ -1,9 +1,98 @@
 # Corporate Helix — Project status and session handoff
 
-**Last reviewed:** 2026-11-15  
-**Current phase:** Identity-resolution quality and configurable evidence scoring  
-**Next work item:** Sempra Energy regression test  
+**Last reviewed:** 2026-12-10  
+**Current phase:** SEC comprehensive local corpus and full-document analysis (accepted architecture; implementation pending)  
+**Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
+
+## CURRENT DIRECTION — read first (2026-12-10)
+
+**Canonical architecture decision:** [ADR_SEC_COMPLETE_CORPUS.md](ADR_SEC_COMPLETE_CORPUS.md).
+This section supersedes earlier selective SEC ingestion/analysis recommendations
+elsewhere in this file. Older sections below are retained as historical records,
+not current development instructions.
+
+**Principle:** Investigate broadly. Preserve every available filing and
+attachment in a locally maintained SEC evidence corpus. Analyze every supported
+document without filing-type or M&A-keyword pre-exclusion. Account explicitly
+for failed, unsupported, and pending documents. Reconcile identities and
+transactions *after* collecting evidence; never turn research hypotheses into
+verified entity identity, current ownership, or ASM scope automatically.
+
+**Freshness:** Complete historical backfill per investigated CIK, then monthly
+incremental SEC refresh for MVP plus on-demand refresh. Optimize processing only
+using measured coverage, recall, precision, storage, and throughput.
+
+**Verified implementation:** PR #19 on `eval/ma-recall-four-baseline` at
+`551716f` added opt-in independent multi-CIK SEC research, preserved
+candidate provenance, alternate-name research, and observed filing-role
+classification. User verified **22/22 focused tests passed** (2026-12-07).
+CVC independently researched two ambiguous candidate CIKs; Constellation
+still only exposed ADR-related CIK `0002074122`, not issuer-candidate
+`0001113678`. This is *not* a full SEC corpus or full-document parser.
+
+**Workshop 4 extraction pilot staged (2026-12-10):** User verified that
+`d484096dex21.htm` is locally archived with matching SHA-256:
+498,564 raw bytes and 166,835 normalized characters, with WideOrbit
+and Topicus references, acquisition narrative and material subsidiary lists.
+These matches are **not yet validated M&A events**. Added
+`code/analyze_sec_corpus_document.py` to run the existing extractor
+against **all overlapping text chunks** of one archived document, preserving
+source offsets and returning REVIEW-only evidence in a separate JSON
+artifact. Four offline regression tests and
+[Workshop 4 runbook](SEC_CORPUS_WORKSHOP4.md) added. Local tests and
+real parser output **not yet verified**; document analysis status remains
+DOWNLOADED until versioned-state support is implemented.
+
+**Workshop 3 in progress (2026-12-10):** User's real SEC submissions
+bootstrap yielded **77 filings**, and querying the corpus confirmed the
+previously missing `0001193125-23-205060` **F-7 on 2023-08-07** as PENDING.
+Implemented a paced, explicitly scoped **one-accession** archive fetcher
+(`code/sec_corpus_fetch.py`) with manifest enumeration, SHA-256 original
+bytes, resumable downloads, bounded document budget, and persistent errors;
+[offline tests](../tests/test_sec_corpus_fetch.py) authored but **not yet
+executed locally**, and no live document fetch/analysis is claimed. Next:
+test locally, then fetch the single Constellation filing/exhibits.
+
+**Workshop 2 source-coverage gap confirmed (2026-12-10):** User measured
+1,545,479 filing refs in `sec_identity.sqlite`, **zero from 2023** and
+**zero for Constellation issuer CIK `0001113678`**. Local Workshop 1 corpus
+seed consequently returned zero records (complete=false), not evidence
+that the SEC has no filings. Added independent, offline SEC submissions
+bootstrap `code/sec_submissions_bootstrap.py`, tests and
+[SEC_SUBMISSIONS_WORKSHOP2.md](SEC_SUBMISSIONS_WORKSHOP2.md).
+The importer preserves original submissions JSON, **requires all declared
+older continuation pages**, checks disagreements, and adds missing filings
+to the existing corpus without replacing master.idx provenance. **Not yet
+validated on the user's Mac; live document downloader and parser remain
+outstanding.**
+
+**Workshop 1 incremental code committed (2026-12-10):** [SEC corpus runbook](SEC_CORPUS_WORKSHOP1.md),
+`code/sec_corpus_manifest.py`, and `tests/test_sec_corpus_manifest.py`.
+From already-imported SEC master.idx rows, seed all forms/dates for one CIK;
+load a **locally saved** official accession `index.json`; record every
+attachment; preserve individual raw document bytes by SHA-256; report
+pending/downloading/analysis gaps. **No live archive downloader, automatic
+analysis, or local test execution has been verified yet**. Existing M&A
+retriever behavior is unchanged.
+
+**Next work:** Inventory **all SEC forms and exhibits**, starting with
+Constellation CIK `0001113678` and its 2023 F-7 EX-2.1. Persist raw
+documents and a SQLite document manifest; add resumable downloads and
+per-document analysis/disposition with parser-version tracking; then broaden
+CIK discovery and rerun frozen regressions. The existing EDGAR retriever
+still filters form families and source text; complete ingestion is
+**NOT YET IMPLEMENTED**.
+
+**Demo target:** A reproducible Constellation acquisition discovery path
+(from name through historical SEC documents to sourced M&A identities), then
+Western Union's M&A-to-ASM identity/domain handoff case. Avoid claiming
+production readiness or complete M&A recall.
+
+**Repository references:** [SEC multi-CIK runbook](SEC_MULTI_CIK_RESEARCH_V1.md),
+[backlog](BACKLOG.md), [PR #19](https://github.com/stevelabarbera/corporate_helix/pull/19).
+
+---
 
 ## Foundational decision — customer-owned evidence and trust policy (2026-11-23)
 
@@ -31,7 +120,7 @@ See [ADR_CUSTOMER_EVIDENCE_TRUST_POLICY.md](ADR_CUSTOMER_EVIDENCE_TRUST_POLICY.m
 
 ## Current engineering strategy: SEC EDGAR + GLEIF reliability
 
-**Primary near-term investment:** Make the two foundational data sources as reliable and measurable as possible before expanding optional graph, dashboard, or standalone infrastructure features.
+**Primary near-term investment (updated 2026-12-10):** Build full SEC ingestion and per-document analysis with coverage reconciliation; preserve GLEIF reliability work and defer nonessential UI. See [current direction](#current-direction--read-first-2026-12-10).
 
 - **SEC EDGAR — unstructured transaction evidence:** Relevant M&A facts appear in different filing families, exhibits, sections, tables, and legal prose. Treat **retrieval/coverage** (did we fetch the relevant document?) separately from **extraction** (did we correctly find and interpret the transaction?). Maintain a filing coverage manifest, independently verified transaction gold sets, parser-miss taxonomy, and frozen regression cohorts. Selectively expand form/exhibit retrieval based on measured incremental yield, not indiscriminate fetching.
 - **GLEIF — structured identity and ownership evidence:** Level 1 legal-entity records and Level 2 relationship records provide structured anchors for entity resolution, parent/child traversal, and candidate discovery. Validate indexing, identifier linkage, endpoint completeness, relationship semantics and dates, CLI integration, and reproducible results. **GLEIF relationship edges are not automatically M&A events** and cannot independently establish a transaction closing or historical acquisition.

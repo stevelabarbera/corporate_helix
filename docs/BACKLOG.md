@@ -1,5 +1,68 @@
 # Helix backlog
 
+## Current highest-priority work — SEC complete corpus (accepted 2026-12-10)
+
+See [ADR_SEC_COMPLETE_CORPUS.md](ADR_SEC_COMPLETE_CORPUS.md) and
+[PROJECT_STATUS.md](PROJECT_STATUS.md) for the current architectural direction.
+This decision **supersedes** older backlog entries that recommend keeping
+filing-form/exhibit allowlists as a permanent ingestion gate or selecting
+documents solely on historical measured M&A yield. Those entries remain
+below as historical context; do not execute them as current policy.
+
+**Principle:** Preserve every discoverable SEC filing and attachment, then
+analyze all supported documents. Maintain full source provenance, document
+coverage states, and parser-versioned analysis. Apply identity, transaction,
+and ASM trust gates after investigation, never during ingestion.
+
+**Current checkpoint (not full implementation):** PR #19 branch
+`eval/ma-recall-four-baseline`, commit `551716f`; user ran **22/22
+SEC identity/research regression tests successfully** on 2026-12-07.
+CIK fanout is opt-in and evidence-only; full-corpus ingestion and full
+document-analysis remain **NOT IMPLEMENTED**.
+
+**Workshop 1 partial delivery (2026-12-10):** Initial **offline** corpus manifest,
+raw SHA-256 evidence archive and five regression tests committed on the
+active branch; see [SEC_CORPUS_WORKSHOP1.md](SEC_CORPUS_WORKSHOP1.md).
+The tests are authored but **not yet run locally**, and the live downloader,
+full historical backfill, attachment retrieval and analysis queue remain open.
+
+### MVP execution order
+
+1. [ ] **P0 SEC corpus schema and source manifest:** all filing records for
+   investigated CIKs, all form families, every available attachment; index
+   source URLs, parent accession, dates, types, hashes, and source snapshots.
+2. [ ] **P0 Raw archive + resilient incremental importer:** preserve bytes,
+   idempotency, checkpoints, failures/retries, SEC-compliant access, and
+   monthly default refresh/on-demand refresh.
+3. [ ] **P0 Full-document processing:** route every supported document
+   through analysis (including exhibits and non-keyword sections); record
+   ANALYZED/FAILED/UNSUPPORTED/PENDING and analysis version.
+4. [ ] **P0 Reconciliation gate:** compare discovered filing/doc inventory
+   versus downloaded/processed/skipped/failure counts; no complete claim
+   while unresolved items exist.
+5. [ ] **P0 Constellation regression:** CIK `0001113678`, 2023 F-7
+   `0001193125-23-205060`, EX-2.1
+   `d484096dex21.htm`. Reproduce missed acquisition text from raw
+   locally preserved evidence, separating retrieval from extraction misses.
+6. [ ] **P0 Expanded SEC CIK candidate discovery:** keep ADR CIK
+   `0002074122` and separate issuer CIK `0001113678` as independent
+   researched registrations supported by records; no automatic identity
+   merger. Preserve CVC multi-CIK regression.
+7. [ ] **P0 Evidence-backed M&A evaluation:** rerun Constellation/CVC and
+   frozen 16-company cases after integration; track coverage, known-event
+   recall, precision, source role and stage of failure.
+8. [ ] **P1 Demo handoff:** reproducible company-to-M&A inventory and
+   evidence-backed related entity identities; optional Western Union
+   company-to-domain candidate example with current/historical attribution.
+9. [ ] **P1 Documentation/release hygiene:** reconcile stacked PRs and
+   update branch tests and handoff docs after implementation.
+
+**Deferred benchmarking:** Merck pharmaceutical/university-spinout discovery
+and broad hostname attribution remain future test cases; they should not
+block the SEC ingestion MVP.
+
+---
+
 ## Customer-owned evidence and trust policy (P0 design, 2026-11-23)
 
 **Accepted architectural decision:** [ADR_CUSTOMER_EVIDENCE_TRUST_POLICY.md](ADR_CUSTOMER_EVIDENCE_TRUST_POLICY.md). Helix must accept customer-supplied evidence as a first-class input and support **per-tenant configurable authority, confidence, verification, disposition and permitted use**. Organization-asserted is not independently verified; accepted identity is not ASM scanning authorization. Preserve append-only provenance, decision/policy versions, conflicts, tenant isolation and future reevaluation.
