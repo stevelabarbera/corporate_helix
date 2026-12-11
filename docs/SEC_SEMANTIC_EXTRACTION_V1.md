@@ -112,3 +112,58 @@ parser baseline remains unchanged.
   conservative identity policy now routes to REVIEW_REQUIRED).
 - **Still not run:** full-document semantic pilot on the archived EX-2.1 (lives on
   user Mac; SEC hosts not reachable from cloud session).
+
+## Constellation full-corpus result — 2026-12-11 (cloud session, live SEC)
+
+Fetched **all 77** Constellation Software (CIK `0001113678`) SEC filings via
+submissions bootstrap + `sec_corpus_fetch.py` (UA = `$SEC_USER_AGENT`).
+400 documents inventoried: 337 downloaded, 63 FAILED (EDGAR lists
+`*-index-headers.html` / legacy `0001.txt` for older filings but serves 404 —
+recorded, not silent). Note: EX-2.1 downloaded here as 498,563 bytes vs.
+498,564 on user Mac (1-byte difference, SHA differs; each run verifies its own
+stored hash — investigate before comparing archives byte-for-byte).
+
+New `code/run_sec_semantic_corpus.py` analyzes **every** archived document
+for a CIK with an explicit disposition per document:
+ANALYZED 214, CONTAINER_DUPLICATE 77 (full-submission `.txt`, its parts are
+analyzed individually), UNSUPPORTED_TYPE 46 (images/pdf), NOT_ARCHIVED 63.
+Long documents are processed in paragraph-bounded 100k-char chunks with
+absolute offsets preserved (prevents OOM on 4 MB submissions).
+
+```bash
+PYTHONPATH=code python3 code/run_sec_semantic_corpus.py \
+  --db data/processed/sec_corpus.sqlite --cik 0001113678 \
+  --out data/eval/sec_corpus/constellation_corpus_semantic_v1.json
+```
+
+Candidates: 268 total — **36 STRONG**, 24 CONDITIONAL (call/put options,
+rights), 208 WEAK (strategy prose, table labels). Nothing dropped.
+STRONG collapses to **six distinct dated transactions** (all REVIEW-only):
+
+| Date | Target (primary_target) | Stake | Forms |
+| --- | --- | --- | --- |
+| 2013-05-31 | QuadraMed Corporation | 100% | F-7 |
+| 2013-12-31 | Total Specific Solutions (TSS) B.V. | 100% | F-7, F-7 POS |
+| 2014-12-23 | Constellation Software Netherlands Holdings Coöperatief U.A. (TSS minority owners' 33.29%) | 33.29% | F-7, F-7 POS |
+| 2022-01-03 | Adapt IT Holdings Limited | 63.51% | F-7, F-7 POS |
+| 2022-05-16 | Sygnity S.A. | 72.68% | F-7, F-7 POS |
+| 2023-02-22/23 | WideOrbit | 100% | F-7 |
+
+Baseline production extractor on the EX-2.1 alone: **0 events**.
+
+Fixes made to reach this (each with a regression test, 25 semantic tests):
+- proper-name-run fallback (descriptor misparse; compound heads like `U.A.`)
+- `primary_target` must follow the predicate (blocks headings)
+- **bug:** modal filter matched lemma `may`, so the month *May* silently
+  dropped every May-dated transaction (QuadraMed, Sygnity); now requires tag `MD`
+- governing date = nearest date within 400 chars of the predicate (tables merged
+  into one spaCy "sentence" picked up page-header dates)
+- capitalized predicate (`Acquired` table row label) cannot be STRONG
+- `signal_tier` STRONG / CONDITIONAL / WEAK ranking
+
+Known gaps (next): name variants not yet reconciled (TSS / Total Specific
+Solutions B.V. / stray `B.V.`; WideOrbit Feb 22 vs 23 across documents);
+no independent gold list yet for Constellation recall; only issuer CIK —
+Constellation's large acquisition volume mostly happens via subsidiaries
+(Topicus, Lumine, etc.) and is disclosed in Canadian (SEDAR+) filings, so
+SEC alone will understate it.

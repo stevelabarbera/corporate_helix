@@ -14,7 +14,28 @@ from parsers.sec_semantic_dependency import VERSION,extract_semantic_candidates
 from providers.edgar_resolver import _decode_filing_bytes,strip_html
 from sec_corpus_manifest import normalize_cik,validate_accession
 
-def analyze(db_path,cik,accession,filename,model="en_core_web_sm"):
+CHUNK_CHARS=100_000
+
+def _paragraph_chunks(text,limit=CHUNK_CHARS):
+    """Split at paragraph breaks into <=limit pieces (bounded memory).
+
+    Yields (absolute_offset, chunk). Every character is covered exactly
+    once; a paragraph longer than the limit is split at the last sentence
+    end before the limit, else hard-split.
+    """
+    i=0; n=len(text)
+    while i<n:
+        j=min(i+limit,n)
+        if j<n:
+            k=text.rfind("\n\n",i,j)
+            if k<=i:
+                k=text.rfind(". ",i,j)
+                k=k+1 if k>i else j
+            j=k
+        yield i,text[i:j]
+        i=j
+
+def analyze(db_path,cik,accession,filename,model="en_core_web_sm",nlp=None):
     import spacy
     cik=normalize_cik(cik)
     accession=validate_accession(accession)
@@ -37,12 +58,17 @@ def analyze(db_path,cik,accession,filename,model="en_core_web_sm"):
         text=_decode_filing_bytes(raw)
     else:
         raise ValueError("Unsupported document type for first semantic pilot")
-    nlp=spacy.load(model)
+    if nlp is None:
+        nlp=spacy.load(model)
     if "parser" not in nlp.pipe_names:
         raise ValueError("A spaCy dependency parser is required")
-    if len(text)>nlp.max_length:
-        nlp.max_length=len(text)+1
-    candidates=extract_semantic_candidates(text,nlp=nlp)
+    candidates=[]
+    for base,chunk in _paragraph_chunks(text):
+        if len(chunk)>nlp.max_length:
+            nlp.max_length=len(chunk)+1
+        for c in extract_semantic_candidates(chunk,nlp=nlp):
+            c["start_char"]+=base; c["end_char"]+=base
+            candidates.append(c)
     return {
         "schema":VERSION,
         "source":{"cik":cik,"accession":accession,"filename":filename,

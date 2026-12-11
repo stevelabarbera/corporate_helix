@@ -79,3 +79,70 @@ class PrimaryTargetTests(unittest.TestCase):
         row=self._primary(WIDE)
         self.assertEqual(row["primary_target"],"WideOrbit")
         self.assertEqual(row["reported_date"],"February 23, 2023")
+
+
+class SignalTierTests(unittest.TestCase):
+    """Real Constellation F-7 EX-2.1 sentence shapes (2026-12-11 run)."""
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import spacy
+            cls.nlp=spacy.load("en_core_web_sm")
+        except Exception as exc:  # pragma: no cover
+            raise unittest.SkipTest(f"spaCy model unavailable: {exc}")
+
+    def _tiers(self,text):
+        return [r["signal_tier"] for r in extract_semantic_candidates(text,nlp=self.nlp)]
+
+    def test_dated_completed_purchases_are_strong(self):
+        self.assertEqual(self._tiers(TSS),["STRONG"])
+        self.assertEqual(self._tiers(WIDE),["STRONG"])
+
+    def test_call_option_is_conditional_not_strong(self):
+        text=("Commencing at any time after December 31, 2023, CSI was entitled to "
+              "exercise a call option to purchase all of the Minority Owners' interests "
+              "in Constellation Software Netherlands Holdings Coop.")
+        self.assertNotIn("STRONG",self._tiers(text))
+
+    def test_strategy_prose_is_weak(self):
+        text=("We sometimes acquire VMS businesses with declining revenue, concentrated "
+              "customer bases, low relative market share and well-funded competitors.")
+        self.assertTrue(all(t=="WEAK" for t in self._tiers(text)))
+
+    def test_month_is_never_a_target(self):
+        text=("Generally, one third of the Common Shares acquired pursuant to the plan "
+              "will be released from escrow on the first business day in January.")
+        for r in extract_semantic_candidates(text,nlp=self.nlp):
+            self.assertNotEqual(r["primary_target"],"January")
+
+
+class CompoundHeadTests(SignalTierTests):
+    def test_compound_name_with_suffix_head_is_whole(self):
+        rows=extract_semantic_candidates(MINORITY,nlp=self.nlp)
+        self.assertEqual(rows[0]["primary_target"],
+                         "Constellation Software Netherlands Holdings Cooperatief U.A.")
+
+
+class HeadingLeakTests(SignalTierTests):
+    def test_heading_before_predicate_is_not_primary_target(self):
+        text=("Description of the Transaction and Acquisition Accounting On December 31, 2013, "
+              "the Company acquired 100% of the shares of TSS for aggregate cash consideration.")
+        rows=extract_semantic_candidates(text,nlp=self.nlp)
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertNotIn("Accounting",r["primary_target"] or "")
+
+
+class MayMonthRegressionTests(SignalTierTests):
+    def test_may_dated_acquisition_is_not_treated_as_modal(self):
+        text=("On May 31, 2013, the Company acquired 100% of the shares of QuadraMed "
+              "Corporation (“QuadraMed”) for aggregate cash consideration of $76,731.")
+        rows=extract_semantic_candidates(text,nlp=self.nlp)
+        strong=[r for r in rows if r["signal_tier"]=="STRONG"]
+        self.assertEqual(len(strong),1,rows)
+        self.assertEqual(strong[0]["primary_target"],"QuadraMed Corporation")
+        self.assertEqual(strong[0]["reported_date"],"May 31, 2013")
+
+    def test_real_modal_may_still_excluded(self):
+        text="The Company may acquire 100% of the shares of Example Holdings Inc. in the future."
+        self.assertEqual(extract_semantic_candidates(text,nlp=self.nlp),[])

@@ -67,6 +67,26 @@ def _participant_surface(token, sentence):
     hi=min(hi,sentence.end)
     return token.doc[lo:hi].text.strip(" \n\t,;")
 
+_MONTHS = {"january","february","march","april","may","june","july","august",
+           "september","october","november","december"}
+# Option/right language describes a possible future purchase, not a
+# completed transaction. Kept as evidence, tiered CONDITIONAL.
+_CONDITIONAL = re.compile(r"\b(?:option to|right to|at its option|entitled to|has the right|call option|put option)\b",re.I)
+
+def _signal_tier(verb, sentence, date, primary_target):
+    """Reviewer ranking only; never drops a candidate (no silent omission).
+
+    STRONG: past-tense predicate, explicit date and a proper-name target.
+    CONDITIONAL: option/right language. WEAK: everything else (strategy
+    prose, generic 'businesses that we acquire', etc.).
+    """
+    if _CONDITIONAL.search(sentence.text):
+        return "CONDITIONAL"
+    # Capitalized predicate = table row label/heading ('Acquired'), not prose.
+    if date and primary_target and verb.tag_ in {"VBD","VBN"} and not verb.text[:1].isupper():
+        return "STRONG"
+    return "WEAK"
+
 _NAME_PUNCT = {"(", ")", "&", "-", ".", ",", "'s"}
 _LEGAL_SUFFIX = re.compile(r"^(?:B\.?V\.?|N\.?V\.?|Inc\.?|LLC|Ltd\.?|Limited|GmbH|AG|S\.?A\.?|plc|Corp\.?|Corporation|Co\.?|L\.?P\.?|S\.?r\.?l\.?|AB|Oy|A/S|SAS|Pty)$", re.I)
 
@@ -82,14 +102,23 @@ def _name_run(token, sentence):
     like ', a US-based vertical market software provider' are excluded.
     Returns exact source surface text or None.
     """
-    if token.pos_ != "PROPN":
+    if token.pos_ != "PROPN" or token.lower_ in _MONTHS:
         return None
     doc=token.doc
+    # The dependency head may be the *last* token of a compound name
+    # (e.g. 'U.A.' in '... Holdings Cooperatief U.A.'); extend left over
+    # the contiguous proper-noun prefix first.
+    start=token.i
+    while (start-1 >= sentence.start and doc[start-1].pos_=="PROPN"
+           and doc[start-1].lower_ not in _MONTHS):
+        start-=1
     end=token.i+1
     i=token.i+1
     while i < sentence.end:
         t=doc[i]
         nxt=doc[i+1] if i+1 < sentence.end else None
+        if t.lower_ in _MONTHS:
+            break
         if t.pos_=="PROPN" or _LEGAL_SUFFIX.match(t.text):
             end=i+1
         elif t.lower_ in {"based","-based"} and nxt is not None and nxt.pos_=="PROPN":
@@ -102,15 +131,30 @@ def _name_run(token, sentence):
             break
         i+=1
     # Include a closing parenthesis that belongs to the run.
-    span=doc[token.i:end]
+    span=doc[start:end]
     text=span.text
     if text.count("(") > text.count(")") and end < sentence.end and doc[end].text==")":
-        text=doc[token.i:end+1].text
-    return text.strip(" \n\t,;") or None
+        text=doc[start:end+1].text
+    text=text.strip(" \n\t,;") or None
+    return (text,start) if text else None
 
-def _reported_date(sentence):
-    m=_DATE.search(sentence.text)
-    return m.group(0) if m else None
+_DATE_WINDOW=400
+
+def _reported_date(sentence, verb=None):
+    """Date governing the predicate: nearest explicit date within
+    _DATE_WINDOW chars (prefer preceding). Table blocks merged into one
+    'sentence' otherwise pick up unrelated page-header dates."""
+    matches=list(_DATE.finditer(sentence.text))
+    if not matches:
+        return None
+    if verb is None:
+        return matches[0].group(0)
+    pos=verb.idx-sentence.start_char
+    before=[m for m in matches if m.end()<=pos and pos-m.end()<=_DATE_WINDOW]
+    if before:
+        return before[-1].group(0)
+    after=[m for m in matches if m.start()>=pos and m.start()-pos<=_DATE_WINDOW]
+    return after[0].group(0) if after else None
 
 def extract_semantic_candidates(text, *, nlp):
     doc=nlp(text)
@@ -126,7 +170,10 @@ def extract_semantic_candidates(text, *, nlp):
             # Non-event modal and conditional mentions do not represent a
             # completed transaction. Keep uncertainty explicit otherwise.
             lower=sent_text.casefold()
-            if any(t.lemma_.casefold() in {"will","may","might","could","would","should"} and t.i < verb.i for t in sentence):
+            # tag_ MD = modal auxiliary. Lemma alone is wrong: the month
+            # 'May' (PROPN) lemmatizes to 'may' and silently dropped every
+            # May-dated transaction (e.g. QuadraMed, May 31, 2013).
+            if any(t.tag_=="MD" and t.lemma_.casefold() in {"will","may","might","could","would","should"} and t.i < verb.i for t in sentence):
                 continue
             buyers=[]
             if agents:
@@ -150,12 +197,15 @@ def extract_semantic_candidates(text, *, nlp):
             for candidate in targets:
                 # Prefer the clean proper-name run (fallback for parser
                 # misattachment); keep the dependency surface as well.
-                run=_name_run(candidate,sentence)
-                if run:
+                found=_name_run(candidate,sentence)
+                if found:
+                    run,run_start=found
                     run=_GEO_DESCRIPTOR.sub("",run).strip()
                     if run and run not in target_names:
                         target_names.append(run)
-                    if run and run not in run_names:
+                    # Primary target must follow the predicate; text before
+                    # it is usually a heading or the buyer, not the target.
+                    if run and run_start > verb.i and run not in run_names:
                         run_names.append(run)
                 name=_participant_surface(candidate,sentence)
                 name=_GEO_DESCRIPTOR.sub("",name).strip()
@@ -167,9 +217,10 @@ def extract_semantic_candidates(text, *, nlp):
             corporate_clue=any(t.lemma_.lower() in _CORPORATE_INSTRUMENTS for t in sentence)
             if excluded or not corporate_clue or not target_names:
                 continue
-            date=_reported_date(sentence)
+            date=_reported_date(sentence,verb)
             percent=_PERCENT.search(sent_text)
             # Spacy sentence offsets are absolute to full original text.
+            primary=(max(run_names,key=len) if run_names else None)
             candidates.append({
                 "detector_version":VERSION,
                 "event_type":"ACQUISITION_CANDIDATE",
@@ -178,7 +229,8 @@ def extract_semantic_candidates(text, *, nlp):
                 "target_candidates":target_names,
                 # Longest clean proper-name run; a display convenience for
                 # reviewers, NOT a resolved identity.
-                "primary_target":(max(run_names,key=len) if run_names else None),
+                "primary_target":primary,
+                "signal_tier":_signal_tier(verb,sentence,date,primary),
                 "reported_date":date,
                 "ownership_percentage":percent.group(0) if percent else None,
                 "start_char":sentence.start_char,

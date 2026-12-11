@@ -1,6 +1,6 @@
 # Corporate Helix — Project status and session handoff
 
-**Last reviewed:** 2026-12-10  
+**Last reviewed:** 2026-12-11  
 **Current phase:** SEC comprehensive local corpus and full-document analysis (accepted architecture; implementation pending)  
 **Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
@@ -30,6 +30,18 @@ classification. User verified **22/22 focused tests passed** (2026-12-07).
 CVC independently researched two ambiguous candidate CIKs; Constellation
 still only exposed ADR-related CIK `0002074122`, not issuer-candidate
 `0001113678`. This is *not* a full SEC corpus or full-document parser.
+
+**Constellation end-to-end on live SEC data (2026-12-11, cloud session):**
+All 77 issuer filings / 400 documents inventoried and every document given an
+explicit disposition; new corpus-wide semantic runner
+(`code/run_sec_semantic_corpus.py`) on branch `feat/semantic-ma-extraction-v1`
+yields six distinct dated REVIEW-only transactions (QuadraMed 2013, TSS 2013,
+TSS minority restructuring 2014, Adapt IT 2022, Sygnity 2022, WideOrbit 2023)
+where the production extractor found 0 on the F-7 exhibit. Fixed a silent-drop
+bug (month "May" treated as modal). Details and gaps:
+[SEC_SEMANTIC_EXTRACTION_V1.md](SEC_SEMANTIC_EXTRACTION_V1.md).
+**Next:** reconcile target-name variants into one transaction record, build a
+small independent Constellation gold list, then a demo-ready report.
 
 **Workshop 4 extraction pilot staged (2026-12-10):** User verified that
 `d484096dex21.htm` is locally archived with matching SHA-256:
