@@ -1,5 +1,127 @@
 {
   "schema": "SEMANTIC_MA_DEPENDENCY_V1_CORPUS",
+  "form_yield": [
+    {
+      "form": "F-7",
+      "filings": 3,
+      "documents": 66,
+      "analyzed": 34,
+      "strong": 28,
+      "conditional": 18,
+      "weak": 127,
+      "distinct_strong_date_target_pairs": 12
+    },
+    {
+      "form": "F-7 POS",
+      "filings": 3,
+      "documents": 42,
+      "analyzed": 23,
+      "strong": 8,
+      "conditional": 4,
+      "weak": 50,
+      "distinct_strong_date_target_pairs": 6
+    },
+    {
+      "form": "4",
+      "filings": 37,
+      "documents": 148,
+      "analyzed": 75,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 4,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "SC 13D/A",
+      "filings": 18,
+      "documents": 75,
+      "analyzed": 39,
+      "strong": 0,
+      "conditional": 1,
+      "weak": 19,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "4/A",
+      "filings": 3,
+      "documents": 12,
+      "analyzed": 7,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 2,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "F-X",
+      "filings": 3,
+      "documents": 12,
+      "analyzed": 9,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 0,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "SC 13D",
+      "filings": 3,
+      "documents": 12,
+      "analyzed": 5,
+      "strong": 0,
+      "conditional": 1,
+      "weak": 2,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "SC TO-C",
+      "filings": 2,
+      "documents": 10,
+      "analyzed": 5,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 3,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "3",
+      "filings": 2,
+      "documents": 8,
+      "analyzed": 5,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 0,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "SCHEDULE 13D",
+      "filings": 1,
+      "documents": 7,
+      "analyzed": 6,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 1,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "3/A",
+      "filings": 1,
+      "documents": 4,
+      "analyzed": 3,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 0,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "FWP",
+      "filings": 1,
+      "documents": 4,
+      "analyzed": 3,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 0,
+      "distinct_strong_date_target_pairs": 0
+    }
+  ],
   "cik": "0001113678",
   "summary": {
     "documents": 400,

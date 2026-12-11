@@ -20,6 +20,30 @@ from sec_corpus_manifest import normalize_cik
 
 SUPPORTED=(".htm",".html",".xhtml",".txt",".xml")
 
+def form_yield(dispositions,candidates):
+    """Per-form measured yield (ADR: optimize by measurement, never by
+    pre-exclusion). Ordered by STRONG candidates, then documents."""
+    out={}
+    for d in dispositions:
+        f=out.setdefault(d["form"],{"filings":set(),"documents":0,"analyzed":0,
+                                    "STRONG":0,"CONDITIONAL":0,"WEAK":0,
+                                    "strong_transactions":set()})
+        f["filings"].add(d["accession"]); f["documents"]+=1
+        f["analyzed"]+=d["disposition"]=="ANALYZED"
+    for c in candidates:
+        f=out[c["source"]["form"]]
+        f[c["signal_tier"]]+=1
+        if c["signal_tier"]=="STRONG":
+            f["strong_transactions"].add((c["reported_date"],c["primary_target"]))
+    rows=[]
+    for form,f in out.items():
+        rows.append({"form":form,"filings":len(f["filings"]),"documents":f["documents"],
+                     "analyzed":f["analyzed"],"strong":f["STRONG"],
+                     "conditional":f["CONDITIONAL"],"weak":f["WEAK"],
+                     "distinct_strong_date_target_pairs":len(f["strong_transactions"])})
+    rows.sort(key=lambda r:(-r["strong"],-r["documents"],r["form"]))
+    return rows
+
 def run(db_path,cik,model="en_core_web_sm"):
     import spacy
     cik=normalize_cik(cik)
@@ -54,6 +78,7 @@ def run(db_path,cik,model="en_core_web_sm"):
         dispositions.append(rec)
     return {
         "schema":VERSION+"_CORPUS",
+        "form_yield":form_yield(dispositions,candidates),
         "cik":cik,
         "summary":{
             "documents":len(docs),
@@ -77,6 +102,10 @@ def main():
     Path(a.out).parent.mkdir(parents=True,exist_ok=True)
     Path(a.out).write_text(json.dumps(report,indent=2,ensure_ascii=False))
     print(json.dumps(report["summary"],indent=2))
+    print(f"\n{'form':14}{'filings':>8}{'docs':>6}{'analyzed':>9}{'strong':>7}{'cond':>6}{'weak':>6}")
+    for r in report["form_yield"]:
+        print(f"{r['form']:14}{r['filings']:>8}{r['documents']:>6}{r['analyzed']:>9}"
+              f"{r['strong']:>7}{r['conditional']:>6}{r['weak']:>6}")
 
 if __name__=="__main__":
     main()
