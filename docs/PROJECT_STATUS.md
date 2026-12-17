@@ -5,6 +5,21 @@
 **Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
 
+## First historical SEC fetch and 404 gap handling — 2026-12-17
+
+User's first issuer-wide live fetch processed the two oldest Constellation
+2001 filing records: both SEC accession directory listings were fetched;
+**8 documents archived** (4 each), **2** records deferred under
+`--max-documents-per-accession 5`, and **2** SEC synthetic
+`-index-headers.html` references returned HTTP 404. The issuer command's
+summary of 23 inventoried documents was captured **before** that run.
+New code now records persistent HTTP 404 gaps as `NOT_FOUND` rather
+than endlessly retrying `FAILED` documents, keeps all manifest records
+and error evidence, and permits explicit `--retry-not-found`.
+Previously recorded FAILED rows get retried once during migration-by-rerun.
+Tests added; local validation of fix and continued fetch still pending.
+See [issuer runbook](SEC_ISSUER_WIDE_RUNBOOK.md).
+
 ## Issuer-wide expansion staged — 2026-12-17
 
 Building on the verified 23-document Constellation F-7 pilot and
