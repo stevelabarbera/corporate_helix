@@ -1,0 +1,4311 @@
+{
+  "schema": "SEC_SEMANTIC_TRANSACTIONS_V1",
+  "cik": "0001113678",
+  "merge_rule": "same issuer corpus; dates within 7 days; target name tokens subset-related after folding",
+  "input_summary": {
+    "documents": 400,
+    "dispositions": {
+      "NOT_ARCHIVED": 63,
+      "ANALYZED": 214,
+      "CONTAINER_DUPLICATE": 77,
+      "UNSUPPORTED_TYPE": 46
+    },
+    "candidates": 268,
+    "candidate_tiers": {
+      "WEAK": 208,
+      "CONDITIONAL": 24,
+      "STRONG": 36
+    }
+  },
+  "form_yield": [
+    {
+      "form": "F-7",
+      "filings": 3,
+      "documents": 66,
+      "analyzed": 34,
+      "strong": 28,
+      "conditional": 18,
+      "weak": 127,
+      "distinct_strong_date_target_pairs": 12
+    },
+    {
+      "form": "F-7 POS",
+      "filings": 3,
+      "documents": 42,
+      "analyzed": 23,
+      "strong": 8,
+      "conditional": 4,
+      "weak": 50,
+      "distinct_strong_date_target_pairs": 6
+    },
+    {
+      "form": "4",
+      "filings": 37,
+      "documents": 148,
+      "analyzed": 75,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 4,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "SC 13D/A",
+      "filings": 18,
+      "documents": 75,
+      "analyzed": 39,
+      "strong": 0,
+      "conditional": 1,
+      "weak": 19,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "4/A",
+      "filings": 3,
+      "documents": 12,
+      "analyzed": 7,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 2,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "F-X",
+      "filings": 3,
+      "documents": 12,
+      "analyzed": 9,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 0,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "SC 13D",
+      "filings": 3,
+      "documents": 12,
+      "analyzed": 5,
+      "strong": 0,
+      "conditional": 1,
+      "weak": 2,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "SC TO-C",
+      "filings": 2,
+      "documents": 10,
+      "analyzed": 5,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 3,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "3",
+      "filings": 2,
+      "documents": 8,
+      "analyzed": 5,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 0,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "SCHEDULE 13D",
+      "filings": 1,
+      "documents": 7,
+      "analyzed": 6,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 1,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "3/A",
+      "filings": 1,
+      "documents": 4,
+      "analyzed": 3,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 0,
+      "distinct_strong_date_target_pairs": 0
+    },
+    {
+      "form": "FWP",
+      "filings": 1,
+      "documents": 4,
+      "analyzed": 3,
+      "strong": 0,
+      "conditional": 0,
+      "weak": 0,
+      "distinct_strong_date_target_pairs": 0
+    }
+  ],
+  "documents": [
+    {
+      "accession": "0000895345-01-000133",
+      "filename": "0000895345-01-000133-index-headers.html",
+      "form": "SC 13D",
+      "filing_date": "2001-03-12",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000895345-01-000133",
+      "filename": "0000895345-01-000133-index.html",
+      "form": "SC 13D",
+      "filing_date": "2001-03-12",
+      "disposition": "ANALYZED",
+      "characters": 1466,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-01-000133",
+      "filename": "0000895345-01-000133.txt",
+      "form": "SC 13D",
+      "filing_date": "2001-03-12",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000895345-01-000133",
+      "filename": "0001.txt",
+      "form": "SC 13D",
+      "filing_date": "2001-03-12",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000895345-01-500148",
+      "filename": "0000895345-01-500148-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2001-05-16",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000895345-01-500148",
+      "filename": "0000895345-01-500148-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2001-05-16",
+      "disposition": "ANALYZED",
+      "characters": 1489,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-01-500148",
+      "filename": "0000895345-01-500148.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2001-05-16",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000895345-01-500148",
+      "filename": "kb13da.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2001-05-16",
+      "disposition": "ANALYZED",
+      "characters": 6861,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-01-500612",
+      "filename": "0000895345-01-500612-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2001-11-02",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000895345-01-500612",
+      "filename": "0000895345-01-500612-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2001-11-02",
+      "disposition": "ANALYZED",
+      "characters": 1499,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-01-500612",
+      "filename": "0000895345-01-500612.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2001-11-02",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000895345-01-500612",
+      "filename": "exhibitc.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2001-11-02",
+      "disposition": "ANALYZED",
+      "characters": 11187,
+      "candidate_count": 3
+    },
+    {
+      "accession": "0000895345-01-500612",
+      "filename": "schedule13d.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2001-11-02",
+      "disposition": "ANALYZED",
+      "characters": 9035,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0000895345-02-000392",
+      "filename": "0000895345-02-000392-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2002-07-10",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000895345-02-000392",
+      "filename": "0000895345-02-000392-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2002-07-10",
+      "disposition": "ANALYZED",
+      "characters": 1467,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-02-000392",
+      "filename": "0000895345-02-000392.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2002-07-10",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000895345-02-000392",
+      "filename": "kb13da-htm.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2002-07-10",
+      "disposition": "ANALYZED",
+      "characters": 9267,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-02-000416",
+      "filename": "0000895345-02-000416-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2002-08-06",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000895345-02-000416",
+      "filename": "0000895345-02-000416-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2002-08-06",
+      "disposition": "ANALYZED",
+      "characters": 1467,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-02-000416",
+      "filename": "0000895345-02-000416.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2002-08-06",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000895345-02-000416",
+      "filename": "kb13da-htm.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2002-08-06",
+      "disposition": "ANALYZED",
+      "characters": 9085,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-02-000590",
+      "filename": "0000895345-02-000590-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2002-11-22",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000895345-02-000590",
+      "filename": "0000895345-02-000590-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2002-11-22",
+      "disposition": "ANALYZED",
+      "characters": 1507,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-02-000590",
+      "filename": "0000895345-02-000590.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2002-11-22",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000895345-02-000590",
+      "filename": "ex99_d.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2002-11-22",
+      "disposition": "ANALYZED",
+      "characters": 3048,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-02-000590",
+      "filename": "kb13da-htm.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2002-11-22",
+      "disposition": "ANALYZED",
+      "characters": 10143,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0000895345-03-000046",
+      "filename": "0000895345-03-000046-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2003-02-06",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000895345-03-000046",
+      "filename": "0000895345-03-000046-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2003-02-06",
+      "disposition": "ANALYZED",
+      "characters": 1523,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-03-000046",
+      "filename": "0000895345-03-000046.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2003-02-06",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000895345-03-000046",
+      "filename": "exhibite.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2003-02-06",
+      "disposition": "ANALYZED",
+      "characters": 31701,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-03-000046",
+      "filename": "kb13da-hte_constellation.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2003-02-06",
+      "disposition": "ANALYZED",
+      "characters": 8279,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-03-000208",
+      "filename": "0000895345-03-000208-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2003-04-02",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000895345-03-000208",
+      "filename": "0000895345-03-000208-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2003-04-02",
+      "disposition": "ANALYZED",
+      "characters": 1462,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000895345-03-000208",
+      "filename": "0000895345-03-000208.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2003-04-02",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000895345-03-000208",
+      "filename": "kb13da.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2003-04-02",
+      "disposition": "ANALYZED",
+      "characters": 7664,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0001047469-05-015259",
+      "filename": "0001047469-05-015259-index-headers.html",
+      "form": "SC TO-C",
+      "filing_date": "2005-05-19",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001047469-05-015259",
+      "filename": "0001047469-05-015259-index.html",
+      "form": "SC TO-C",
+      "filing_date": "2005-05-19",
+      "disposition": "ANALYZED",
+      "characters": 1545,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001047469-05-015259",
+      "filename": "0001047469-05-015259.txt",
+      "form": "SC TO-C",
+      "filing_date": "2005-05-19",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001047469-05-015259",
+      "filename": "a2157869zex-99_1.htm",
+      "form": "SC TO-C",
+      "filing_date": "2005-05-19",
+      "disposition": "ANALYZED",
+      "characters": 5227,
+      "candidate_count": 2
+    },
+    {
+      "accession": "0001047469-05-015259",
+      "filename": "a2157869zscto-c.htm",
+      "form": "SC TO-C",
+      "filing_date": "2005-05-19",
+      "disposition": "ANALYZED",
+      "characters": 2404,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950124-06-007122",
+      "filename": "0000950124-06-007122-index-headers.html",
+      "form": "SC 13D",
+      "filing_date": "2006-11-27",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950124-06-007122",
+      "filename": "0000950124-06-007122-index.html",
+      "form": "SC 13D",
+      "filing_date": "2006-11-27",
+      "disposition": "ANALYZED",
+      "characters": 1476,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950124-06-007122",
+      "filename": "0000950124-06-007122.txt",
+      "form": "SC 13D",
+      "filing_date": "2006-11-27",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950124-06-007122",
+      "filename": "k10329sc13d.htm",
+      "form": "SC 13D",
+      "filing_date": "2006-11-27",
+      "disposition": "ANALYZED",
+      "characters": 29222,
+      "candidate_count": 2
+    },
+    {
+      "accession": "0000950124-06-007642",
+      "filename": "0000950124-06-007642-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2006-12-18",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950124-06-007642",
+      "filename": "0000950124-06-007642-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2006-12-18",
+      "disposition": "ANALYZED",
+      "characters": 1515,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950124-06-007642",
+      "filename": "0000950124-06-007642.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2006-12-18",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950124-06-007642",
+      "filename": "k10867a1sc13dza.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2006-12-18",
+      "disposition": "ANALYZED",
+      "characters": 34604,
+      "candidate_count": 4
+    },
+    {
+      "accession": "0000950124-07-001280",
+      "filename": "0000950124-07-001280-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2007-03-05",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950124-07-001280",
+      "filename": "0000950124-07-001280-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2007-03-05",
+      "disposition": "ANALYZED",
+      "characters": 1514,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950124-07-001280",
+      "filename": "0000950124-07-001280.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2007-03-05",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950124-07-001280",
+      "filename": "k12908a2sc13dza.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2007-03-05",
+      "disposition": "ANALYZED",
+      "characters": 34208,
+      "candidate_count": 5
+    },
+    {
+      "accession": "0000950124-07-001599",
+      "filename": "0000950124-07-001599-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2007-03-19",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950124-07-001599",
+      "filename": "0000950124-07-001599-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2007-03-19",
+      "disposition": "ANALYZED",
+      "characters": 1515,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950124-07-001599",
+      "filename": "0000950124-07-001599.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2007-03-19",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950124-07-001599",
+      "filename": "k13416a3sc13dza.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2007-03-19",
+      "disposition": "ANALYZED",
+      "characters": 29094,
+      "candidate_count": 4
+    },
+    {
+      "accession": "0000950135-08-002528",
+      "filename": "0000950135-08-002528-index-headers.html",
+      "form": "SC 13D",
+      "filing_date": "2008-04-15",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950135-08-002528",
+      "filename": "0000950135-08-002528-index.html",
+      "form": "SC 13D",
+      "filing_date": "2008-04-15",
+      "disposition": "ANALYZED",
+      "characters": 1555,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950135-08-002528",
+      "filename": "0000950135-08-002528.txt",
+      "form": "SC 13D",
+      "filing_date": "2008-04-15",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950135-08-002528",
+      "filename": "b69574cssc13d.htm",
+      "form": "SC 13D",
+      "filing_date": "2008-04-15",
+      "disposition": "ANALYZED",
+      "characters": 22295,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0000950135-08-003859",
+      "filename": "0000950135-08-003859-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2008-05-21",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950135-08-003859",
+      "filename": "0000950135-08-003859-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2008-05-21",
+      "disposition": "ANALYZED",
+      "characters": 1475,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950135-08-003859",
+      "filename": "0000950135-08-003859.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2008-05-21",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950135-08-003859",
+      "filename": "b70210dasc13dza.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2008-05-21",
+      "disposition": "ANALYZED",
+      "characters": 15985,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0000950135-08-007324",
+      "filename": "0000950135-08-007324-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2008-11-14",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950135-08-007324",
+      "filename": "0000950135-08-007324-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2008-11-14",
+      "disposition": "ANALYZED",
+      "characters": 1601,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950135-08-007324",
+      "filename": "0000950135-08-007324.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2008-11-14",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950135-08-007324",
+      "filename": "b72926cssc13dza.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2008-11-14",
+      "disposition": "ANALYZED",
+      "characters": 27477,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950123-09-037360",
+      "filename": "0000950123-09-037360-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2009-08-24",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950123-09-037360",
+      "filename": "0000950123-09-037360-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2009-08-24",
+      "disposition": "ANALYZED",
+      "characters": 1574,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950123-09-037360",
+      "filename": "0000950123-09-037360.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2009-08-24",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950123-09-037360",
+      "filename": "b76957sc13dza.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2009-08-24",
+      "disposition": "ANALYZED",
+      "characters": 19495,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-10-018399",
+      "filename": "0001209191-10-018399-index-headers.html",
+      "form": "3",
+      "filing_date": "2010-03-23",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-10-018399",
+      "filename": "0001209191-10-018399-index.html",
+      "form": "3",
+      "filing_date": "2010-03-23",
+      "disposition": "ANALYZED",
+      "characters": 1496,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-10-018399",
+      "filename": "0001209191-10-018399.txt",
+      "form": "3",
+      "filing_date": "2010-03-23",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-10-018399",
+      "filename": "c98240_3x0.xml",
+      "form": "3",
+      "filing_date": "2010-03-23",
+      "disposition": "ANALYZED",
+      "characters": 3370,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950123-10-066005",
+      "filename": "0000950123-10-066005-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2010-07-16",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950123-10-066005",
+      "filename": "0000950123-10-066005-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2010-07-16",
+      "disposition": "ANALYZED",
+      "characters": 1479,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950123-10-066005",
+      "filename": "0000950123-10-066005.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2010-07-16",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950123-10-066005",
+      "filename": "b81694sc13dza.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2010-07-16",
+      "disposition": "ANALYZED",
+      "characters": 19512,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-10-038791",
+      "filename": "0001209191-10-038791-index-headers.html",
+      "form": "4",
+      "filing_date": "2010-07-16",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-10-038791",
+      "filename": "0001209191-10-038791-index.html",
+      "form": "4",
+      "filing_date": "2010-07-16",
+      "disposition": "ANALYZED",
+      "characters": 1501,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-10-038791",
+      "filename": "0001209191-10-038791.txt",
+      "form": "4",
+      "filing_date": "2010-07-16",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-10-038791",
+      "filename": "c03559_4x0.xml",
+      "form": "4",
+      "filing_date": "2010-07-16",
+      "disposition": "ANALYZED",
+      "characters": 13224,
+      "candidate_count": 2
+    },
+    {
+      "accession": "0001209191-11-006894",
+      "filename": "0001209191-11-006894-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-02-03",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-006894",
+      "filename": "0001209191-11-006894-index.html",
+      "form": "4",
+      "filing_date": "2011-02-03",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-006894",
+      "filename": "0001209191-11-006894.txt",
+      "form": "4",
+      "filing_date": "2011-02-03",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-006894",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-02-03",
+      "disposition": "ANALYZED",
+      "characters": 6289,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-008227",
+      "filename": "0001209191-11-008227-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-02-09",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-008227",
+      "filename": "0001209191-11-008227-index.html",
+      "form": "4",
+      "filing_date": "2011-02-09",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-008227",
+      "filename": "0001209191-11-008227.txt",
+      "form": "4",
+      "filing_date": "2011-02-09",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-008227",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-02-09",
+      "disposition": "ANALYZED",
+      "characters": 4763,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-009451",
+      "filename": "0001209191-11-009451-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-02-14",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-009451",
+      "filename": "0001209191-11-009451-index.html",
+      "form": "4",
+      "filing_date": "2011-02-14",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-009451",
+      "filename": "0001209191-11-009451.txt",
+      "form": "4",
+      "filing_date": "2011-02-14",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-009451",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-02-14",
+      "disposition": "ANALYZED",
+      "characters": 4762,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-015054",
+      "filename": "0001209191-11-015054-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-03-03",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-015054",
+      "filename": "0001209191-11-015054-index.html",
+      "form": "4",
+      "filing_date": "2011-03-03",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-015054",
+      "filename": "0001209191-11-015054.txt",
+      "form": "4",
+      "filing_date": "2011-03-03",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-015054",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-03-03",
+      "disposition": "ANALYZED",
+      "characters": 7813,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-016396",
+      "filename": "0001209191-11-016396-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-03-08",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-016396",
+      "filename": "0001209191-11-016396-index.html",
+      "form": "4",
+      "filing_date": "2011-03-08",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-016396",
+      "filename": "0001209191-11-016396.txt",
+      "form": "4",
+      "filing_date": "2011-03-08",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-016396",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-03-08",
+      "disposition": "ANALYZED",
+      "characters": 8272,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-11-064035",
+      "filename": "0001193125-11-064035-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2011-03-11",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001193125-11-064035",
+      "filename": "0001193125-11-064035-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2011-03-11",
+      "disposition": "ANALYZED",
+      "characters": 1494,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-11-064035",
+      "filename": "0001193125-11-064035.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2011-03-11",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-11-064035",
+      "filename": "dsc13da.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2011-03-11",
+      "disposition": "ANALYZED",
+      "characters": 24321,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-036164",
+      "filename": "0001209191-11-036164-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-06-24",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-036164",
+      "filename": "0001209191-11-036164-index.html",
+      "form": "4",
+      "filing_date": "2011-06-24",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-036164",
+      "filename": "0001209191-11-036164.txt",
+      "form": "4",
+      "filing_date": "2011-06-24",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-036164",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-06-24",
+      "disposition": "ANALYZED",
+      "characters": 4307,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-036741",
+      "filename": "0001209191-11-036741-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-06-29",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-036741",
+      "filename": "0001209191-11-036741-index.html",
+      "form": "4",
+      "filing_date": "2011-06-29",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-036741",
+      "filename": "0001209191-11-036741.txt",
+      "form": "4",
+      "filing_date": "2011-06-29",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-036741",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-06-29",
+      "disposition": "ANALYZED",
+      "characters": 7813,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-037275",
+      "filename": "0001209191-11-037275-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-07-01",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-037275",
+      "filename": "0001209191-11-037275-index.html",
+      "form": "4",
+      "filing_date": "2011-07-01",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-037275",
+      "filename": "0001209191-11-037275.txt",
+      "form": "4",
+      "filing_date": "2011-07-01",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-037275",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-07-01",
+      "disposition": "ANALYZED",
+      "characters": 7359,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-038693",
+      "filename": "0001209191-11-038693-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-07-07",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-038693",
+      "filename": "0001209191-11-038693-index.html",
+      "form": "4",
+      "filing_date": "2011-07-07",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-038693",
+      "filename": "0001209191-11-038693.txt",
+      "form": "4",
+      "filing_date": "2011-07-07",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-038693",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-07-07",
+      "disposition": "ANALYZED",
+      "characters": 5832,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-039391",
+      "filename": "0001209191-11-039391-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-07-13",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-039391",
+      "filename": "0001209191-11-039391-index.html",
+      "form": "4",
+      "filing_date": "2011-07-13",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-039391",
+      "filename": "0001209191-11-039391.txt",
+      "form": "4",
+      "filing_date": "2011-07-13",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-039391",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-07-13",
+      "disposition": "ANALYZED",
+      "characters": 5833,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-039805",
+      "filename": "0001209191-11-039805-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-07-18",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-039805",
+      "filename": "0001209191-11-039805-index.html",
+      "form": "4",
+      "filing_date": "2011-07-18",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-039805",
+      "filename": "0001209191-11-039805.txt",
+      "form": "4",
+      "filing_date": "2011-07-18",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-039805",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-07-18",
+      "disposition": "ANALYZED",
+      "characters": 7358,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-040629",
+      "filename": "0001209191-11-040629-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-07-22",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-040629",
+      "filename": "0001209191-11-040629-index.html",
+      "form": "4",
+      "filing_date": "2011-07-22",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-040629",
+      "filename": "0001209191-11-040629.txt",
+      "form": "4",
+      "filing_date": "2011-07-22",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-040629",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-07-22",
+      "disposition": "ANALYZED",
+      "characters": 5833,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-041314",
+      "filename": "0001209191-11-041314-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-07-28",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-041314",
+      "filename": "0001209191-11-041314-index.html",
+      "form": "4",
+      "filing_date": "2011-07-28",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-041314",
+      "filename": "0001209191-11-041314.txt",
+      "form": "4",
+      "filing_date": "2011-07-28",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-041314",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-07-28",
+      "disposition": "ANALYZED",
+      "characters": 5832,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-047276",
+      "filename": "0001209191-11-047276-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-09-09",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-047276",
+      "filename": "0001209191-11-047276-index.html",
+      "form": "4",
+      "filing_date": "2011-09-09",
+      "disposition": "ANALYZED",
+      "characters": 1472,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-047276",
+      "filename": "0001209191-11-047276.txt",
+      "form": "4",
+      "filing_date": "2011-09-09",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-047276",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-09-09",
+      "disposition": "ANALYZED",
+      "characters": 7815,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950123-11-085250",
+      "filename": "0000950123-11-085250-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2011-09-19",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0000950123-11-085250",
+      "filename": "0000950123-11-085250-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2011-09-19",
+      "disposition": "ANALYZED",
+      "characters": 1481,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000950123-11-085250",
+      "filename": "0000950123-11-085250.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2011-09-19",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000950123-11-085250",
+      "filename": "b88308sc13dza.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2011-09-19",
+      "disposition": "ANALYZED",
+      "characters": 19261,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-048383",
+      "filename": "0001209191-11-048383-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-09-19",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-048383",
+      "filename": "0001209191-11-048383-index.html",
+      "form": "4",
+      "filing_date": "2011-09-19",
+      "disposition": "ANALYZED",
+      "characters": 1472,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-048383",
+      "filename": "0001209191-11-048383.txt",
+      "form": "4",
+      "filing_date": "2011-09-19",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-048383",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-09-19",
+      "disposition": "ANALYZED",
+      "characters": 4307,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-048816",
+      "filename": "0001209191-11-048816-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-09-22",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-048816",
+      "filename": "0001209191-11-048816-index.html",
+      "form": "4",
+      "filing_date": "2011-09-22",
+      "disposition": "ANALYZED",
+      "characters": 1472,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-048816",
+      "filename": "0001209191-11-048816.txt",
+      "form": "4",
+      "filing_date": "2011-09-22",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-048816",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-09-22",
+      "disposition": "ANALYZED",
+      "characters": 4305,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-050406",
+      "filename": "0001209191-11-050406-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-10-04",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-050406",
+      "filename": "0001209191-11-050406-index.html",
+      "form": "4",
+      "filing_date": "2011-10-04",
+      "disposition": "ANALYZED",
+      "characters": 1472,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-050406",
+      "filename": "0001209191-11-050406.txt",
+      "form": "4",
+      "filing_date": "2011-10-04",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-050406",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-10-04",
+      "disposition": "ANALYZED",
+      "characters": 4306,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-051459",
+      "filename": "0001209191-11-051459-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-10-11",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-051459",
+      "filename": "0001209191-11-051459-index.html",
+      "form": "4",
+      "filing_date": "2011-10-11",
+      "disposition": "ANALYZED",
+      "characters": 1472,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-051459",
+      "filename": "0001209191-11-051459.txt",
+      "form": "4",
+      "filing_date": "2011-10-11",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-051459",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-10-11",
+      "disposition": "ANALYZED",
+      "characters": 7812,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-051784",
+      "filename": "0001209191-11-051784-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-10-14",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-051784",
+      "filename": "0001209191-11-051784-index.html",
+      "form": "4",
+      "filing_date": "2011-10-14",
+      "disposition": "ANALYZED",
+      "characters": 1472,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-051784",
+      "filename": "0001209191-11-051784.txt",
+      "form": "4",
+      "filing_date": "2011-10-14",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-051784",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-10-14",
+      "disposition": "ANALYZED",
+      "characters": 6745,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-052229",
+      "filename": "0001209191-11-052229-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-10-19",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-052229",
+      "filename": "0001209191-11-052229-index.html",
+      "form": "4",
+      "filing_date": "2011-10-19",
+      "disposition": "ANALYZED",
+      "characters": 1472,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-052229",
+      "filename": "0001209191-11-052229.txt",
+      "form": "4",
+      "filing_date": "2011-10-19",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-052229",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-10-19",
+      "disposition": "ANALYZED",
+      "characters": 6290,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-052550",
+      "filename": "0001209191-11-052550-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-10-24",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-052550",
+      "filename": "0001209191-11-052550-index.html",
+      "form": "4",
+      "filing_date": "2011-10-24",
+      "disposition": "ANALYZED",
+      "characters": 1472,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-052550",
+      "filename": "0001209191-11-052550.txt",
+      "form": "4",
+      "filing_date": "2011-10-24",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-052550",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-10-24",
+      "disposition": "ANALYZED",
+      "characters": 5833,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-052738",
+      "filename": "0001209191-11-052738-index-headers.html",
+      "form": "4",
+      "filing_date": "2011-10-26",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-11-052738",
+      "filename": "0001209191-11-052738-index.html",
+      "form": "4",
+      "filing_date": "2011-10-26",
+      "disposition": "ANALYZED",
+      "characters": 1472,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-11-052738",
+      "filename": "0001209191-11-052738.txt",
+      "form": "4",
+      "filing_date": "2011-10-26",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-11-052738",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2011-10-26",
+      "disposition": "ANALYZED",
+      "characters": 7817,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-003872",
+      "filename": "0001209191-12-003872-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-01-17",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-003872",
+      "filename": "0001209191-12-003872-index.html",
+      "form": "4",
+      "filing_date": "2012-01-17",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-003872",
+      "filename": "0001209191-12-003872.txt",
+      "form": "4",
+      "filing_date": "2012-01-17",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-003872",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-01-17",
+      "disposition": "ANALYZED",
+      "characters": 5838,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-12-020375",
+      "filename": "0001193125-12-020375-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2012-01-23",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001193125-12-020375",
+      "filename": "0001193125-12-020375-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2012-01-23",
+      "disposition": "ANALYZED",
+      "characters": 1501,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-12-020375",
+      "filename": "0001193125-12-020375.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2012-01-23",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-12-020375",
+      "filename": "d286633dsc13da.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2012-01-23",
+      "disposition": "ANALYZED",
+      "characters": 19130,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-008794",
+      "filename": "0001209191-12-008794-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-02-09",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-008794",
+      "filename": "0001209191-12-008794-index.html",
+      "form": "4",
+      "filing_date": "2012-02-09",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-008794",
+      "filename": "0001209191-12-008794.txt",
+      "form": "4",
+      "filing_date": "2012-02-09",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-008794",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-02-09",
+      "disposition": "ANALYZED",
+      "characters": 6747,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-008933",
+      "filename": "0001209191-12-008933-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-02-10",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-008933",
+      "filename": "0001209191-12-008933-index.html",
+      "form": "4",
+      "filing_date": "2012-02-10",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-008933",
+      "filename": "0001209191-12-008933.txt",
+      "form": "4",
+      "filing_date": "2012-02-10",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-008933",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-02-10",
+      "disposition": "ANALYZED",
+      "characters": 4765,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-009841",
+      "filename": "0001209191-12-009841-index-headers.html",
+      "form": "4/A",
+      "filing_date": "2012-02-14",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-009841",
+      "filename": "0001209191-12-009841-index.html",
+      "form": "4/A",
+      "filing_date": "2012-02-14",
+      "disposition": "ANALYZED",
+      "characters": 1494,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-009841",
+      "filename": "0001209191-12-009841.txt",
+      "form": "4/A",
+      "filing_date": "2012-02-14",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-009841",
+      "filename": "doc4a.xml",
+      "form": "4/A",
+      "filing_date": "2012-02-14",
+      "disposition": "ANALYZED",
+      "characters": 7292,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-009843",
+      "filename": "0001209191-12-009843-index-headers.html",
+      "form": "4/A",
+      "filing_date": "2012-02-14",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-009843",
+      "filename": "0001209191-12-009843-index.html",
+      "form": "4/A",
+      "filing_date": "2012-02-14",
+      "disposition": "ANALYZED",
+      "characters": 1494,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-009843",
+      "filename": "0001209191-12-009843.txt",
+      "form": "4/A",
+      "filing_date": "2012-02-14",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-009843",
+      "filename": "doc4a.xml",
+      "form": "4/A",
+      "filing_date": "2012-02-14",
+      "disposition": "ANALYZED",
+      "characters": 5091,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-010432",
+      "filename": "0001209191-12-010432-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-02-15",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-010432",
+      "filename": "0001209191-12-010432-index.html",
+      "form": "4",
+      "filing_date": "2012-02-15",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-010432",
+      "filename": "0001209191-12-010432.txt",
+      "form": "4",
+      "filing_date": "2012-02-15",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-010432",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-02-15",
+      "disposition": "ANALYZED",
+      "characters": 6745,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-011378",
+      "filename": "0001209191-12-011378-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-02-17",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-011378",
+      "filename": "0001209191-12-011378-index.html",
+      "form": "4",
+      "filing_date": "2012-02-17",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-011378",
+      "filename": "0001209191-12-011378.txt",
+      "form": "4",
+      "filing_date": "2012-02-17",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-011378",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-02-17",
+      "disposition": "ANALYZED",
+      "characters": 6291,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-012493",
+      "filename": "0001209191-12-012493-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-02-23",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-012493",
+      "filename": "0001209191-12-012493-index.html",
+      "form": "4",
+      "filing_date": "2012-02-23",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-012493",
+      "filename": "0001209191-12-012493.txt",
+      "form": "4",
+      "filing_date": "2012-02-23",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-012493",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-02-23",
+      "disposition": "ANALYZED",
+      "characters": 8272,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-12-077241",
+      "filename": "0001193125-12-077241-index-headers.html",
+      "form": "SC 13D/A",
+      "filing_date": "2012-02-24",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001193125-12-077241",
+      "filename": "0001193125-12-077241-index.html",
+      "form": "SC 13D/A",
+      "filing_date": "2012-02-24",
+      "disposition": "ANALYZED",
+      "characters": 1501,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-12-077241",
+      "filename": "0001193125-12-077241.txt",
+      "form": "SC 13D/A",
+      "filing_date": "2012-02-24",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-12-077241",
+      "filename": "d303332dsc13da.htm",
+      "form": "SC 13D/A",
+      "filing_date": "2012-02-24",
+      "disposition": "ANALYZED",
+      "characters": 19393,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-017514",
+      "filename": "0001209191-12-017514-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-03-12",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-017514",
+      "filename": "0001209191-12-017514-index.html",
+      "form": "4",
+      "filing_date": "2012-03-12",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-017514",
+      "filename": "0001209191-12-017514.txt",
+      "form": "4",
+      "filing_date": "2012-03-12",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-017514",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-03-12",
+      "disposition": "ANALYZED",
+      "characters": 4764,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-018361",
+      "filename": "0001209191-12-018361-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-03-14",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-018361",
+      "filename": "0001209191-12-018361-index.html",
+      "form": "4",
+      "filing_date": "2012-03-14",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-018361",
+      "filename": "0001209191-12-018361.txt",
+      "form": "4",
+      "filing_date": "2012-03-14",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-018361",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-03-14",
+      "disposition": "ANALYZED",
+      "characters": 5832,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-018734",
+      "filename": "0001209191-12-018734-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-03-16",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-018734",
+      "filename": "0001209191-12-018734-index.html",
+      "form": "4",
+      "filing_date": "2012-03-16",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-018734",
+      "filename": "0001209191-12-018734.txt",
+      "form": "4",
+      "filing_date": "2012-03-16",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-018734",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-03-16",
+      "disposition": "ANALYZED",
+      "characters": 6291,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-019763",
+      "filename": "0001209191-12-019763-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-03-23",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-019763",
+      "filename": "0001209191-12-019763-index.html",
+      "form": "4",
+      "filing_date": "2012-03-23",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-019763",
+      "filename": "0001209191-12-019763.txt",
+      "form": "4",
+      "filing_date": "2012-03-23",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-019763",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-03-23",
+      "disposition": "ANALYZED",
+      "characters": 8274,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-12-142372",
+      "filename": "0001193125-12-142372-index-headers.html",
+      "form": "SC TO-C",
+      "filing_date": "2012-03-30",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001193125-12-142372",
+      "filename": "0001193125-12-142372-index.html",
+      "form": "SC TO-C",
+      "filing_date": "2012-03-30",
+      "disposition": "ANALYZED",
+      "characters": 1499,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-12-142372",
+      "filename": "0001193125-12-142372.txt",
+      "form": "SC TO-C",
+      "filing_date": "2012-03-30",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-12-142372",
+      "filename": "d324737dsctoc.htm",
+      "form": "SC TO-C",
+      "filing_date": "2012-03-30",
+      "disposition": "ANALYZED",
+      "characters": 5494,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0001193125-12-142372",
+      "filename": "g3247371_image.jpg",
+      "form": "SC TO-C",
+      "filing_date": "2012-03-30",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001209191-12-021058",
+      "filename": "0001209191-12-021058-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-04-03",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-021058",
+      "filename": "0001209191-12-021058-index.html",
+      "form": "4",
+      "filing_date": "2012-04-03",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-021058",
+      "filename": "0001209191-12-021058.txt",
+      "form": "4",
+      "filing_date": "2012-04-03",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-021058",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-04-03",
+      "disposition": "ANALYZED",
+      "characters": 6289,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-023792",
+      "filename": "0001209191-12-023792-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-04-20",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-023792",
+      "filename": "0001209191-12-023792-index.html",
+      "form": "4",
+      "filing_date": "2012-04-20",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-023792",
+      "filename": "0001209191-12-023792.txt",
+      "form": "4",
+      "filing_date": "2012-04-20",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-023792",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-04-20",
+      "disposition": "ANALYZED",
+      "characters": 5832,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-024116",
+      "filename": "0001209191-12-024116-index-headers.html",
+      "form": "4",
+      "filing_date": "2012-04-24",
+      "disposition": "NOT_ARCHIVED",
+      "reason": "FAILED: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "accession": "0001209191-12-024116",
+      "filename": "0001209191-12-024116-index.html",
+      "form": "4",
+      "filing_date": "2012-04-24",
+      "disposition": "ANALYZED",
+      "characters": 1471,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001209191-12-024116",
+      "filename": "0001209191-12-024116.txt",
+      "form": "4",
+      "filing_date": "2012-04-24",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001209191-12-024116",
+      "filename": "doc4.xml",
+      "form": "4",
+      "filing_date": "2012-04-24",
+      "disposition": "ANALYZED",
+      "characters": 6741,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "0001193125-14-275886-index-headers.html",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 4884,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "0001193125-14-275886-index.html",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 2233,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "0001193125-14-275886.txt",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex21.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 119552,
+      "candidate_count": 13
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex22.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 148779,
+      "candidate_count": 23
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex23.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 81875,
+      "candidate_count": 6
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex24.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 52717,
+      "candidate_count": 8
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex25.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 48888,
+      "candidate_count": 6
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex26.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 54532,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex27.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 64355,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex28.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 91668,
+      "candidate_count": 8
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex31.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 876,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex32.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 598,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774dex33.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 960,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "d757774df7.htm",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 100658,
+      "candidate_count": 2
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_032.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_119.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_120.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_217.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_221.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_222.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_49.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_57.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_59.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774dsp_62.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774g61t51.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774g68z86.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275886",
+      "filename": "g757774g81o42.jpg",
+      "form": "F-7",
+      "filing_date": "2014-07-23",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-275927",
+      "filename": "0001193125-14-275927-index-headers.html",
+      "form": "F-X",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 1937,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275927",
+      "filename": "0001193125-14-275927-index.html",
+      "form": "F-X",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 1346,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-275927",
+      "filename": "0001193125-14-275927.txt",
+      "form": "F-X",
+      "filing_date": "2014-07-23",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-14-275927",
+      "filename": "d758815dfx.htm",
+      "form": "F-X",
+      "filing_date": "2014-07-23",
+      "disposition": "ANALYZED",
+      "characters": 3910,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "0001193125-14-303242-index-headers.html",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "ANALYZED",
+      "characters": 2847,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "0001193125-14-303242-index.html",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "ANALYZED",
+      "characters": 1529,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "0001193125-14-303242.txt",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "d763559dex210.htm",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "ANALYZED",
+      "characters": 63964,
+      "candidate_count": 4
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "d763559dex29.htm",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "ANALYZED",
+      "characters": 59193,
+      "candidate_count": 6
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "d763559dex31.htm",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "ANALYZED",
+      "characters": 876,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "d763559dex33.htm",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "ANALYZED",
+      "characters": 960,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "d763559dex51.htm",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "ANALYZED",
+      "characters": 240513,
+      "candidate_count": 9
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "d763559df7pos.htm",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "ANALYZED",
+      "characters": 142314,
+      "candidate_count": 2
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "g763559g61t51.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "g763559g68z86.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "g763559g81o42.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-303242",
+      "filename": "g763559g84k57.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2014-08-08",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-14-356826",
+      "filename": "0001193125-14-356826-index-headers.html",
+      "form": "FWP",
+      "filing_date": "2014-09-29",
+      "disposition": "ANALYZED",
+      "characters": 2272,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-356826",
+      "filename": "0001193125-14-356826-index.html",
+      "form": "FWP",
+      "filing_date": "2014-09-29",
+      "disposition": "ANALYZED",
+      "characters": 1459,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-14-356826",
+      "filename": "0001193125-14-356826.txt",
+      "form": "FWP",
+      "filing_date": "2014-09-29",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-14-356826",
+      "filename": "d797514dfwp.htm",
+      "form": "FWP",
+      "filing_date": "2014-09-29",
+      "disposition": "ANALYZED",
+      "characters": 13373,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "0001193125-15-103017-index-headers.html",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 3098,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "0001193125-15-103017-index.html",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 1693,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "0001193125-15-103017.txt",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "d893032dex22.htm",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 149221,
+      "candidate_count": 18
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "d893032dex23.htm",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 98788,
+      "candidate_count": 6
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "d893032dex31.htm",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 1038,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "d893032dex32.htm",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 596,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "d893032dex51.htm",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 256856,
+      "candidate_count": 10
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "d893032df7.htm",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 147993,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "g893032g10q93.jpg",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "g893032g13z28.jpg",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "g893032g25d92.jpg",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "g893032img1.jpg",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "g893032img2.jpg",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-103017",
+      "filename": "g893032img3.jpg",
+      "form": "F-7",
+      "filing_date": "2015-03-24",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-103104",
+      "filename": "0001193125-15-103104-index-headers.html",
+      "form": "F-X",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 2050,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-103104",
+      "filename": "0001193125-15-103104-index.html",
+      "form": "F-X",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 1383,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-103104",
+      "filename": "0001193125-15-103104.txt",
+      "form": "F-X",
+      "filing_date": "2015-03-24",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-15-103104",
+      "filename": "d897369dfx.htm",
+      "form": "F-X",
+      "filing_date": "2015-03-24",
+      "disposition": "ANALYZED",
+      "characters": 3893,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "0001193125-15-138334-index-headers.html",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "ANALYZED",
+      "characters": 3433,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "0001193125-15-138334-index.html",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "ANALYZED",
+      "characters": 1706,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "0001193125-15-138334.txt",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "d906182dex26.htm",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "ANALYZED",
+      "characters": 134436,
+      "candidate_count": 14
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "d906182dex27.htm",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "ANALYZED",
+      "characters": 66501,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "d906182dex31.htm",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "ANALYZED",
+      "characters": 1057,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "d906182dex52.htm",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "ANALYZED",
+      "characters": 7952,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "d906182df7pos.htm",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "ANALYZED",
+      "characters": 148615,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "g906182g10q93.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "g906182g13z28.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "g906182g14w95.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "g906182g25d92.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "g906182g34z83.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "g906182g46n11.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "g906182g54g14.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "g906182g67u29.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-15-138334",
+      "filename": "g906182g99c80.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2015-04-20",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "0001193125-23-205060-index-headers.html",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 4304,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "0001193125-23-205060-index.html",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 2050,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "0001193125-23-205060.txt",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096dex21.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 166835,
+      "candidate_count": 17
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096dex22.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 113548,
+      "candidate_count": 4
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096dex23.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 107418,
+      "candidate_count": 4
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096dex24.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 176828,
+      "candidate_count": 20
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096dex25.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 101746,
+      "candidate_count": 9
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096dex26.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 79540,
+      "candidate_count": 9
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096dex27.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 64724,
+      "candidate_count": 7
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096dex31.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 1033,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096dex32.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 601,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "d484096df7.htm",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 155292,
+      "candidate_count": 2
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096dsp136.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096dsp140.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096g001.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096g01a32.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096g0802013146236.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096g0802023416527.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096g0802023416785.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096g0802024125774.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096g0802024125934.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205060",
+      "filename": "g484096g13n44.jpg",
+      "form": "F-7",
+      "filing_date": "2023-08-07",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-205088",
+      "filename": "0001193125-23-205088-index-headers.html",
+      "form": "F-X",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 2052,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-205088",
+      "filename": "0001193125-23-205088-index.html",
+      "form": "F-X",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 1384,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-205088",
+      "filename": "0001193125-23-205088.txt",
+      "form": "F-X",
+      "filing_date": "2023-08-07",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-23-205088",
+      "filename": "d501656dfx.htm",
+      "form": "F-X",
+      "filing_date": "2023-08-07",
+      "disposition": "ANALYZED",
+      "characters": 3872,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "0001193125-23-220289-index-headers.html",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "ANALYZED",
+      "characters": 2655,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "0001193125-23-220289-index.html",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "ANALYZED",
+      "characters": 1447,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "0001193125-23-220289.txt",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "d543843dex26.htm",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "ANALYZED",
+      "characters": 86539,
+      "candidate_count": 11
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "d543843dex27.htm",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "ANALYZED",
+      "characters": 73355,
+      "candidate_count": 7
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "d543843dex28.htm",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "ANALYZED",
+      "characters": 8147,
+      "candidate_count": 2
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "d543843dex31.htm",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "ANALYZED",
+      "characters": 1375,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "d543843dex52.htm",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "ANALYZED",
+      "characters": 8312,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "d543843df7pos.htm",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "ANALYZED",
+      "characters": 157880,
+      "candidate_count": 5
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "g543843g00a08.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "g543843g00a21.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0001193125-23-220289",
+      "filename": "g543843g65a66.jpg",
+      "form": "F-7 POS",
+      "filing_date": "2023-08-25",
+      "disposition": "UNSUPPORTED_TYPE",
+      "reason": "non-text document (image/pdf/archive)"
+    },
+    {
+      "accession": "0000921895-26-000589",
+      "filename": "0000921895-26-000589-index-headers.html",
+      "form": "3",
+      "filing_date": "2026-03-03",
+      "disposition": "ANALYZED",
+      "characters": 2448,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000589",
+      "filename": "0000921895-26-000589-index.html",
+      "form": "3",
+      "filing_date": "2026-03-03",
+      "disposition": "ANALYZED",
+      "characters": 1616,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000589",
+      "filename": "0000921895-26-000589.txt",
+      "form": "3",
+      "filing_date": "2026-03-03",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000921895-26-000589",
+      "filename": "form311328003_03032026.xml",
+      "form": "3",
+      "filing_date": "2026-03-03",
+      "disposition": "ANALYZED",
+      "characters": 3987,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000590",
+      "filename": "0000921895-26-000590-index-headers.html",
+      "form": "4",
+      "filing_date": "2026-03-03",
+      "disposition": "ANALYZED",
+      "characters": 2448,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000590",
+      "filename": "0000921895-26-000590-index.html",
+      "form": "4",
+      "filing_date": "2026-03-03",
+      "disposition": "ANALYZED",
+      "characters": 1619,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000590",
+      "filename": "0000921895-26-000590.txt",
+      "form": "4",
+      "filing_date": "2026-03-03",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000921895-26-000590",
+      "filename": "form411328003_03032026.xml",
+      "form": "4",
+      "filing_date": "2026-03-03",
+      "disposition": "ANALYZED",
+      "characters": 5468,
+      "candidate_count": 2
+    },
+    {
+      "accession": "0000921895-26-000627",
+      "filename": "0000921895-26-000627-index-headers.html",
+      "form": "SCHEDULE 13D",
+      "filing_date": "2026-03-05",
+      "disposition": "ANALYZED",
+      "characters": 3040,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000627",
+      "filename": "0000921895-26-000627-index.html",
+      "form": "SCHEDULE 13D",
+      "filing_date": "2026-03-05",
+      "disposition": "ANALYZED",
+      "characters": 1819,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000627",
+      "filename": "0000921895-26-000627.txt",
+      "form": "SCHEDULE 13D",
+      "filing_date": "2026-03-05",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000921895-26-000627",
+      "filename": "ex1tosc13d11328003_03052026.htm",
+      "form": "SCHEDULE 13D",
+      "filing_date": "2026-03-05",
+      "disposition": "ANALYZED",
+      "characters": 2537,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000627",
+      "filename": "ex2tosc13d11328003_03052026.htm",
+      "form": "SCHEDULE 13D",
+      "filing_date": "2026-03-05",
+      "disposition": "ANALYZED",
+      "characters": 1165,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000627",
+      "filename": "ex992to13d11328003_030526.htm",
+      "form": "SCHEDULE 13D",
+      "filing_date": "2026-03-05",
+      "disposition": "ANALYZED",
+      "characters": 837,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000627",
+      "filename": "primary_doc.xml",
+      "form": "SCHEDULE 13D",
+      "filing_date": "2026-03-05",
+      "disposition": "ANALYZED",
+      "characters": 19005,
+      "candidate_count": 1
+    },
+    {
+      "accession": "0000921895-26-000836",
+      "filename": "0000921895-26-000836-index-headers.html",
+      "form": "3/A",
+      "filing_date": "2026-03-30",
+      "disposition": "ANALYZED",
+      "characters": 4006,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000836",
+      "filename": "0000921895-26-000836-index.html",
+      "form": "3/A",
+      "filing_date": "2026-03-30",
+      "disposition": "ANALYZED",
+      "characters": 2329,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000836",
+      "filename": "0000921895-26-000836.txt",
+      "form": "3/A",
+      "filing_date": "2026-03-30",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000921895-26-000836",
+      "filename": "form3a11328003_03242026.xml",
+      "form": "3/A",
+      "filing_date": "2026-03-30",
+      "disposition": "ANALYZED",
+      "characters": 6693,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000837",
+      "filename": "0000921895-26-000837-index-headers.html",
+      "form": "4/A",
+      "filing_date": "2026-03-30",
+      "disposition": "ANALYZED",
+      "characters": 4006,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000837",
+      "filename": "0000921895-26-000837-index.html",
+      "form": "4/A",
+      "filing_date": "2026-03-30",
+      "disposition": "ANALYZED",
+      "characters": 2333,
+      "candidate_count": 0
+    },
+    {
+      "accession": "0000921895-26-000837",
+      "filename": "0000921895-26-000837.txt",
+      "form": "4/A",
+      "filing_date": "2026-03-30",
+      "disposition": "CONTAINER_DUPLICATE",
+      "reason": "full-submission .txt; its individual documents are archived and analyzed separately"
+    },
+    {
+      "accession": "0000921895-26-000837",
+      "filename": "form4a11328003_03242026.xml",
+      "form": "4/A",
+      "filing_date": "2026-03-30",
+      "disposition": "ANALYZED",
+      "characters": 8174,
+      "candidate_count": 2
+    }
+  ],
+  "transactions": [
+    {
+      "target": "QuadraMed Corporation",
+      "name_variants": [],
+      "transaction_date": "2013-05-31",
+      "reported_dates": [
+        "May 31, 2013"
+      ],
+      "ownership_percentage": "100%",
+      "conflicts": [],
+      "mention_count": 1,
+      "filings": [
+        {
+          "accession": "0001193125-14-275886",
+          "form": "F-7",
+          "filing_date": "2014-07-23"
+        }
+      ],
+      "first_disclosed": "2014-07-23",
+      "mentions": [
+        {
+          "target_as_written": "QuadraMed Corporation",
+          "reported_date": "May 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "The impact of acquisition accounting applied on a provisional basis in connection with the acquisition of TSS is as follows: Assets acquired: Cash $ 31,312 Accounts receivable 19,532 Other current assets 16,249 Property and equipment 12,201 Technology assets 124,312 Customer assets 195,760 Trademarks 8,673 408,039 Liabilities assumed: Current liabilities 60,360 Deferred revenue 13,586 Deferred income taxes 81,708 Other non-current liabilities 4,925 160,579 Goodwill 94,100 Total consideration $ 341,560 (b) On May 31, 2013, the Company acquired 100% of the shares of QuadraMed Corporation (“QuadraMed”) for aggregate cash consideration of $76,731 plus cash holdbacks of $8,250.",
+          "form": "F-7",
+          "filing_date": "2014-07-23",
+          "accession": "0001193125-14-275886",
+          "filename": "d757774dex22.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312514275886/d757774dex22.htm",
+          "sha256": "b60113ebe46760b0fa4e2eb6921c649c7c685740cba0c07d1d63ea87ea430a8c",
+          "start_char": 81906,
+          "end_char": 82667
+        }
+      ],
+      "review_status": "REVIEW",
+      "identity_verified": false,
+      "asm_scope_authorized": false
+    },
+    {
+      "target": "Total Specific Solutions (TSS) B.V.",
+      "name_variants": [
+        "Total Specific Solutions B.V.",
+        "B.V.",
+        "TSS"
+      ],
+      "transaction_date": "2013-12-31",
+      "reported_dates": [
+        "December 31, 2013"
+      ],
+      "ownership_percentage": "100%",
+      "conflicts": [],
+      "mention_count": 10,
+      "filings": [
+        {
+          "accession": "0001193125-14-275886",
+          "form": "F-7",
+          "filing_date": "2014-07-23"
+        },
+        {
+          "accession": "0001193125-14-303242",
+          "form": "F-7 POS",
+          "filing_date": "2014-08-08"
+        },
+        {
+          "accession": "0001193125-15-103017",
+          "form": "F-7",
+          "filing_date": "2015-03-24"
+        },
+        {
+          "accession": "0001193125-15-138334",
+          "form": "F-7 POS",
+          "filing_date": "2015-04-20"
+        },
+        {
+          "accession": "0001193125-23-205060",
+          "form": "F-7",
+          "filing_date": "2023-08-07"
+        }
+      ],
+      "first_disclosed": "2014-07-23",
+      "mentions": [
+        {
+          "target_as_written": "Total Specific Solutions (TSS) B.V.",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "On December 31, 2013, the Company acquired 100% of the shares of Netherlands based Total Specific Solutions (TSS) B.V. (“TSS”).",
+          "form": "F-7",
+          "filing_date": "2014-07-23",
+          "accession": "0001193125-14-275886",
+          "filename": "d757774dex21.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312514275886/d757774dex21.htm",
+          "sha256": "0ce4ed599a4253649cc58aa22083a7754fa3b1849b2a4759938291a65d80d904",
+          "start_char": 11646,
+          "end_char": 11773
+        },
+        {
+          "target_as_written": "Total Specific Solutions B.V.",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "Business acquisitions (a) On December 31, 2013, the Company acquired 100% of the shares of Total Specific Solutions B.V. (“TSS”) for aggregate cash consideration of $341,560.",
+          "form": "F-7",
+          "filing_date": "2014-07-23",
+          "accession": "0001193125-14-275886",
+          "filename": "d757774dex22.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312514275886/d757774dex22.htm",
+          "sha256": "b60113ebe46760b0fa4e2eb6921c649c7c685740cba0c07d1d63ea87ea430a8c",
+          "start_char": 79624,
+          "end_char": 79800
+        },
+        {
+          "target_as_written": "TSS",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "On December 31, 2013, the Company acquired 100% of the shares of TSS for aggregate cash consideration of approximately $342 million (€248 million).",
+          "form": "F-7",
+          "filing_date": "2014-07-23",
+          "accession": "0001193125-14-275886",
+          "filename": "d757774dex23.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312514275886/d757774dex23.htm",
+          "sha256": "ba0c5ef466a8bbabc8baa87a1dcde4651ee31f86baa431dd7bb40a2e6a68cd1b",
+          "start_char": 34377,
+          "end_char": 34524
+        },
+        {
+          "target_as_written": "TSS",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "On December 31, 2013, the Company acquired 100% of the shares of TSS for aggregate cash consideration of approximately $342 million (€248 million).",
+          "form": "F-7",
+          "filing_date": "2014-07-23",
+          "accession": "0001193125-14-275886",
+          "filename": "d757774dex25.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312514275886/d757774dex25.htm",
+          "sha256": "e6f6b6809debe05f1274c9bcb90f920e98d54007b82222bab8e5adfe2b6454a2",
+          "start_char": 27760,
+          "end_char": 27907
+        },
+        {
+          "target_as_written": "Total Specific Solutions (TSS) B.V.",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "On December 31, 2013, Constellation acquired 100% of the shares of Netherlands based Total Specific Solutions (TSS) B.V. (“TSS”) for approximately $342,000 (€248 million) including consideration paid for the preliminary fair value of the net tangible assets acquired.",
+          "form": "F-7",
+          "filing_date": "2014-07-23",
+          "accession": "0001193125-14-275886",
+          "filename": "d757774dex28.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312514275886/d757774dex28.htm",
+          "sha256": "053175bc6d8bf6282eae52f69624e8a26c757d513bc6a7dcdfaa0223b3f5fd12",
+          "start_char": 79120,
+          "end_char": 79387
+        },
+        {
+          "target_as_written": "B.V.",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "Description of the Transaction and Acquisition Accounting On December 31, 2013, the Company acquired 100% of the shares of Total Specific Solutions (TSS) B.V. (“TSS”) for aggregate cash consideration of $341,560.",
+          "form": "F-7",
+          "filing_date": "2014-07-23",
+          "accession": "0001193125-14-275886",
+          "filename": "d757774dex28.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312514275886/d757774dex28.htm",
+          "sha256": "053175bc6d8bf6282eae52f69624e8a26c757d513bc6a7dcdfaa0223b3f5fd12",
+          "start_char": 84206,
+          "end_char": 84422
+        },
+        {
+          "target_as_written": "TSS",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "On December 31, 2013, the Company acquired 100% of the shares of TSS for aggregate cash consideration of approximately $342 million (€248 million).",
+          "form": "F-7 POS",
+          "filing_date": "2014-08-08",
+          "accession": "0001193125-14-303242",
+          "filename": "d763559dex210.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312514303242/d763559dex210.htm",
+          "sha256": "0cecc27d0c705d532139434d8380fca6494a43f0e3df126e4b1d9e996f50fbb8",
+          "start_char": 35698,
+          "end_char": 35845
+        },
+        {
+          "target_as_written": "TSS",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "On December 31, 2013, the Company acquired 100% of the shares of TSS for aggregate cash consideration of approximately $342 million (€248 million).",
+          "form": "F-7",
+          "filing_date": "2015-03-24",
+          "accession": "0001193125-15-103017",
+          "filename": "d893032dex23.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312515103017/d893032dex23.htm",
+          "sha256": "ec6ee9c41119c31e053d80f3f7d0119ed002eaa56fd93da788cf548f969bad29",
+          "start_char": 40004,
+          "end_char": 40151
+        },
+        {
+          "target_as_written": "Total Specific Solutions (TSS) B.V.",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "On December 31, 2013, the Company acquired 100% of the shares of Netherlands based Total Specific Solutions (TSS) B.V. (“TSS”).",
+          "form": "F-7 POS",
+          "filing_date": "2015-04-20",
+          "accession": "0001193125-15-138334",
+          "filename": "d906182dex26.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312515138334/d906182dex26.htm",
+          "sha256": "c9ccb71aff005668e2518e75f7caf3f7b65b9689d4eeba934b64f12a93bf2b50",
+          "start_char": 13675,
+          "end_char": 13802
+        },
+        {
+          "target_as_written": "Total Specific Solutions (TSS) B.V.",
+          "reported_date": "December 31, 2013",
+          "ownership_percentage": "100%",
+          "predicate": "acquired",
+          "evidence": "On December 31, 2013, the Company acquired 100% of the shares of Netherlands based Total Specific Solutions (TSS) B.V. (“TSS”).",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex21.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex21.htm",
+          "sha256": "3111b7ed4d6233c6bb94b35822f743d45971b364fc412d116681559e26f7016f",
+          "start_char": 33053,
+          "end_char": 33180
+        }
+      ],
+      "review_status": "REVIEW",
+      "identity_verified": false,
+      "asm_scope_authorized": false
+    },
+    {
+      "target": "Constellation Software Netherlands Holdings Cooperatief U.A.",
+      "name_variants": [
+        "Constellation Software Netherlands Holdings Cooperatief",
+        "Coöperatief U.A."
+      ],
+      "transaction_date": "2014-12-23",
+      "reported_dates": [
+        "December 23, 2014"
+      ],
+      "ownership_percentage": "33.29%",
+      "conflicts": [],
+      "mention_count": 13,
+      "filings": [
+        {
+          "accession": "0001193125-15-103017",
+          "form": "F-7",
+          "filing_date": "2015-03-24"
+        },
+        {
+          "accession": "0001193125-15-138334",
+          "form": "F-7 POS",
+          "filing_date": "2015-04-20"
+        },
+        {
+          "accession": "0001193125-23-205060",
+          "form": "F-7",
+          "filing_date": "2023-08-07"
+        },
+        {
+          "accession": "0001193125-23-220289",
+          "form": "F-7 POS",
+          "filing_date": "2023-08-25"
+        }
+      ],
+      "first_disclosed": "2015-03-24",
+      "mentions": [
+        {
+          "target_as_written": "Constellation Software Netherlands Holdings Cooperatief",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "TSS Membership Liability On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the TSS acquisition, and on the basis of the term sheets attached thereto, Constellation and the sellers of TSS along with members of TSS’ executive management team (collectively, the “minority owners”) entered into a Members Agreement pursuant to which the minority owners acquired 33.29% of the voting interests in Constellation Software Netherlands Holdings Cooperatief (the “Coop”).",
+          "form": "F-7",
+          "filing_date": "2015-03-24",
+          "accession": "0001193125-15-103017",
+          "filename": "d893032dex22.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312515103017/d893032dex22.htm",
+          "sha256": "c4d67675b69daba5f506819ea696503a47ef04458e3922055167496ea230090b",
+          "start_char": 99163,
+          "end_char": 99666
+        },
+        {
+          "target_as_written": "Constellation Software Netherlands Holdings Cooperatief",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "TSS Membership Liability On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the TSS acquisition, and on the basis of the term sheets attached thereto, Constellation and the sellers of TSS along with members of TSS’ executive management team (collectively, the “minority owners”) entered into a Members Agreement pursuant to which the minority owners acquired 33.29% of the voting interests in Constellation Software Netherlands Holdings Cooperatief (the “Coop”).",
+          "form": "F-7",
+          "filing_date": "2015-03-24",
+          "accession": "0001193125-15-103017",
+          "filename": "d893032dex23.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312515103017/d893032dex23.htm",
+          "sha256": "ec6ee9c41119c31e053d80f3f7d0119ed002eaa56fd93da788cf548f969bad29",
+          "start_char": 59450,
+          "end_char": 59953
+        },
+        {
+          "target_as_written": "Constellation Software Netherlands Holdings Cooperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the TSS acquisition, the sellers of TSS along with certain members of TSS’ executive management team (collectively, the “minority owners”) entered into a members agreement with CSI (the “Members Agreement”) pursuant to which the minority owners acquired 33.29% of the voting interests in Constellation Software Netherlands Holdings Cooperatief U.A. (the “Coop”).",
+          "form": "F-7 POS",
+          "filing_date": "2015-04-20",
+          "accession": "0001193125-15-138334",
+          "filename": "d906182dex26.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312515138334/d906182dex26.htm",
+          "sha256": "c9ccb71aff005668e2518e75f7caf3f7b65b9689d4eeba934b64f12a93bf2b50",
+          "start_char": 14606,
+          "end_char": 15058
+        },
+        {
+          "target_as_written": "Constellation Software Netherlands Holdings Cooperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the TSS acquisition, the sellers of TSS along with certain members of TSS’ executive management team (collectively, the “Minority Owners” or the “Joday Group”) entered into a members agreement with CSI (the “Members Agreement”) pursuant to which the Minority Owners acquired 33.29% of the voting interests in Constellation Software Netherlands Holdings Cooperatief U.A. (the “Coop”).",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex21.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex21.htm",
+          "sha256": "3111b7ed4d6233c6bb94b35822f743d45971b364fc412d116681559e26f7016f",
+          "start_char": 33814,
+          "end_char": 34287
+        },
+        {
+          "target_as_written": "Coöperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "Liability of CSI under the terms of the IRGA/TSS Members Agreement On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the initial acquisition of TSS by CSI, and on the basis of the term sheets attached thereto, Constellation and the Joday Group, among others, entered into a Members Agreement (the “TSS Members Agreement”) pursuant to which the Joday Group acquired 33.29% of the voting interests in Constellation Software Netherlands Holding Coöperatief U.A. (which was renamed to Topicus.com Coöperatief U.A., (“Topicus Coop)), a subsidiary of Constellation and the indirect owner of 100% of TSS at the time of the acquisition.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex24.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex24.htm",
+          "sha256": "739def7f9bc439bcb78175dd6f86f3fe11749227ae0ed6214529ede7a45f776c",
+          "start_char": 107456,
+          "end_char": 108126
+        },
+        {
+          "target_as_written": "Coöperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "IRGA / TSS membership liability revaluation charge – On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the initial acquisition of TSS (as defined below) by CSI, and on the basis of the term sheets attached thereto, Constellation and the Joday Group, among others, entered into a Members Agreement (the “Members Agreement”) pursuant to which the Joday Group acquired 33.29% of the voting interests in Constellation Software Netherlands Holding Coöperatief U.A. (which was renamed to Topicus.com Coöperatief U.A.), a subsidiary of Constellation and the indirect owner of 100% of TSS at the time of the acquisition.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex25.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex25.htm",
+          "sha256": "9d7b733663093276d24011b99286e1531a47b86270bff75decf22be2769d3b56",
+          "start_char": 27973,
+          "end_char": 28625
+        },
+        {
+          "target_as_written": "Coöperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "Liability of CSI under the terms of the IRGA / TSS Membership Agreement On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the initial acquisition of TSS by CSI, and on the basis of the term sheets attached thereto, Constellation and the Joday Group, among others, entered into a Members Agreement (the “Members Agreement”) pursuant to which the Joday Group acquired 33.29% of the voting interests in Constellation Software Netherlands Holding Coöperatief U.A. (which was renamed to Topicus.com Coöperatief U.A.), a subsidiary of Constellation and the indirect owner of 100% of TSS at the time of the acquisition.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex25.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex25.htm",
+          "sha256": "9d7b733663093276d24011b99286e1531a47b86270bff75decf22be2769d3b56",
+          "start_char": 60704,
+          "end_char": 61358
+        },
+        {
+          "target_as_written": "Coöperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "Liability of CSI under the terms of the IRGA/TSS Members Agreement On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the initial acquisition of TSS by CSI, and on the basis of the term sheets attached thereto, Constellation and the Joday Group, among others, entered into a Members Agreement (the “TSS Members Agreement”) pursuant to which the Joday Group acquired 33.29% of the voting interests in Constellation Software Netherlands Holding Coöperatief U.A. (which was renamed to Topicus.com Coöperatief U.A., (“Topicus Coop)), a subsidiary of Constellation and the indirect owner of 100% of TSS at the time of the acquisition.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex26.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex26.htm",
+          "sha256": "746c25fda8502edde06c626d3bb6bb839c3ee1bbe70de0915f6eda1a38458dd1",
+          "start_char": 41339,
+          "end_char": 42009
+        },
+        {
+          "target_as_written": "Coöperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "IRGA / TSS membership liability revaluation charge – On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the initial acquisition of TSS (as defined below) by CSI, and on the basis of the term sheets attached thereto, Constellation and the Joday Group, among others, entered into a Members Agreement (the “Members Agreement”) pursuant to which the Joday Group acquired 33.29% of the voting interests in Constellation Software Netherlands Holding Coöperatief U.A. (which was renamed to Topicus.com Coöperatief U.A.), a subsidiary of Constellation and the indirect owner of 100% of TSS at the time of the acquisition.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex27.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex27.htm",
+          "sha256": "3473dca67c50d3557476ed35e2bfb87f3325f00657829c318c81c191d57d327c",
+          "start_char": 22989,
+          "end_char": 23641
+        },
+        {
+          "target_as_written": "Coöperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "18 Liability of CSI under the terms of the IRGA / TSS Membership Agreement On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the initial acquisition of TSS by CSI, and on the basis of the term sheets attached thereto, Constellation and the Joday Group, among others, entered into a Members Agreement (the “Members Agreement”) pursuant to which the Joday Group acquired 33.29% of the voting interests in Constellation Software Netherlands Holding Coöperatief U.A. (which was renamed to Topicus.com Coöperatief U.A.), a subsidiary of Constellation and the indirect owner of 100% of TSS at the time of the acquisition.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex27.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex27.htm",
+          "sha256": "3473dca67c50d3557476ed35e2bfb87f3325f00657829c318c81c191d57d327c",
+          "start_char": 49546,
+          "end_char": 50209
+        },
+        {
+          "target_as_written": "Coöperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "Liability of CSI under the terms of the IRGA/TSS Members Agreement On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the initial acquisition of Total Specific Solutions (“TSS”) by CSI, and on the basis of the term sheets attached thereto, Constellation and the Joday Group, among others, entered into a Members Agreement (the “TSS Members Agreement”) pursuant to which the Joday Group acquired 33.29% of the voting interests in Constellation Software Netherlands Holding Coöperatief U.A. (which was renamed to Topicus.com Coöperatief U.A., (“Topicus Coop)), a subsidiary of Constellation and the indirect owner of 100% of TSS at the time of the acquisition.",
+          "form": "F-7 POS",
+          "filing_date": "2023-08-25",
+          "accession": "0001193125-23-220289",
+          "filename": "d543843dex26.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523220289/d543843dex26.htm",
+          "sha256": "c11ce34891db3c6b78673c2b12f938f452f16bc33aaed5e7207f52f1308c6c0e",
+          "start_char": 44994,
+          "end_char": 45693
+        },
+        {
+          "target_as_written": "Coöperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "IRGA / TSS membership liability revaluation charge – On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the initial acquisition of TSS (as defined below) by CSI, and on the basis of the term sheets attached thereto, Constellation and the Joday Group, among others, entered into a Members Agreement (the “Members Agreement”) pursuant to which the Joday Group acquired 33.29% of the voting interests in Constellation Software Netherlands Holding Coöperatief U.A. (which was renamed to Topicus.com Coöperatief U.A.), a subsidiary of Constellation and the indirect owner of 100% of TSS at the time of the acquisition.",
+          "form": "F-7 POS",
+          "filing_date": "2023-08-25",
+          "accession": "0001193125-23-220289",
+          "filename": "d543843dex27.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523220289/d543843dex27.htm",
+          "sha256": "e72c2e33cbed90db2a866505e34b44bae6ab358fb6ec6c59e7d3c827d473f339",
+          "start_char": 25952,
+          "end_char": 26604
+        },
+        {
+          "target_as_written": "Coöperatief U.A.",
+          "reported_date": "December 23, 2014",
+          "ownership_percentage": "33.29%",
+          "predicate": "acquired",
+          "evidence": "17 Liability of CSI under the terms of the IRGA / TSS Membership Agreement On December 23, 2014, in accordance with the terms of the purchase and sale agreement for the initial acquisition of TSS by CSI, and on the basis of the term sheets attached thereto, Constellation and the Joday Group, among others, entered into a Members Agreement (the “Members Agreement”) pursuant to which the Joday Group acquired 33.29% of the voting interests in Constellation Software Netherlands Holding Coöperatief U.A. (which was renamed to Topicus.com Coöperatief U.A.), a subsidiary of Constellation and the indirect owner of 100% of TSS at the time of the acquisition.",
+          "form": "F-7 POS",
+          "filing_date": "2023-08-25",
+          "accession": "0001193125-23-220289",
+          "filename": "d543843dex27.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523220289/d543843dex27.htm",
+          "sha256": "e72c2e33cbed90db2a866505e34b44bae6ab358fb6ec6c59e7d3c827d473f339",
+          "start_char": 55173,
+          "end_char": 55836
+        }
+      ],
+      "review_status": "REVIEW",
+      "identity_verified": false,
+      "asm_scope_authorized": false
+    },
+    {
+      "target": "Adapt IT Holdings Limited",
+      "name_variants": [],
+      "transaction_date": "2022-01-03",
+      "reported_dates": [
+        "January 3, 2022"
+      ],
+      "ownership_percentage": "63.51%",
+      "conflicts": [],
+      "mention_count": 4,
+      "filings": [
+        {
+          "accession": "0001193125-23-205060",
+          "form": "F-7",
+          "filing_date": "2023-08-07"
+        },
+        {
+          "accession": "0001193125-23-220289",
+          "form": "F-7 POS",
+          "filing_date": "2023-08-25"
+        }
+      ],
+      "first_disclosed": "2023-08-07",
+      "mentions": [
+        {
+          "target_as_written": "Adapt IT Holdings Limited",
+          "reported_date": "January 3, 2022",
+          "ownership_percentage": "63.51%",
+          "predicate": "acquired",
+          "evidence": "On January 3, 2022, the Company acquired a controlling interest of 63.51% in Adapt IT Holdings Limited (“Adapt IT”), a Company based in South Africa.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex24.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex24.htm",
+          "sha256": "739def7f9bc439bcb78175dd6f86f3fe11749227ae0ed6214529ede7a45f776c",
+          "start_char": 88908,
+          "end_char": 89057
+        },
+        {
+          "target_as_written": "Adapt IT Holdings Limited",
+          "reported_date": "January 3, 2022",
+          "ownership_percentage": null,
+          "predicate": "acquired",
+          "evidence": "On January 3, 2022, the Company also acquired a controlling interest of in Adapt IT Holdings Limited (“Adapt IT”), a Company based in South Africa.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex24.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex24.htm",
+          "sha256": "739def7f9bc439bcb78175dd6f86f3fe11749227ae0ed6214529ede7a45f776c",
+          "start_char": 171645,
+          "end_char": 171792
+        },
+        {
+          "target_as_written": "Adapt IT Holdings Limited",
+          "reported_date": "January 3, 2022",
+          "ownership_percentage": null,
+          "predicate": "acquired",
+          "evidence": "Adapt IT: On January 3, 2022, the Company acquired a controlling interest in Adapt IT Holdings Limited (“Adapt IT”), a Company based in South Africa.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex26.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex26.htm",
+          "sha256": "746c25fda8502edde06c626d3bb6bb839c3ee1bbe70de0915f6eda1a38458dd1",
+          "start_char": 75169,
+          "end_char": 75320
+        },
+        {
+          "target_as_written": "Adapt IT Holdings Limited",
+          "reported_date": "January 3, 2022",
+          "ownership_percentage": null,
+          "predicate": "acquired",
+          "evidence": "Adapt IT: On January 3, 2022, the Company acquired a controlling interest in Adapt IT Holdings Limited (“Adapt IT”), a company based in South Africa.",
+          "form": "F-7 POS",
+          "filing_date": "2023-08-25",
+          "accession": "0001193125-23-220289",
+          "filename": "d543843dex26.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523220289/d543843dex26.htm",
+          "sha256": "c11ce34891db3c6b78673c2b12f938f452f16bc33aaed5e7207f52f1308c6c0e",
+          "start_char": 79636,
+          "end_char": 79787
+        }
+      ],
+      "review_status": "REVIEW",
+      "identity_verified": false,
+      "asm_scope_authorized": false
+    },
+    {
+      "target": "Sygnity S.A.",
+      "name_variants": [],
+      "transaction_date": "2022-05-16",
+      "reported_dates": [
+        "May 16, 2022"
+      ],
+      "ownership_percentage": "72.68%",
+      "conflicts": [],
+      "mention_count": 4,
+      "filings": [
+        {
+          "accession": "0001193125-23-205060",
+          "form": "F-7",
+          "filing_date": "2023-08-07"
+        },
+        {
+          "accession": "0001193125-23-220289",
+          "form": "F-7 POS",
+          "filing_date": "2023-08-25"
+        }
+      ],
+      "first_disclosed": "2023-08-07",
+      "mentions": [
+        {
+          "target_as_written": "Sygnity S.A.",
+          "reported_date": "May 16, 2022",
+          "ownership_percentage": "72.68%",
+          "predicate": "acquired",
+          "evidence": "On May 16, 2022, Topicus acquired a controlling interest of 72.68% in Sygnity S.A. (“Sygnity”), a Company based in Poland.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex24.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex24.htm",
+          "sha256": "739def7f9bc439bcb78175dd6f86f3fe11749227ae0ed6214529ede7a45f776c",
+          "start_char": 89483,
+          "end_char": 89605
+        },
+        {
+          "target_as_written": "Sygnity S.A.",
+          "reported_date": "May 16, 2022",
+          "ownership_percentage": "72.68%",
+          "predicate": "acquired",
+          "evidence": "On May 16, 2022, Topicus also acquired a controlling interest of 72.68% in Sygnity S.A. (“Sygnity”), a Company based in Poland.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex24.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex24.htm",
+          "sha256": "739def7f9bc439bcb78175dd6f86f3fe11749227ae0ed6214529ede7a45f776c",
+          "start_char": 166768,
+          "end_char": 166895
+        },
+        {
+          "target_as_written": "Sygnity S.A.",
+          "reported_date": "May 16, 2022",
+          "ownership_percentage": "72.68%",
+          "predicate": "acquired",
+          "evidence": "On May 16, 2022, Topicus also acquired a controlling interest of 72.68% in Sygnity S.A. (“Sygnity”), a Company based in Poland.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex26.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex26.htm",
+          "sha256": "746c25fda8502edde06c626d3bb6bb839c3ee1bbe70de0915f6eda1a38458dd1",
+          "start_char": 74981,
+          "end_char": 75108
+        },
+        {
+          "target_as_written": "Sygnity S.A.",
+          "reported_date": "May 16, 2022",
+          "ownership_percentage": "72.68%",
+          "predicate": "acquired",
+          "evidence": "On May 16, 2022, Topicus also acquired a controlling interest of 72.68% in Sygnity S.A. (“Sygnity”), a company based in Poland.",
+          "form": "F-7 POS",
+          "filing_date": "2023-08-25",
+          "accession": "0001193125-23-220289",
+          "filename": "d543843dex26.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523220289/d543843dex26.htm",
+          "sha256": "c11ce34891db3c6b78673c2b12f938f452f16bc33aaed5e7207f52f1308c6c0e",
+          "start_char": 79448,
+          "end_char": 79575
+        }
+      ],
+      "review_status": "REVIEW",
+      "identity_verified": false,
+      "asm_scope_authorized": false
+    },
+    {
+      "target": "WideOrbit",
+      "name_variants": [],
+      "transaction_date": "2023-02-22",
+      "reported_dates": [
+        "February 22, 2023",
+        "February 23, 2023"
+      ],
+      "ownership_percentage": "100%",
+      "conflicts": [
+        {
+          "field": "reported_date",
+          "values": [
+            "February 22, 2023",
+            "February 23, 2023"
+          ]
+        }
+      ],
+      "mention_count": 4,
+      "filings": [
+        {
+          "accession": "0001193125-23-205060",
+          "form": "F-7",
+          "filing_date": "2023-08-07"
+        }
+      ],
+      "first_disclosed": "2023-08-07",
+      "mentions": [
+        {
+          "target_as_written": "WideOrbit",
+          "reported_date": "February 23, 2023",
+          "ownership_percentage": "100%",
+          "predicate": "purchased",
+          "evidence": "11 On February 23, 2023, the Company purchased 100% of the shares of WideOrbit, a US-based vertical market software provider.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex21.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex21.htm",
+          "sha256": "3111b7ed4d6233c6bb94b35822f743d45971b364fc412d116681559e26f7016f",
+          "start_char": 43533,
+          "end_char": 43664
+        },
+        {
+          "target_as_written": "WideOrbit",
+          "reported_date": "February 22, 2023",
+          "ownership_percentage": "100%",
+          "predicate": "purchased",
+          "evidence": "On February 22, 2023, the Corporation purchased 100% of the shares of WideOrbit, a US-based vertical market software provider.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex23.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex23.htm",
+          "sha256": "837179e42c9dd09b4353d7431e3beb7687ddf654deac002ad41cc00501d8fb5b",
+          "start_char": 61351,
+          "end_char": 61477
+        },
+        {
+          "target_as_written": "WideOrbit",
+          "reported_date": "February 23, 2023",
+          "ownership_percentage": "100%",
+          "predicate": "purchased",
+          "evidence": "On February 23, 2023, the Company purchased 100% of the shares of WideOrbit, a US-based vertical market software provider.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex24.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex24.htm",
+          "sha256": "739def7f9bc439bcb78175dd6f86f3fe11749227ae0ed6214529ede7a45f776c",
+          "start_char": 175362,
+          "end_char": 175484
+        },
+        {
+          "target_as_written": "WideOrbit",
+          "reported_date": "February 23, 2023",
+          "ownership_percentage": "100%",
+          "predicate": "purchased",
+          "evidence": "On February 23, 2023, the Company purchased 100% of the shares of WideOrbit, a US-based vertical market software provider.",
+          "form": "F-7",
+          "filing_date": "2023-08-07",
+          "accession": "0001193125-23-205060",
+          "filename": "d484096dex25.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1113678/000119312523205060/d484096dex25.htm",
+          "sha256": "9d7b733663093276d24011b99286e1531a47b86270bff75decf22be2769d3b56",
+          "start_char": 100216,
+          "end_char": 100338
+        }
+      ],
+      "review_status": "REVIEW",
+      "identity_verified": false,
+      "asm_scope_authorized": false
+    }
+  ],
+  "unresolved_mentions": [],
+  "non_strong_counts": {
+    "CONDITIONAL": 24,
+    "WEAK": 208
+  },
+  "warning": "Grouping for review only; not identity resolution. Coverage = this CIK's SEC filings."
+}
