@@ -77,7 +77,7 @@ class SecFetcher:
                 last = exc
         raise last
 
-def _record_failure(db_path, cik, accession, filename, error, *, is_listing):
+def _record_failure(db_path, cik, accession, filename, error, *, is_listing, not_found=False):
     with sqlite3.connect(db_path) as db:
         initialize(db)
         db.executescript(NETWORK_SCHEMA)
@@ -93,10 +93,10 @@ def _record_failure(db_path, cik, accession, filename, error, *, is_listing):
                            "WHERE cik=? AND accession=?", (cik, accession))
             else:
                 db.execute(
-                    "UPDATE corpus_documents SET status='FAILED', error_reason=? "
+                    "UPDATE corpus_documents SET status=?, error_reason=? "
                     "WHERE cik=? AND accession=? AND filename=? "
                     "AND status NOT IN ('ANALYZED','ANALYZED_NO_MA')",
-                    (str(error)[:900], cik, accession, filename),
+                    ('NOT_FOUND' if not_found else 'FAILED', str(error)[:900], cik, accession, filename),
                 )
 
 def _clear_failure(db_path, cik, accession, name):
@@ -106,7 +106,7 @@ def _clear_failure(db_path, cik, accession, name):
                        "cik=? AND accession=? AND filename=?", (cik, accession, name))
 
 def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
-                    max_documents=None):
+                    max_documents=None, retry_not_found=False):
     """Fetch the saved directory list and every pending file (or bounded sample).
 
     max_documents is for deliberate pilot tests; it does not change inventory.
@@ -159,6 +159,10 @@ def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
             (cik, accession)).fetchall()
     attempted = 0
     for filename, url, status, digest, stored in docs:
+        if status == 'NOT_FOUND' and not retry_not_found:
+            result.setdefault('document_not_found_retained', 0)
+            result['document_not_found_retained'] += 1
+            continue
         if status in ("DOWNLOADED", "ANALYZED", "ANALYZED_NO_MA") and stored and Path(stored).is_file():
             result["documents_reused"] += 1
             continue
@@ -202,7 +206,8 @@ def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
             _clear_failure(db_path, cik, accession, filename)
         except Exception as exc:
             error = f"{type(exc).__name__}: {exc}"
-            _record_failure(db_path, cik, accession, filename, error, is_listing=False)
+            _record_failure(db_path, cik, accession, filename, error, is_listing=False,
+                            not_found=isinstance(exc, urllib.error.HTTPError) and exc.code == 404)
             result["document_errors"].append({"filename": filename, "error": error})
     return result
 
@@ -214,6 +219,8 @@ def main():
     parser.add_argument("--accession", required=True)
     parser.add_argument("--max-documents", type=int, default=None,
                         help="Optional pilot cap on new document downloads")
+    parser.add_argument("--retry-not-found", action="store_true",
+                        help="Explicitly retry earlier HTTP 404 document gaps")
     parser.add_argument("--delay", type=float, default=0.5)
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument("--max-bytes", type=int, default=100_000_000)
@@ -223,7 +230,8 @@ def main():
                          max_bytes=args.max_bytes)
     print(json.dumps(fetch_accession(args.db, args.cik, args.accession,
                                      args.archive_dir, fetcher,
-                                     max_documents=args.max_documents),
+                                     max_documents=args.max_documents,
+                                     retry_not_found=args.retry_not_found),
                      indent=2, sort_keys=True))
 
 if __name__ == "__main__":
