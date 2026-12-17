@@ -5,6 +5,38 @@
 **Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
 
+## Latest verified milestone and current work — 2026-12-17
+
+**Constellation real-source verified by the user:** 77 filing metadata records for
+issuer CIK `0001113678`; filing `0001193125-23-205060` (F-7,
+2023-08-07) is `ENUMERATED`, with 23/23 documents `DOWNLOADED`.
+Exhibit `d484096dex21.htm` SHA-256
+`b7d6191a983817201630b834effdf01942dd856e8057d101e90210b8235bb880`.
+The validated three-backend full-text pilot analyzed 16 chunks and
+166,835 characters, finding **0 legacy extractor events** but **2
+review-only dated share purchase observations**: Total Specific Solutions
+(100%, 2013-12-31) and WideOrbit (100%, 2023-02-23). These are
+document-reported transactions, not verified present-day subsidiary
+ownership or ASM authority. User's real-source output supports this
+milestone; broader recall is not yet established.
+
+**Current engineering delivery:** `code/sec_corpus_analyze_batch.py` and
+`tests/test_sec_corpus_analyze_batch.py` implement an additive, per-document,
+versioned SQLite analysis ledger and evidence report storage over all
+downloaded documents of a selected accession, using the already validated
+`inspect_document` pilot. Unsupported formats, failures, untouched
+pending downloads, results without candidates, and successful review-only
+observations are distinguishable. A `--max-documents` cap is strictly
+an operational batch size, not a discovery exclusion. The original raw
+archive and download manifest statuses remain unchanged. **Code committed;
+new offline tests and real batch execution remain to be run locally.**
+
+**Immediate next step:** user pulls the branch, runs
+`test_sec_corpus_analyze_batch.py`, and executes a bounded batch on the
+Constellation F-7 accession. Review counts and output before expanding
+to full issuer corpus and larger-company benchmarks. See
+[SEC corpus analysis batch runbook](SEC_CORPUS_BATCH_RUNBOOK.md).
+
 ## CURRENT DIRECTION — read first (2026-12-10)
 
 **Canonical architecture decision:** [ADR_SEC_COMPLETE_CORPUS.md](ADR_SEC_COMPLETE_CORPUS.md).
