@@ -60,7 +60,7 @@ def inventory(db_path, cik, *, key=None):
 def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus",
                out_dir="data/eval/sec_corpus/batch", max_accessions=None,
                max_documents_per_accession=5, sec_user_agent=None, delay=0.5,
-               model="en_core_web_sm", allow_degraded=False,
+               model="en_core_web_sm", allow_degraded=False, retry_not_found=False,
                chunk_chars=11000, overlap_chars=350):
     cik = normalize_cik(cik)
     if mode not in ("status", "fetch", "analyze"):
@@ -91,17 +91,24 @@ def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus"
     if mode == "fetch":
         fetcher = SecFetcher(sec_user_agent or os.environ.get("SEC_USER_AGENT", ""), delay=delay)
     attempted = 0
+    def fetch_resolved(row):
+        states = row["document_states"]
+        terminal = row["ready_documents"] + states.get("NOT_FOUND", 0)
+        return (row["listing_status"] == "ENUMERATED" and row["documents"] > 0 and
+                (row["ready_documents"] == row["documents"] if retry_not_found
+                 else terminal == row["documents"]))
     for row in before:
         if max_accessions is not None and attempted >= max_accessions:
             break
         accession = row["accession"]
         if mode == "fetch":
             # Schedule only accessions with unresolved listing/attachment downloads.
-            if row["listing_status"] == "ENUMERATED" and row["documents"] > 0 and row["ready_documents"] == row["documents"]:
+            if fetch_resolved(row):
                 continue
             attempted += 1
             result = fetch_accession(db_path, cik, accession, archive_dir, fetcher,
-                                     max_documents=max_documents_per_accession)
+                                     max_documents=max_documents_per_accession,
+                                     retry_not_found=retry_not_found)
             summary["actions"].append(result)
         else:
             # Only process available archived documents which still lack a
@@ -117,8 +124,7 @@ def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus"
     summary["accessions_visited"] = attempted
     summary["remaining_accessions_to_visit"] = max(
         0, sum(
-            not (r["listing_status"] == "ENUMERATED" and r["documents"] > 0 and
-                 r["ready_documents"] == r["documents"])
+            not fetch_resolved(r)
             if mode == "fetch" else r["analysis_remaining"] > 0
             for r in before
         ) - attempted
@@ -137,6 +143,8 @@ def main():
     p.add_argument("--out-dir", default="data/eval/sec_corpus/batch")
     p.add_argument("--max-accessions", type=int, default=2)
     p.add_argument("--max-documents-per-accession", type=int, default=5)
+    p.add_argument("--retry-not-found", action="store_true",
+                   help="Explicitly retry preserved HTTP 404 file gaps")
     p.add_argument("--delay", type=float, default=0.5)
     p.add_argument("--model", default="en_core_web_sm")
     p.add_argument("--allow-degraded-parser", action="store_true")
@@ -147,7 +155,7 @@ def main():
           archive_dir=a.archive_dir, out_dir=a.out_dir,
           max_accessions=a.max_accessions,
           max_documents_per_accession=a.max_documents_per_accession,
-          delay=a.delay, model=a.model,
+          delay=a.delay, retry_not_found=a.retry_not_found, model=a.model,
           allow_degraded=a.allow_degraded_parser,
           chunk_chars=a.chunk_chars, overlap_chars=a.overlap_chars),
           indent=2, sort_keys=True))
