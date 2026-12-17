@@ -5,6 +5,28 @@
 **Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
 
+## Candidate reconciliation checkpoint — 2026-12-17
+
+User reviewed all 23 Constellation F-7 document records: **4 ANALYZED**
+with candidates/observations, **9 ANALYZED_NO_MA**, **10 UNSUPPORTED**,
+**0 FAILED/PENDING**. Four dated-share-purchase observations amount to
+TSS (one source) and WideOrbit (three sources). A fourth WideOrbit
+document, EX-2.6, contributed a legacy `ACQUIRED` candidate with
+**February 22, 2023**, while three other documents report
+**February 23, 2023**. Both dates must be retained, not silently
+selected. The EX-2.6 narrative mentions **Lumine** as a transaction
+participant; that reference alone does not establish the legal acquirer
+or the current owner.
+
+Added `code/sec_corpus_reconcile_candidates.py` and
+`tests/test_sec_corpus_reconcile_candidates.py` for **REVIEW-only,
+within-accession potential duplicate clusters** with source-by-source
+evidence, reported date conflict, source hashes and explicit unresolved
+identity/roles. Original archive and analysis ledger remain read-only.
+**New tests and real grouping command are committed but not yet
+executed on the user's Mac.** This is deliberately not a verified
+corporate transaction or entity-resolution layer.
+
 ## Latest verified milestone and current work — 2026-12-17
 
 **Constellation real-source verified by the user:** 77 filing metadata records for
