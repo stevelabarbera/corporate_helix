@@ -100,6 +100,25 @@ class IssuerTests(unittest.TestCase):
         fn.assert_not_called()
         self.assertEqual(result["accessions_visited"], 0)
 
+    def test_preserved_not_found_does_not_starve_later_filings(self):
+        with sqlite3.connect(self.db) as db:
+            db.execute(
+                "UPDATE corpus_documents SET status='NOT_FOUND' "
+                "WHERE cik=? AND accession=? AND filename='yet.txt'",
+                (CIK, ACC1))
+            db.execute(
+                "UPDATE corpus_documents SET status='DOWNLOADED' "
+                "WHERE cik=? AND accession=? AND filename IN ('text.htm','image.jpg')",
+                (CIK, ACC1))
+        with patch("sec_corpus_issuer.SecFetcher"), patch(
+                "sec_corpus_issuer.fetch_accession", return_value={"listing": "FETCHED"}) as fn:
+            result = run_issuer(self.db, CIK, mode="fetch",
+                                sec_user_agent="Agent researcher@sample.org",
+                                max_accessions=2)
+        accessions = [call.args[2] for call in fn.call_args_list]
+        self.assertEqual(accessions, [ACC3, ACC2])
+        self.assertEqual(result["remaining_accessions_to_visit"], 0)
+
     def test_budget_validation(self):
         with self.assertRaisesRegex(ValueError, "max_accessions"):
             run_issuer(self.db, CIK, mode="fetch", max_accessions=0)
