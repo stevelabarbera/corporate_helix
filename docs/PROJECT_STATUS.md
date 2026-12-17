@@ -5,6 +5,21 @@
 **Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
 
+## Issuer-wide expansion staged — 2026-12-17
+
+Building on the verified 23-document Constellation F-7 pilot and
+two review-only transaction groups, the next increment adds
+`code/sec_corpus_issuer.py`: inventory all 77 known filings for a
+CIK, then schedule bounded, resumable **fetch** and **analyze** modes
+without form/date exclusion. Uses existing SEC-compliant paced
+fetcher and per-document analysis ledger. `status` is available
+for read-only coverage reporting before any further network work.
+Tests in `tests/test_sec_corpus_issuer.py` and operating commands
+in [SEC issuer-wide runbook](SEC_ISSUER_WIDE_RUNBOOK.md).
+**Committed but local tests and real multi-accession operation are pending.**
+Cross-accession transaction clustering is not implemented in this
+increment; potential duplicate evidence must remain distinct across filings.
+
 ## Candidate reconciliation checkpoint — 2026-12-17
 
 User reviewed all 23 Constellation F-7 document records: **4 ANALYZED**
