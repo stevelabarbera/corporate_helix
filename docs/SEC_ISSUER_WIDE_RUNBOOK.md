@@ -9,6 +9,38 @@ fetch + processing for accession `0001193125-23-205060`:
 0 remaining/failed. Review-only reconciliation grouped TSS and WideOrbit,
 retained five observations and the Feb 22/23 2023 WideOrbit date conflict.
 
+## 2026-12-17 live historical fetch finding and fix
+
+First two oldest 2001 filings both returned `listing=FETCHED`, four
+downloaded documents each, one deferred document each, and one
+`HTTP 404` for each `<accession>-index-headers.html` virtual
+SEC-generated header file. The run's 23-document inventory count is a
+**pre-run snapshot**. No document bytes or listings were discarded.
+
+A repeatability bug was found: keeping 404 files in perpetual `FAILED`
+status would keep selecting the same accession and starve the rest of
+the CIK. The downloader now preserves a `NOT_FOUND` document state
+for HTTP 404 (source listing and errors intact), skips it on ordinary
+resume, and lets the issuer scheduler advance once every file is
+either downloaded or explicitly `NOT_FOUND`. This does **not** mean
+the missing content was successfully archived or analyzed. Retry
+explicitly with `--retry-not-found` in fetch mode when needed; other
+errors remain retryable automatically. The first rerun will retry the
+two legacy `FAILED` files once and then classify 404s.
+
+Run tests before resuming:
+```bash
+git pull --ff-only
+python3 -m unittest discover -s tests -p 'test_sec_corpus_fetch.py' -v
+python3 -m unittest discover -s tests -p 'test_sec_corpus_issuer.py' -v
+python3 code/sec_corpus_issuer.py --db data/processed/sec_corpus.sqlite \
+  --cik 0001113678 --mode fetch --max-accessions 2 \
+  --max-documents-per-accession 5
+```
+Expect the remaining deferred documents to be attempted, the 404
+files to be retained as unavailable, and subsequent runs to progress.
+No live rerun of this fix has yet been verified.
+
 ## Next implementation
 `code/sec_corpus_issuer.py` reuses existing fetch, analysis and manifest code
 to schedule work over **all known filing records for one CIK** regardless of
