@@ -112,6 +112,30 @@ class SecArchiveFetchTests(unittest.TestCase):
         self.assertEqual(result["listing"], "FETCHED")
         self.assertEqual(coverage(self.db, CIK)["filing_listing_states"], {"ENUMERATED": 1})
 
+    def test_404_document_retained_without_blocking_resume(self):
+        missing = ROOT + "/primary.htm"
+        self.fail.add(missing)
+        result = fetch_accession(self.db, CIK, ACCESSION, self.archive, self.fetcher)
+        self.assertEqual(len(result["document_errors"]), 1)
+        with sqlite3.connect(self.db) as db:
+            status = db.execute(
+                "SELECT status FROM corpus_documents WHERE filename='primary.htm'"
+            ).fetchone()[0]
+        self.assertEqual(status, "NOT_FOUND")
+        calls_before = self.calls.count(missing)
+        resumed = fetch_accession(self.db, CIK, ACCESSION, self.archive, self.fetcher)
+        self.assertEqual(resumed["document_not_found_retained"], 1)
+        self.assertEqual(self.calls.count(missing), calls_before)
+        self.fail.clear()
+        explicit = fetch_accession(self.db, CIK, ACCESSION, self.archive,
+                                   self.fetcher, retry_not_found=True)
+        self.assertEqual(explicit["documents_downloaded"], 1)
+        with sqlite3.connect(self.db) as db:
+            status = db.execute(
+                "SELECT status FROM corpus_documents WHERE filename='primary.htm'"
+            ).fetchone()[0]
+        self.assertEqual(status, "DOWNLOADED")
+
     def test_refuses_unofficial_url_and_missing_identity(self):
         with self.assertRaisesRegex(ValueError, "SEC archive URL"):
             self.fetcher.get("https://malicious.invalid/attack")
