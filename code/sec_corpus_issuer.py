@@ -52,7 +52,7 @@ def inventory(db_path, cik, *, key=None):
             "listing_status": listing_state, "documents": sum(states.values()),
             "document_states": states, "ready_documents": ready,
             "analysis_states": analysis.get(accession, {}),
-            "analysis_remaining": max(0, ready - sum(analysis.get(accession, {}).values()))
+            "analysis_remaining": max(0, ready - sum(analysis.get(accession, {}).get(v, 0) for v in ("ANALYZED", "ANALYZED_NO_MA", "UNSUPPORTED")))
         })
     return coverage
 
