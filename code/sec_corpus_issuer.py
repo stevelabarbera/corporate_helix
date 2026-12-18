@@ -152,8 +152,12 @@ def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus"
     summary["after"] = after_totals
     # Legacy top-level count fields now reflect the post-run snapshot.
     summary.update(after_totals)
-    summary["remaining_accessions_to_visit"] = unfinished_accessions(
+    summary["unfinished_accessions_after"] = unfinished_accessions(
         after, mode=mode, retry_not_found=retry_not_found)
+    # Preserve the historic meaning: accessions not selected in this run.
+    summary["remaining_accessions_to_visit"] = max(
+        0, unfinished_accessions(before, mode=mode,
+                                 retry_not_found=retry_not_found) - attempted)
     summary["note"] = ("Operational limits only; all source filing entries remain inventoried. "
                        "Review errors and rerun to resume.")
     return summary
