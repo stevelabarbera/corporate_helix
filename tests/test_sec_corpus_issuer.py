@@ -119,6 +119,33 @@ class IssuerTests(unittest.TestCase):
         self.assertEqual(accessions, [ACC3, ACC2])
         self.assertEqual(result["remaining_accessions_to_visit"], 0)
 
+    def test_post_run_metrics_reflect_changes_not_pre_run_snapshot(self):
+        def fake_fetch(db_path, cik, accession, archive, fetcher, **kwargs):
+            with sqlite3.connect(db_path) as db:
+                db.execute(
+                    "UPDATE corpus_filings SET listing_status='ENUMERATED' "
+                    "WHERE cik=? AND accession=?", (cik, accession))
+                db.execute(
+                    "INSERT INTO corpus_documents "
+                    "(cik,accession,filename,source_url,status,sha256,stored_path)"
+                    " VALUES(?,?,?,?,?,?,?)",
+                    (cik, accession, "new.htm", "source", "DOWNLOADED",
+                     "a"*64, "saved-file"))
+            return {"accession": accession, "documents_downloaded": 1}
+        with patch("sec_corpus_issuer.SecFetcher"), patch(
+                "sec_corpus_issuer.fetch_accession", side_effect=fake_fetch):
+            result = run_issuer(self.db, CIK, mode="fetch",
+                                max_accessions=1, sec_user_agent="Agent researcher@sample.org")
+        self.assertEqual(result["before"]["document_count_in_inventory"], 3)
+        self.assertEqual(result["after"]["document_count_in_inventory"], 4)
+        self.assertEqual(result["document_count_in_inventory"], 4)
+        self.assertEqual(result["before"]["ready_documents"], 2)
+        self.assertEqual(result["after"]["ready_documents"], 3)
+        self.assertEqual(result["before"]["filing_listing_states"]["PENDING"], 2)
+        self.assertEqual(result["after"]["filing_listing_states"]["PENDING"], 1)
+        self.assertEqual(result["unfinished_accessions_after"], 2)
+        self.assertEqual(result["remaining_accessions_to_visit"], 2)
+
     def test_budget_validation(self):
         with self.assertRaisesRegex(ValueError, "max_accessions"):
             run_issuer(self.db, CIK, mode="fetch", max_accessions=0)
