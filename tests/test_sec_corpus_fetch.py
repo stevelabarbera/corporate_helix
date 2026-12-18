@@ -138,7 +138,14 @@ class SecArchiveFetchTests(unittest.TestCase):
 
     def test_transient_failure_is_preserved_without_loop_and_explicitly_retryable(self):
         missing = ROOT + "/primary.htm"
+        original_transport = self.fetcher.transport
         self.fail.add(missing)
+        def gateway_timeout(req, timeout):
+            if req.full_url == missing and req.full_url in self.fail:
+                self.calls.append(req.full_url)
+                raise urllib.error.HTTPError(req.full_url, 504, "gateway timeout", {}, None)
+            return original_transport(req, timeout)
+        self.fetcher.transport = gateway_timeout
         first = fetch_accession(self.db, CIK, ACCESSION, self.archive, self.fetcher)
         self.assertEqual(len(first["document_errors"]), 1)
         with sqlite3.connect(self.db) as db:
