@@ -79,16 +79,19 @@ def coverage_totals(rows):
     }
 
 
-def fetch_resolved(row, *, retry_not_found=False):
+def fetch_resolved(row, *, retry_not_found=False, retry_failed=False):
     states = row["document_states"]
-    resolved = row["ready_documents"] + (0 if retry_not_found else states.get("NOT_FOUND", 0))
+    resolved = (row["ready_documents"] +
+                (0 if retry_not_found else states.get("NOT_FOUND", 0)) +
+                (0 if retry_failed else states.get("FAILED", 0)))
     return (row["listing_status"] == "ENUMERATED" and row["documents"] > 0
             and resolved == row["documents"])
 
 
-def unfinished_accessions(rows, *, mode, retry_not_found=False):
+def unfinished_accessions(rows, *, mode, retry_not_found=False, retry_failed=False):
     if mode == "fetch":
-        return sum(not fetch_resolved(row, retry_not_found=retry_not_found) for row in rows)
+        return sum(not fetch_resolved(row, retry_not_found=retry_not_found,
+                                      retry_failed=retry_failed) for row in rows)
     return sum(row["analysis_remaining"] > 0 for row in rows)
 
 
@@ -96,6 +99,7 @@ def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus"
                out_dir="data/eval/sec_corpus/batch", max_accessions=None,
                max_documents_per_accession=5, sec_user_agent=None, delay=0.5,
                model="en_core_web_sm", allow_degraded=False, retry_not_found=False,
+               retry_failed=False,
                chunk_chars=11000, overlap_chars=350):
     cik = normalize_cik(cik)
     if mode not in ("status", "fetch", "analyze"):
@@ -127,12 +131,14 @@ def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus"
         accession = row["accession"]
         if mode == "fetch":
             # Schedule only accessions with unresolved listing/attachment downloads.
-            if fetch_resolved(row, retry_not_found=retry_not_found):
+            if fetch_resolved(row, retry_not_found=retry_not_found,
+                              retry_failed=retry_failed):
                 continue
             attempted += 1
             result = fetch_accession(db_path, cik, accession, archive_dir, fetcher,
                                      max_documents=max_documents_per_accession,
-                                     retry_not_found=retry_not_found)
+                                     retry_not_found=retry_not_found,
+                                     retry_failed=retry_failed)
             summary["actions"].append(result)
         else:
             # Only process available archived documents which still lack a
@@ -153,11 +159,13 @@ def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus"
     # Legacy top-level count fields now reflect the post-run snapshot.
     summary.update(after_totals)
     summary["unfinished_accessions_after"] = unfinished_accessions(
-        after, mode=mode, retry_not_found=retry_not_found)
+        after, mode=mode, retry_not_found=retry_not_found,
+        retry_failed=retry_failed)
     # Preserve the historic meaning: accessions not selected in this run.
     summary["remaining_accessions_to_visit"] = max(
         0, unfinished_accessions(before, mode=mode,
-                                 retry_not_found=retry_not_found) - attempted)
+                                 retry_not_found=retry_not_found,
+                                 retry_failed=retry_failed) - attempted)
     summary["note"] = ("Operational limits only; all source filing entries remain inventoried. "
                        "Review errors and rerun to resume.")
     return summary
@@ -172,6 +180,8 @@ def main():
     p.add_argument("--out-dir", default="data/eval/sec_corpus/batch")
     p.add_argument("--max-accessions", type=int, default=2)
     p.add_argument("--max-documents-per-accession", type=int, default=5)
+    p.add_argument("--retry-failed", action="store_true",
+                   help="Explicitly revisit transient document errors such as SEC HTTP 504")
     p.add_argument("--retry-not-found", action="store_true",
                    help="Explicitly retry preserved HTTP 404 file gaps")
     p.add_argument("--delay", type=float, default=0.5)
@@ -184,7 +194,8 @@ def main():
           archive_dir=a.archive_dir, out_dir=a.out_dir,
           max_accessions=a.max_accessions,
           max_documents_per_accession=a.max_documents_per_accession,
-          delay=a.delay, retry_not_found=a.retry_not_found, model=a.model,
+          delay=a.delay, retry_not_found=a.retry_not_found,
+          retry_failed=a.retry_failed, model=a.model,
           allow_degraded=a.allow_degraded_parser,
           chunk_chars=a.chunk_chars, overlap_chars=a.overlap_chars),
           indent=2, sort_keys=True))
