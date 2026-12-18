@@ -146,6 +146,34 @@ class IssuerTests(unittest.TestCase):
         self.assertEqual(result["unfinished_accessions_after"], 2)
         self.assertEqual(result["remaining_accessions_to_visit"], 2)
 
+    def test_failed_only_filing_does_not_starve_new_collection(self):
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE corpus_documents SET status='FAILED' "
+                       "WHERE cik=? AND accession=? AND filename='yet.txt'",
+                       (CIK, ACC1))
+        with patch("sec_corpus_issuer.SecFetcher"), patch(
+                "sec_corpus_issuer.fetch_accession", return_value={"ok": True}) as fn:
+            result = run_issuer(self.db, CIK, mode="fetch", max_accessions=2,
+                                sec_user_agent="Research contact@valid.test")
+        self.assertEqual([c.args[2] for c in fn.call_args_list], [ACC3, ACC2])
+        self.assertEqual(result["unfinished_accessions_after"], 2)
+        self.assertEqual(result["after"]["document_states"]["FAILED"], 1)
+
+    def test_retry_failed_explicitly_revisits_accession(self):
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE corpus_documents SET status='FAILED' "
+                       "WHERE cik=? AND accession=? AND filename='yet.txt'",
+                       (CIK, ACC1))
+        with patch("sec_corpus_issuer.SecFetcher"), patch(
+                "sec_corpus_issuer.fetch_accession", return_value={"ok": True}) as fn:
+            result = run_issuer(self.db, CIK, mode="fetch",
+                                max_accessions=3, retry_failed=True,
+                                sec_user_agent="Research contact@valid.test")
+        self.assertEqual([c.args[2] for c in fn.call_args_list],
+                         [ACC3, ACC2, ACC1])
+        self.assertTrue(fn.call_args_list[-1].kwargs["retry_failed"])
+        self.assertEqual(result["unfinished_accessions_after"], 3)
+
     def test_budget_validation(self):
         with self.assertRaisesRegex(ValueError, "max_accessions"):
             run_issuer(self.db, CIK, mode="fetch", max_accessions=0)
