@@ -1,5 +1,42 @@
 # SEC issuer-wide corpus expansion — 2026-12-17
 
+## 2026-12-18 persistent SEC 504 without collection starvation
+
+After the next bounded 2002 fetch, user reports 7 of 77 filing listings
+enumerated, 61 file records total: **53 DOWNLOADED**, **7 NOT_FOUND**,
+**1 FAILED**; no files currently PENDING. The sole FAILED file is
+`0000895345-02-000590-index.html`, which returned HTTP **504 twice**
+despite fetcher retries. Unlike 404, this remains retryable and is not
+treated as missing forever. However automatically selecting the same
+FAILED-only accession on every bounded run would prevent collection
+from progressing through 70 other listing records.
+
+The issuer-wide scheduler now **skips FAILED-only filings during normal
+fetch progression**, while preserving original document error records
+and showing them in `document_states`. An explicit
+`--retry-failed` reruns those document requests (including transient
+HTTP 504) whenever the user chooses to revisit them; this can be done
+after a broader initial collection. The standalone single-accession
+downloader retains automatic failed retries unless `--skip-failed`
+is selected. **These changes and regression tests are committed but
+still require user's local validation.**
+
+```bash
+git pull --ff-only
+python3 -m unittest discover -s tests -p 'test_sec_corpus_fetch.py' -v
+python3 -m unittest discover -s tests -p 'test_sec_corpus_issuer.py' -v
+python3 code/sec_corpus_issuer.py --db data/processed/sec_corpus.sqlite \
+  --cik 0001113678 --mode fetch \
+  --max-accessions 2 --max-documents-per-accession 5
+```
+
+The next normal fetch should advance to previously unenumerated
+accessions, while 504 remains in coverage gaps. To revisit failed
+documents later: add `--retry-failed`; to also revisit HTTP 404
+records, add `--retry-not-found`. Neither option changes source
+inventories or acts as a discovery filter. No transaction analysis is
+implied by successful downloading.
+
 ## 2026-12-18 progression and coverage reporting
 
 The user confirmed that previously deferred documents in the 2001-11-02
