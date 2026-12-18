@@ -57,6 +57,41 @@ def inventory(db_path, cik, *, key=None):
     return coverage
 
 
+def coverage_totals(rows):
+    listing_states = {}
+    document_states = {}
+    analysis_states = {}
+    for row in rows:
+        state = row["listing_status"]
+        listing_states[state] = listing_states.get(state, 0) + 1
+        for status, count in row["document_states"].items():
+            document_states[status] = document_states.get(status, 0) + count
+        for status, count in row["analysis_states"].items():
+            analysis_states[status] = analysis_states.get(status, 0) + count
+    return {
+        "total_filing_inventory": len(rows),
+        "filing_listing_states": listing_states,
+        "filings_with_enumerated_documents": sum(r["documents"] > 0 for r in rows),
+        "document_count_in_inventory": sum(r["documents"] for r in rows),
+        "ready_documents": sum(r["ready_documents"] for r in rows),
+        "document_states": document_states,
+        "analysis_states": analysis_states,
+    }
+
+
+def fetch_resolved(row, *, retry_not_found=False):
+    states = row["document_states"]
+    resolved = row["ready_documents"] + (0 if retry_not_found else states.get("NOT_FOUND", 0))
+    return (row["listing_status"] == "ENUMERATED" and row["documents"] > 0
+            and resolved == row["documents"])
+
+
+def unfinished_accessions(rows, *, mode, retry_not_found=False):
+    if mode == "fetch":
+        return sum(not fetch_resolved(row, retry_not_found=retry_not_found) for row in rows)
+    return sum(row["analysis_remaining"] > 0 for row in rows)
+
+
 def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus",
                out_dir="data/eval/sec_corpus/batch", max_accessions=None,
                max_documents_per_accession=5, sec_user_agent=None, delay=0.5,
@@ -71,15 +106,10 @@ def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus"
         raise ValueError("max_documents_per_accession must be positive")
     key = analysis_key(model, allow_degraded, chunk_chars, overlap_chars)
     before = inventory(db_path, cik, key=key)
-    listing_states = {}
-    for row in before:
-        listing_states[row["listing_status"]] = listing_states.get(row["listing_status"], 0) + 1
+    before_totals = coverage_totals(before)
     summary = {
-        "cik": cik, "mode": mode, "total_filing_inventory": len(before),
-        "filing_listing_states": listing_states,
-        "filings_with_enumerated_documents": sum(r["documents"] > 0 for r in before),
-        "document_count_in_inventory": sum(r["documents"] for r in before),
-        "ready_documents": sum(r["ready_documents"] for r in before),
+        "cik": cik, "mode": mode,
+        **before_totals,
         "analysis_key": key, "actions": [],
     }
     if mode == "status":
@@ -91,19 +121,13 @@ def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus"
     if mode == "fetch":
         fetcher = SecFetcher(sec_user_agent or os.environ.get("SEC_USER_AGENT", ""), delay=delay)
     attempted = 0
-    def fetch_resolved(row):
-        states = row["document_states"]
-        terminal = row["ready_documents"] + states.get("NOT_FOUND", 0)
-        return (row["listing_status"] == "ENUMERATED" and row["documents"] > 0 and
-                (row["ready_documents"] == row["documents"] if retry_not_found
-                 else terminal == row["documents"]))
     for row in before:
         if max_accessions is not None and attempted >= max_accessions:
             break
         accession = row["accession"]
         if mode == "fetch":
             # Schedule only accessions with unresolved listing/attachment downloads.
-            if fetch_resolved(row):
+            if fetch_resolved(row, retry_not_found=retry_not_found):
                 continue
             attempted += 1
             result = fetch_accession(db_path, cik, accession, archive_dir, fetcher,
@@ -122,13 +146,14 @@ def run_issuer(db_path, cik, *, mode="status", archive_dir="data/raw/sec_corpus"
                                max_documents=max_documents_per_accession)
             summary["actions"].append(result)
     summary["accessions_visited"] = attempted
-    summary["remaining_accessions_to_visit"] = max(
-        0, sum(
-            not fetch_resolved(r)
-            if mode == "fetch" else r["analysis_remaining"] > 0
-            for r in before
-        ) - attempted
-    )
+    after = inventory(db_path, cik, key=key)
+    after_totals = coverage_totals(after)
+    summary["before"] = before_totals
+    summary["after"] = after_totals
+    # Legacy top-level count fields now reflect the post-run snapshot.
+    summary.update(after_totals)
+    summary["remaining_accessions_to_visit"] = unfinished_accessions(
+        after, mode=mode, retry_not_found=retry_not_found)
     summary["note"] = ("Operational limits only; all source filing entries remain inventoried. "
                        "Review errors and rerun to resume.")
     return summary
