@@ -136,6 +136,25 @@ class SecArchiveFetchTests(unittest.TestCase):
             ).fetchone()[0]
         self.assertEqual(status, "DOWNLOADED")
 
+    def test_transient_failure_is_preserved_without_loop_and_explicitly_retryable(self):
+        missing = ROOT + "/primary.htm"
+        self.fail.add(missing)
+        first = fetch_accession(self.db, CIK, ACCESSION, self.archive, self.fetcher)
+        self.assertEqual(len(first["document_errors"]), 1)
+        with sqlite3.connect(self.db) as db:
+            status = db.execute("SELECT status FROM corpus_documents "
+                                "WHERE filename='primary.htm'").fetchone()[0]
+        self.assertEqual(status, "FAILED")
+        previous_calls = self.calls.count(missing)
+        second = fetch_accession(self.db, CIK, ACCESSION, self.archive,
+                                 self.fetcher, retry_failed=False)
+        self.assertEqual(second["document_failed_retained"], 1)
+        self.assertEqual(self.calls.count(missing), previous_calls)
+        self.fail.clear()
+        third = fetch_accession(self.db, CIK, ACCESSION, self.archive,
+                                self.fetcher, retry_failed=True)
+        self.assertEqual(third["documents_downloaded"], 1)
+
     def test_refuses_unofficial_url_and_missing_identity(self):
         with self.assertRaisesRegex(ValueError, "SEC archive URL"):
             self.fetcher.get("https://malicious.invalid/attack")
