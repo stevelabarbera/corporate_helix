@@ -106,7 +106,7 @@ def _clear_failure(db_path, cik, accession, name):
                        "cik=? AND accession=? AND filename=?", (cik, accession, name))
 
 def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
-                    max_documents=None, retry_not_found=False):
+                    max_documents=None, retry_not_found=False, retry_failed=True):
     """Fetch the saved directory list and every pending file (or bounded sample).
 
     max_documents is for deliberate pilot tests; it does not change inventory.
@@ -159,6 +159,10 @@ def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
             (cik, accession)).fetchall()
     attempted = 0
     for filename, url, status, digest, stored in docs:
+        if status == "FAILED" and not retry_failed:
+            result.setdefault("document_failed_retained", 0)
+            result["document_failed_retained"] += 1
+            continue
         if status == 'NOT_FOUND' and not retry_not_found:
             result.setdefault('document_not_found_retained', 0)
             result['document_not_found_retained'] += 1
@@ -219,6 +223,8 @@ def main():
     parser.add_argument("--accession", required=True)
     parser.add_argument("--max-documents", type=int, default=None,
                         help="Optional pilot cap on new document downloads")
+    parser.add_argument("--skip-failed", action="store_true",
+                        help="Preserve previous transient failures without retrying this run")
     parser.add_argument("--retry-not-found", action="store_true",
                         help="Explicitly retry earlier HTTP 404 document gaps")
     parser.add_argument("--delay", type=float, default=0.5)
@@ -231,7 +237,8 @@ def main():
     print(json.dumps(fetch_accession(args.db, args.cik, args.accession,
                                      args.archive_dir, fetcher,
                                      max_documents=args.max_documents,
-                                     retry_not_found=args.retry_not_found),
+                                     retry_not_found=args.retry_not_found,
+                                     retry_failed=not args.skip_failed),
                      indent=2, sort_keys=True))
 
 if __name__ == "__main__":
