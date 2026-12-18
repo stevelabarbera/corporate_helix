@@ -1,5 +1,25 @@
 # SEC issuer-wide corpus expansion — 2026-12-17
 
+## 2026-12-18 progression and coverage reporting
+
+The user confirmed that previously deferred documents in the 2001-11-02
+and 2002-07-10 accessions were fetched successfully: two files plus one
+file, respectively, with zero new errors and the known HTTP 404 header
+pages preserved as `NOT_FOUND`. Their report showed **5 enumerated
+filings, 48 document records, 40 downloaded** *before* that invocation;
+afterward, **43 downloaded** (48 total listed, including unresolved gaps
+and others not necessarily downloaded).
+
+To avoid confusing pre-run counts with post-run counts, `fetch` and
+`analyze` summaries now include `before` and `after` coverage
+snapshots, each with listing states, document states and analysis states.
+Top-level coverage fields are updated to post-run values;
+`unfinished_accessions_after` reports the true post-run queue, while
+`remaining_accessions_to_visit` retains its prior meaning (not
+attempted in this invocation). No raw files or evidence are modified
+by reporting. New regression tests are committed but local test
+execution is pending.
+
 ## Verified baseline
 Constellation issuer CIK `0001113678`: user recovered 77 submissions
 filing rows (independent of incomplete master.idx) and finished document
