@@ -5,6 +5,20 @@
 **Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
 
+## Persistent transient SEC error handled — 2026-12-18
+
+Verified local user output: first seven Constellation SEC filing directories
+enumerated, 61 document records, 53 `DOWNLOADED`,
+7 `NOT_FOUND`, 1 `FAILED` (`0000895345-02-000590-index.html`,
+repeated SEC HTTP 504). No pending document records. Normal
+issuer-wide fetch now skips **failed-only** accessions so
+the repeated transient failure does not block the other 70
+un-enumerated filings. Explicit `--retry-failed` revisits
+those errors. Failed documents are **retained as incomplete source
+coverage**, not silently marked collected or suppressed. New fetch
+and issuer offline regression tests committed, awaiting local run.
+See [issuer runbook](SEC_ISSUER_WIDE_RUNBOOK.md).
+
 ## First historical SEC fetch and 404 gap handling — 2026-12-17
 
 User's first issuer-wide live fetch processed the two oldest Constellation
