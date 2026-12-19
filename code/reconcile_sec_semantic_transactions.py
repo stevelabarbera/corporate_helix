@@ -26,6 +26,7 @@ from datetime import datetime
 from pathlib import Path
 
 DATE_TOLERANCE_DAYS = 7
+MONTH_TOLERANCE_DAYS = 45
 SUFFIXES = {
     "bv", "nv", "inc", "llc", "ltd", "limited", "gmbh", "ag", "sa", "plc",
     "corp", "corporation", "co", "lp", "srl", "ab", "oy", "as", "sas", "pty",
@@ -49,14 +50,33 @@ def name_tokens(name: str | None) -> frozenset[str]:
 
 
 def parse_date(value: str | None):
+    """Date and precision ('day' or 'month'); month dates map to the 1st."""
     if not value:
         return None
-    for fmt in ("%B %d, %Y", "%B %d %Y"):
+    v = re.sub(r"\s+", " ", value.strip()).replace(",", "")
+    for fmt, prec in (("%B %d %Y", "day"), ("%B %Y", "month")):
         try:
-            return datetime.strptime(re.sub(r"\s+", " ", value.strip()), fmt).date()
+            d = datetime.strptime(v, fmt).date()
+            return _Dated(d, prec)
         except ValueError:
             pass
     return None
+
+
+class _Dated:
+    __slots__ = ("date", "precision")
+
+    def __init__(self, date, precision):
+        self.date, self.precision = date, precision
+
+    def __sub__(self, other):
+        return self.date - other.date
+
+    def __lt__(self, other):
+        return (self.date, self.precision != "day") < (other.date, other.precision != "day")
+
+    def isoformat(self):
+        return self.date.isoformat() if self.precision == "day" else self.date.strftime("%Y-%m")
 
 
 def mention(candidate: dict) -> dict:
@@ -79,11 +99,21 @@ def mention(candidate: dict) -> dict:
 
 
 def _close(a, b) -> bool:
-    return a is not None and b is not None and abs((a - b).days) <= DATE_TOLERANCE_DAYS
+    """Same transaction date: within DATE_TOLERANCE_DAYS, or the same calendar
+    month when either side is only month-precise ('April 2021')."""
+    if a is None or b is None:
+        return False
+    if "month" in (a.precision, b.precision):
+        # 'January 2014' (read as Jan 1) vs 'December 31, 2013' is the same
+        # closing reported coarsely; allow roughly one month either way.
+        return abs((a - b).days) <= MONTH_TOLERANCE_DAYS
+    return abs((a - b).days) <= DATE_TOLERANCE_DAYS
 
 
 def reconcile(report: dict) -> dict:
     strong = [c for c in report["candidates"] if c.get("signal_tier") == "STRONG"]
+    announced = [c for c in report["candidates"]
+                 if c.get("signal_tier") == "ANNOUNCED" and name_tokens(c.get("primary_target"))]
     groups: list[dict] = []
     fragments: list[dict] = []
     # Longest names first so the fullest name seeds each group.
@@ -99,6 +129,24 @@ def reconcile(report: dict) -> dict:
                 break
         else:
             groups.append({"tokens": set(toks), "day": day, "members": [c]})
+    # A same-name group backed only by month-precision dates and fewer
+    # mentions is usually a later filing restating the deal with a nearby
+    # but wrong date ("such as our acquisition of Eureka" in January 2025).
+    # Fold it into the larger same-name record and keep its date as a
+    # conflict for review instead of reporting a second transaction.
+    groups.sort(key=lambda g: -len(g["members"]))
+    kept = []
+    for g in groups:
+        month_only = all((parse_date(c["reported_date"]) or _Dated(None, "month")).precision == "month"
+                         for c in g["members"])
+        host = next((k for k in kept if k["tokens"] == g["tokens"] or
+                     (g["tokens"] <= k["tokens"] and len(g["tokens"]) > 0)), None)
+        if host is not None and month_only and len(g["members"]) < len(host["members"]):
+            host["members"].extend(g["members"])
+            host.setdefault("folded_dates", []).extend(c["reported_date"] for c in g["members"])
+            continue
+        kept.append(g)
+    groups = kept
     unresolved = []
     for c in fragments:
         day = parse_date(c["reported_date"])
@@ -108,24 +156,57 @@ def reconcile(report: dict) -> dict:
         else:
             unresolved.append(c)
 
+    # Announcements carry no completion date: attach each to a completed
+    # transaction of the same name (ANNOUNCED within a year before it), else
+    # keep it as an announced-only record. Never merged into the wrong deal.
+    pending = []
+    for c in announced:
+        toks = name_tokens(c["primary_target"])
+        filed = datetime.strptime(c["source"]["filing_date"], "%Y-%m-%d").date()
+        match = [g for g in groups if (toks <= g["tokens"] or g["tokens"] <= toks)
+                 and g["day"] is not None and 0 <= (g["day"].date - filed).days <= 366]
+        if len(match) == 1:
+            match[0].setdefault("announcements", []).append(c)
+            continue
+        for g in pending:
+            if toks <= g["tokens"] or g["tokens"] <= toks:
+                g["members"].append(c); g["tokens"] |= toks
+                break
+        else:
+            pending.append({"tokens": set(toks), "day": None, "members": [c]})
+
     transactions = []
-    for g in groups:
+    for g in groups + pending:
         ms = [mention(c) for c in g["members"]]
-        names = sorted({m["target_as_written"] for m in ms}, key=lambda n: (-len(n), n))
-        dates = sorted({m["reported_date"] for m in ms}, key=lambda d: parse_date(d))
+        ann = [mention(c) for c in g.get("announcements", [])]
+        completed = g["day"] is not None
+        names = sorted({m["target_as_written"] for m in ms + ann}, key=lambda n: (-len(n), n))
+        dates = sorted({m["reported_date"] for m in ms if m["reported_date"]}, key=lambda d: parse_date(d))
+        dated = [parse_date(d) for d in dates]
+        # A month-only date that agrees with a precise one is not a conflict.
+        precise = {p.date for p in dated if p.precision == "day"}
+        conflict_dates = [d for d, p in zip(dates, dated) if p.precision == "day"] if len(precise) > 1 else []
         stakes = sorted({m["ownership_percentage"] for m in ms if m["ownership_percentage"]})
         filings = sorted({(m["accession"], m["form"], m["filing_date"]) for m in ms},
                          key=lambda f: f[2])
         conflicts = []
-        if len(dates) > 1:
-            conflicts.append({"field": "reported_date", "values": dates})
+        if conflict_dates:
+            conflicts.append({"field": "reported_date", "values": conflict_dates})
+        if g.get("folded_dates"):
+            main = [d for d in dates if d not in g["folded_dates"]]
+            conflicts.append({"field": "reported_date",
+                              "values": sorted(set(main[:1] + g["folded_dates"]), key=lambda d: parse_date(d))})
+            dated = [parse_date(d) for d in main] or dated
         if len(stakes) > 1:
             conflicts.append({"field": "ownership_percentage", "values": stakes})
-        earliest = min(parse_date(d) for d in dates)
+        best = min(dated, key=lambda p: (p.precision != "day", p.date)) if dated else None
         transactions.append({
             "target": names[0],
             "name_variants": names[1:],
-            "transaction_date": earliest.isoformat(),
+            "status": "COMPLETED" if completed else "ANNOUNCED",
+            "transaction_date": best.isoformat() if best else None,
+            "date_precision": best.precision if best else None,
+            "announcement_mentions": sorted(ann, key=lambda m: m["filing_date"]),
             "reported_dates": dates,
             "ownership_percentage": stakes[0] if len(stakes) == 1 else None,
             "conflicts": conflicts,
@@ -137,7 +218,7 @@ def reconcile(report: dict) -> dict:
             "identity_verified": False,
             "asm_scope_authorized": False,
         })
-    transactions.sort(key=lambda t: t["transaction_date"])
+    transactions.sort(key=lambda t: (t["transaction_date"] or t["first_disclosed"]))
     return {
         "schema": "SEC_SEMANTIC_TRANSACTIONS_V1",
         "cik": report["cik"],

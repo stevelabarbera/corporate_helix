@@ -46,3 +46,30 @@ def test_ambiguous_fragment_is_kept_unresolved_not_dropped():
                            _c("B.V.", "May 1, 2020")]))
     assert len(r["unresolved_mentions"]) == 1
     assert all(not t["asm_scope_authorized"] for t in r["transactions"])
+
+
+def test_month_precision_dates_merge_with_nearby_exact_dates():
+    r = reconcile(_report([_c("Total Specific Solutions (TSS) B.V.", "December 31, 2013"),
+                           _c("TSS", "January 2014")]))
+    assert len(r["transactions"]) == 1
+    t = r["transactions"][0]
+    assert t["transaction_date"] == "2013-12-31" and t["conflicts"] == []
+
+
+def test_announcement_attaches_to_later_completed_deal_or_stands_alone():
+    ann = _c("Ermetic Ltd.", None); ann["signal_tier"] = "ANNOUNCED"
+    ann["source"]["filing_date"] = "2023-09-07"
+    lone = _c("Example Target Inc.", None); lone["signal_tier"] = "ANNOUNCED"
+    r = reconcile(_report([_c("Ermetic", "October 2023"), ann, lone]))
+    by = {t["target"]: t for t in r["transactions"]}
+    assert by["Ermetic Ltd."]["status"] == "COMPLETED" and len(by["Ermetic Ltd."]["announcement_mentions"]) == 1
+    assert by["Example Target Inc."]["status"] == "ANNOUNCED"
+
+
+def test_single_misdated_restatement_folds_into_main_record_as_conflict():
+    r = reconcile(_report([_c("Eureka Security, Inc.", "June 2024"), _c("Eureka Security, Inc.", "June 2024", acc="a2"),
+                           _c("Eureka Security, Inc.", "January 2025", acc="a3")]))
+    assert len(r["transactions"]) == 1
+    t = r["transactions"][0]
+    assert t["transaction_date"] == "2024-06" and t["mention_count"] == 3
+    assert t["conflicts"][0]["values"] == ["June 2024", "January 2025"]
