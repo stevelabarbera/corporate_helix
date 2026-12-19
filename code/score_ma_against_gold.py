@@ -23,9 +23,15 @@ def score(report: dict, gold: dict) -> dict:
     found, missed, used = [], [], set()
     for e in gold["events"]:
         g = name_tokens(e["counterparty"])
-        hits = [i for i, t in enumerate(tx)
-                if g and any(g <= name_tokens(n) or name_tokens(n) <= g
-                             for n in [t["target"], *t["name_variants"]] if name_tokens(n))]
+
+        def same(n):
+            t = name_tokens(n)
+            if not (g and t):
+                return False
+            # 'SecureCircle' vs 'Secure Circle': compare with spaces removed too.
+            return g <= t or t <= g or "".join(sorted(g)) == "".join(sorted(t)) or \
+                "".join(w for w in n.lower() if w.isalnum()).startswith("".join(sorted(g, key=e["counterparty"].lower().find)))
+        hits = [i for i, t in enumerate(tx) if any(same(n) for n in [t["target"], *t["name_variants"]])]
         if hits:
             used.update(hits)
             t = tx[hits[0]]

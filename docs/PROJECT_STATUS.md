@@ -1,9 +1,36 @@
 # Corporate Helix — Project status and session handoff
 
-**Last reviewed:** 2026-12-11  
-**Current phase:** SEC comprehensive local corpus and full-document analysis (accepted architecture; implementation pending)  
-**Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
+**Last reviewed:** 2026-12-19  
+**Current phase:** Demo path — one command from company to evidence-backed M&A report (`code/helix_ma.py`, PR #22)  
+**Next work item:** Gold lists for 3–5 demo companies (Helix M&A gold lists Sheet); per-company report pages; precision pass on large US filers  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
+
+## One-command M&A report, validated on three issuers — 2026-12-19 (cloud session)
+
+`python3 code/helix_ma.py <name|ticker|CIK>` (PR #22) runs: SEC front door
+(`sec_company_lookup.py`, PR #20, merged) → full submissions inventory →
+prioritized, resumable fetch (reuses `sec_corpus_fetch`/`sec_corpus_issuer`;
+opt-in `defer_non_text` records images/archives/index/XBRL-viewer files as
+`DEFERRED_NON_TEXT` with reasons) → cached semantic analysis → per-transaction
+reconcile → exploratory GLEIF LEI leads → `data/eval/helix_ma/<cik>/report.json`
+plus report-page data. Score with `code/score_ma_against_gold.py`.
+
+| Issuer | Filings | Gold recall | Notes |
+| --- | --- | --- | --- |
+| Tenable (TENB) | 906, all fetched in ~15 min | **6/6** (was 1/6) | + Eureka, Vulcan Cyber, Apex (real, newer than gold) |
+| CrowdStrike (CRWD) | 1,364 in ~25 min | **11/11** by name (scorer shows naming variants) | + Payload Security, Pangea, XM Cyber; Zscaler announced (Form 425) |
+| Constellation | 77 | — | 6 → 10 transactions (Maximus businesses, Topicus, Allscripts hospitals, Black Knight) |
+
+Extractor changes driving this: proper-name direct objects ("we acquired
+Alsid"), month-year dates, possessive targets, ANNOUNCED tier; precision
+guards for procurement, issuer's own securities, financing/underwriting
+language, ownership forms (3/4/5, 13D/G capped at WEAK), markup/generic
+names, and issuer self-references. GLEIF Level 1/2 indexes rebuilt in the
+cloud from the 2026-12-18 golden copy (3,532,720 entities, 0 skipped).
+
+Known gaps: gold lists are thin/partly stale (Tenable Indegy date likely
+wrong in gold); `test_helix_company_root_resolution` NTT expectation predates
+the conservative identity policy (1 failing test).
 
 ## Persistent transient SEC error handled — 2026-12-18
 

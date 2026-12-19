@@ -15,6 +15,11 @@ from providers.edgar_resolver import _decode_filing_bytes,strip_html
 from sec_corpus_manifest import normalize_cik,validate_accession
 
 CHUNK_CHARS=100_000
+_OWNERSHIP_FORMS = {"3","4","5","144"}
+
+def _ownership_form(form):
+    f=(form or "").upper().replace("/A","")
+    return f in _OWNERSHIP_FORMS or f.startswith(("SC 13D","SC 13G","SCHEDULE 13D","SCHEDULE 13G"))
 
 def _paragraph_chunks(text,limit=CHUNK_CHARS):
     """Split at paragraph breaks into <=limit pieces (bounded memory).
@@ -68,6 +73,10 @@ def analyze(db_path,cik,accession,filename,model="en_core_web_sm",nlp=None):
             nlp.max_length=len(chunk)+1
         for c in extract_semantic_candidates(chunk,nlp=nlp):
             c["start_char"]+=base; c["end_char"]+=base
+            if _ownership_form(form) and c.get("signal_tier") in ("STRONG","ANNOUNCED"):
+                # Insider/beneficial-ownership reports describe personal
+                # securities trades, not the issuer acquiring a company.
+                c["signal_tier"]="WEAK"; c["tier_note"]=f"ownership report ({form})"
             candidates.append(c)
     return {
         "schema":VERSION,

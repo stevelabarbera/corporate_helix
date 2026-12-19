@@ -62,3 +62,11 @@ def test_xbrl_derivatives_are_deferred_but_primary_documents_kept():
         assert non_text_reason(acc, derived), derived
     for keep in ("tenb-20251231.htm", "wk-form4_1700000000.xml", "primary_doc.xml", "ex21.htm"):
         assert non_text_reason(acc, keep) is None, keep
+
+
+def test_issuer_itself_is_a_self_reference_not_a_deal():
+    from helix_ma import split_self_references
+    tx = [{"target": "CrowdStrike, Inc."}, {"target": "CrowdStrike"}, {"target": "Humio Limited"}]
+    keep, selfs = split_self_references(tx, ["CrowdStrike Holdings, Inc."])
+    assert [t["target"] for t in keep] == ["Humio Limited"]
+    assert len(selfs) == 2

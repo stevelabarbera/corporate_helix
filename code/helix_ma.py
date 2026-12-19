@@ -158,6 +158,21 @@ def gleif_leads(target: str, lei_db: str, limit: int = 5) -> dict:
             "note": "Exploratory lead only; a name match never proves the acquired entity's identity."}
 
 
+def split_self_references(transactions: list, issuer_names: list) -> tuple[list, list]:
+    """A 'target' that is the issuer itself (current or former name, e.g.
+    'CrowdStrike Holdings acquired all shares of CrowdStrike, Inc.') is a
+    reorganization or a misattributed name, not an acquisition. Kept in the
+    report as self_references for review, not listed as deals."""
+    from reconcile_sec_semantic_transactions import name_tokens
+    own = [name_tokens(n) for n in issuer_names if n]
+    own = [t for t in own if t]
+    keep, selfs = [], []
+    for t in transactions:
+        toks = name_tokens(t["target"])
+        (selfs if toks and any(toks <= o for o in own) else keep).append(t)
+    return keep, selfs
+
+
 # --------------------------------------------------------------------- driver
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -201,6 +216,9 @@ def main():
     corpus = analyze_corpus(a.db, cik, a.model, max_seconds=a.analyze_minutes * 60)
     log(f"analysis: {corpus['summary']}")
     tx = reconcile(corpus)
+    tx["transactions"], self_refs = split_self_references(
+        tx["transactions"], [issuer["sec_name"], *issuer["other_edgar_names"],
+                             *stats.get("inventory", {}).get("former_names", [])])
     for t in tx["transactions"]:
         t["gleif"] = gleif_leads(t["target"], a.lei_index)
 
@@ -216,6 +234,7 @@ def main():
         "complete": (corpus["summary"]["dispositions"].get("PENDING_ANALYSIS", 0) == 0
                      and stats.get("fetch", {}).get("pending_filings", 0) == 0),
         **{k: tx[k] for k in ("merge_rule", "transactions", "unresolved_mentions", "non_strong_counts", "warning")},
+        "self_references": self_refs,
         "corpus_summary": corpus["summary"],
         "form_yield": corpus["form_yield"],
         "documents": corpus["documents"],

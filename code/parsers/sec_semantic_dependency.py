@@ -17,6 +17,9 @@ VERSION = "SEMANTIC_MA_DEPENDENCY_V1"
 _ACTIONS = {"acquire": "ACQUIRE", "purchase": "PURCHASE", "buy": "PURCHASE"}
 _CORPORATE_INSTRUMENTS = {"share", "stock", "equity", "interest", "stake", "business", "company"}
 _FINANCIAL_INSTRUMENTS = {"debenture", "bond", "note", "warrant", "option", "dividend"}
+# "purchased goods and services from certain investors" is procurement, not M&A.
+_PROCUREMENT_OBJECTS = {"good", "goods", "service", "services", "supply", "supplies", "material",
+                        "materials", "inventory", "license", "licenses", "subscription"}
 _GEO_DESCRIPTOR = re.compile(r"^(?:[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s+based\s+")
 _MONTH_RE = (r"(?:January|February|March|April|May|June|July|August|"
              r"September|October|November|December)")
@@ -79,13 +82,24 @@ _CONDITIONAL = re.compile(r"\b(?:option to|right to|at its option|entitled to|ha
 # Financing/underwriting language uses "agree to purchase" for securities,
 # not companies; a "target" ending in one of these words is not a company.
 _FINANCING_CONTEXT = re.compile(r"underwrit|selling stockholder|major holder|pro rata|lender|"
-                                r"credit agreement|public offering|notes due|indenture", re.I)
+                                r"credit agreement|public offering|notes due|indenture|unregistered sales|"
+                                r"repurchase|tender offer for|related part", re.I)
 _GENERIC_HEADS = {"share","shares","security","securities","loan","loans","underwriter","underwriters",
                   "stockholder","stockholders","holder","holders","acquisition","acquisitions","lender",
                   "lenders","note","notes","interest","interests","asset","assets","business","businesses",
-                  "company","companies","entity","entities","party","parties","seller","sellers","buyer"}
+                  "company","companies","entity","entities","party","parties","seller","sellers","buyer",
+                  "director","directors","officer","officers","plan","plans","espp","rsu","rsus","form",
+                  "table","fact","person","persons","series","refusal","sales","amount","amortization",
+                  "investor","investors","affiliate","affiliates","trust","fund","funds"}
+
+_OWN_SECURITIES = re.compile(r"\bshares of (?:our|its)\b|\b(?:our|its)\s+(?:[\w-]+\s+){0,5}"
+                             r"(?:common|preferred|capital|convertible)\s+(?:stock|shares)\b", re.I)
 
 def _generic_name(name):
+    if "<" in (name or "") or ">" in (name or ""):
+        return True   # markup fragment from an XML/HTML document, never a name
+    if re.match(r"\s*[\d$%]", name or "") or "%" in (name or ""):
+        return True   # "100%of", "$43.8 million": numbers glued to words
     words=re.findall(r"[A-Za-z]+",name or "")
     if not words or words[-1].lower() in _GENERIC_HEADS:
         return True
@@ -104,6 +118,11 @@ def _signal_tier(verb, sentence, date, primary_target):
     if primary_target and _generic_name(primary_target):
         return "WEAK"
     if _FINANCING_CONTEXT.search(sentence.text):
+        return "WEAK"
+    # Someone buying "shares of our ... stock" is a purchase of the issuer's
+    # own securities (investors, insiders), never an acquisition target.
+    after=sentence.doc.text[verb.idx:sentence.end_char]
+    if _OWN_SECURITIES.search(after):
         return "WEAK"
     # "entered into a definitive agreement to acquire X", "agreed to acquire X":
     # an announced intent, not a completed transaction.
@@ -269,15 +288,16 @@ def extract_semantic_candidates(text, *, nlp):
                         target_names.append(run)
                     # Primary target must follow the predicate; text before
                     # it is usually a heading or the buyer, not the target.
-                    if run and run_start > verb.i and run not in run_names:
-                        run_names.append(run)
+                    if run and run_start > verb.i and run not in [r for _, r in run_names]:
+                        run_names.append((run_start, run))
                 name=_participant_surface(candidate,sentence)
                 name=_GEO_DESCRIPTOR.sub("",name).strip()
                 if name and name not in target_names:
                     target_names.append(name)
             # 'acquired X' can have an entity as direct object, but a
             # generic "acquired intangibles" must not be converted to M&A.
-            excluded=any(t.lemma_.lower() in _FINANCIAL_INSTRUMENTS for t in objects)
+            excluded=any(t.lemma_.lower() in _FINANCIAL_INSTRUMENTS or t.lower_ in _PROCUREMENT_OBJECTS
+                         or t.lemma_.lower() in _PROCUREMENT_OBJECTS for t in objects)
             corporate_clue=any(t.lemma_.lower() in _CORPORATE_INSTRUMENTS for t in sentence)
             # "we acquired Alsid": a proper-name direct object is itself a
             # company clue. Common-noun objects ("acquired intangible assets",
@@ -291,7 +311,10 @@ def extract_semantic_candidates(text, *, nlp):
             date=_reported_date(sentence,verb)
             percent=_PERCENT.search(sent_text)
             # Spacy sentence offsets are absolute to full original text.
-            primary=(max(run_names,key=len) if run_names else None)
+            # Nearest name after the predicate ("acquire Zscaler, the pioneer
+            # of Zero Trust SASE" -> Zscaler); longest breaks ties.
+            named=[x for x in run_names if not _generic_name(x[1])]
+            primary=(min(named,key=lambda x:(x[0],-len(x[1])))[1] if named else None)
             candidates.append({
                 "detector_version":VERSION,
                 "event_type":"ACQUISITION_CANDIDATE",

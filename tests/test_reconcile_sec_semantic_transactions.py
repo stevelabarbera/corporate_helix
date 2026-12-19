@@ -73,3 +73,16 @@ def test_single_misdated_restatement_folds_into_main_record_as_conflict():
     t = r["transactions"][0]
     assert t["transaction_date"] == "2024-06" and t["mention_count"] == 3
     assert t["conflicts"][0]["values"] == ["June 2024", "January 2025"]
+
+
+def test_announcement_restated_after_closing_attaches_by_its_own_date():
+    ann = _c("Secure Circle LLC", "October 29, 2021"); ann["signal_tier"] = "ANNOUNCED"
+    ann["source"]["filing_date"] = "2021-12-02"
+    r = reconcile(_report([_c("Secure Circle, LLC", "November 29, 2021"), ann]))
+    assert len(r["transactions"]) == 1 and r["transactions"][0]["status"] == "COMPLETED"
+
+
+def test_transaction_date_is_the_one_most_mentions_agree_on():
+    r = reconcile(_report([_c("Vulcan Cyber Ltd.", "February 2025"), _c("Vulcan Cyber Ltd.", "February 2025", acc="b"),
+                           _c("Vulcan Cyber Ltd.", "January 2025", acc="c")]))
+    assert r["transactions"][0]["transaction_date"] == "2025-02"

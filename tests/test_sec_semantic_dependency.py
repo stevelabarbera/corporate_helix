@@ -175,3 +175,24 @@ class FinancingLanguageTests(SignalTierTests):
                      "In April 2021, we acquired Property and Equipment from a vendor."]:
             for r in extract_semantic_candidates(text, nlp=self.nlp):
                 self.assertNotEqual(r["signal_tier"], "STRONG", (text, r))
+
+
+class PrecisionGuardTests(SignalTierTests):
+    def _strong(self, text):
+        return [r for r in extract_semantic_candidates(text, nlp=self.nlp) if r["signal_tier"] in ("STRONG", "ANNOUNCED")]
+
+    def test_procurement_and_own_stock_purchases_are_not_deals(self):
+        for text in [
+            "During the year ended January 31, 2018, the Company purchased goods and services totaling $0.4 million from certain investors and Directors.",
+            "In September 2018, an entity affiliated with HSBC Securities (USA) Inc. purchased 425,238 shares of our Series E redeemable convertible preferred stock.",
+            "In October 2018, shares of our Class B common stock were purchased pursuant to a third-party tender offer for aggregate proceeds of $37.6 million.",
+        ]:
+            self.assertEqual(self._strong(text), [], text)
+
+    def test_nearest_name_wins_over_appositive(self):
+        rows = self._strong("Earlier today we announced that CrowdStrike has agreed to acquire Zscaler, the pioneer of Zero Trust Secure Access Service Edge (SASE).")
+        self.assertEqual([r["primary_target"] for r in rows], ["Zscaler"])
+
+    def test_markup_is_never_a_name(self):
+        from parsers.sec_semantic_dependency import _generic_name
+        self.assertTrue(_generic_name("Fact</signatureName"))

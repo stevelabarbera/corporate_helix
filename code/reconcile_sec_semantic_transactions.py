@@ -19,6 +19,7 @@ reviewers, NOT identity resolution: every record stays REVIEW-only.
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import re
 import unicodedata
@@ -162,9 +163,12 @@ def reconcile(report: dict) -> dict:
     pending = []
     for c in announced:
         toks = name_tokens(c["primary_target"])
-        filed = datetime.strptime(c["source"]["filing_date"], "%Y-%m-%d").date()
+        # Announcements are often restated in filings made after closing, so
+        # compare the announcement's own date when it states one.
+        said = parse_date(c.get("reported_date"))
+        when = said.date if said else datetime.strptime(c["source"]["filing_date"], "%Y-%m-%d").date()
         match = [g for g in groups if (toks <= g["tokens"] or g["tokens"] <= toks)
-                 and g["day"] is not None and 0 <= (g["day"].date - filed).days <= 366]
+                 and g["day"] is not None and -31 <= (g["day"].date - when).days <= 366]
         if len(match) == 1:
             match[0].setdefault("announcements", []).append(c)
             continue
@@ -199,7 +203,11 @@ def reconcile(report: dict) -> dict:
             dated = [parse_date(d) for d in main] or dated
         if len(stakes) > 1:
             conflicts.append({"field": "ownership_percentage", "values": stakes})
-        best = min(dated, key=lambda p: (p.precision != "day", p.date)) if dated else None
+        # The date most mentions agree on (precise dates first); earliest breaks ties.
+        votes = collections.Counter((p.precision, p.date) for p in
+                                    (parse_date(m["reported_date"]) for m in ms) if p is not None)
+        best = (min(dated, key=lambda p: (p.precision != "day", -votes[(p.precision, p.date)], p.date))
+                if dated else None)
         transactions.append({
             "target": names[0],
             "name_variants": names[1:],
