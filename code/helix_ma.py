@@ -106,7 +106,8 @@ def fetch_prioritized(db: str, cik: str, ua: str, archive_dir: str, minutes: flo
         if time.monotonic() > deadline:
             break
         try:
-            fetch_accession(db, cik, r["accession"], archive_dir, fetcher, retry_failed=False)
+            fetch_accession(db, cik, r["accession"], archive_dir, fetcher, retry_failed=False,
+                            defer_non_text=True)
             done += 1
         except Exception as exc:  # recorded by fetch_accession where possible
             errors += 1
@@ -232,7 +233,8 @@ def main():
         g = t["gleif"]
         lead = f"  LEI lead: {g['candidates'][0]['lei']}" if g["status"] == "SINGLE_LEAD" else f"  ({g['status'].lower().replace('_', ' ')})"
         flag = "  [date conflict]" if t["conflicts"] else ""
-        print(f"  {t['transaction_date']}  {t['target'][:55]:55} {t['ownership_percentage'] or '':>7}{lead}{flag}")
+        st = "" if t.get("status", "COMPLETED") == "COMPLETED" else "  [announced only]"
+        print(f"  {t['transaction_date'] or '?':10}  {t['target'][:55]:55} {t['ownership_percentage'] or '':>7}{lead}{flag}{st}")
     print(f"  report: {out / 'report.json'}")
 
 

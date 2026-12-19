@@ -16,10 +16,43 @@ MEANING = {
     "ANALYZED": "Read in full by the extractor",
     "CONTAINER_DUPLICATE": "Full-submission bundle; its parts were read individually",
     "UNSUPPORTED_TYPE": "Image or PDF, no text to read",
+    "DEFERRED_NON_TEXT": "Image, archive or index page: inventoried with its reason, not downloaded",
     "NOT_ARCHIVED": "Listed by EDGAR but not downloaded (404, error or not yet fetched); recorded, not hidden",
     "PENDING_ANALYSIS": "Downloaded, not yet analyzed (time budget); next run continues",
     "ERROR": "Extractor failed on this document; recorded with its error",
 }
+
+
+def display_clause(evidence: str, date: str | None, target: str | None, limit: int = 420) -> str:
+    """Short exact excerpt for display: from the reported date (or target) to
+    the end of that sentence. The full sentence stays in the mentions file."""
+    if len(evidence) <= limit:
+        return evidence
+    anchor = evidence.find(date) if date and date in evidence else -1
+    if anchor < 0 and target:
+        anchor = evidence.lower().find(target.split()[0].lower())
+    if anchor < 0:
+        return evidence[:limit].rstrip() + " …"
+    start = max(evidence.rfind(". ", 0, anchor) + 2, anchor - 12, 0)
+    end = evidence.find(". ", anchor)
+    end = len(evidence) if end < 0 else end + 1
+    clip = evidence[start:min(end, start + limit)].strip()
+    return ("… " if start > 0 else "") + clip + (" …" if end > start + limit or end < len(evidence) else "")
+
+
+def best_evidence(t: dict) -> dict:
+    """The mention a reader should see first: one whose sentence names the
+    target and states the date, shortest first (tables merged into one
+    'sentence' are long). Falls back to the earliest mention."""
+    pool = t["mentions"] or t.get("announcement_mentions") or [{}]
+    words = [w for w in (t["target"] or "").split()[:2] if len(w) > 2]
+
+    def score(m):
+        ev = m.get("evidence") or ""
+        names = all(w.lower() in ev.lower() for w in words) if words else False
+        dated = bool(m.get("reported_date")) and m["reported_date"] in ev
+        return (not names, not dated, len(ev) > 600, len(ev))
+    return min(pool, key=score)
 
 
 def build(report: dict, out_dir: Path) -> dict:
@@ -33,18 +66,22 @@ def build(report: dict, out_dir: Path) -> dict:
     ]
     tx, mentions = [], []
     for i, t in enumerate(report["transactions"], 1):
-        first = t["mentions"][0]
+        first = best_evidence(t)
         g = t.get("gleif") or {}
         lead = g.get("candidates", [{}])[0] if g.get("status") == "SINGLE_LEAD" else {}
         tx.append({
             "id": f"T{i}", "transaction_date": t["transaction_date"], "target": t["target"],
+            "deal_status": (t.get("status") or "COMPLETED").capitalize(),
+            "date_precision": t.get("date_precision"),
+            "announcements": len(t.get("announcement_mentions", [])),
             "also_written_as": "; ".join(t["name_variants"]) or None,
             "stake": t["ownership_percentage"], "mentions": t["mention_count"], "filings": len(t["filings"]),
             "first_disclosed": t["first_disclosed"],
             "conflict": "; ".join(f"{c['field'].replace('_', ' ')}: {' vs '.join(c['values'])}"
                                   for c in t["conflicts"]) or None,
             "source_form": first["form"], "source_filing_date": first["filing_date"],
-            "source_url": first["document_url"], "evidence": first["evidence"],
+            "source_url": first["document_url"],
+            "evidence": display_clause(first["evidence"], first.get("reported_date"), t["target"]),
             "lei_lead": lead.get("lei"), "lei_lead_name": lead.get("legal_name"),
             "lei_lead_country": lead.get("legal_address_country"),
             "lei_status": (g.get("status") or "NOT_CHECKED").replace("_", " ").capitalize(),
@@ -69,6 +106,7 @@ def build(report: dict, out_dir: Path) -> dict:
         "tickers": ", ".join(report["issuer"]["tickers"]) or None,
         "filings": len({d["accession"] for d in docs}), "documents": len(docs),
         "analyzed": cnt.get("ANALYZED", 0), "strong_mentions": tiers.get("STRONG", 0),
+        "announced_mentions": tiers.get("ANNOUNCED", 0),
         "conditional": tiers.get("CONDITIONAL", 0), "weak": tiers.get("WEAK", 0),
         "transactions": len(tx), "conflicts": sum(1 for t in tx if t["conflict"]),
         "lei_leads": sum(1 for t in tx if t["lei_lead"]),
@@ -76,7 +114,7 @@ def build(report: dict, out_dir: Path) -> dict:
         "complete": "Complete" if report.get("complete") else "Partial (run continues)",
         "generated_at": report["generated_at"],
     }]
-    yield_rows = [{k: r[k] for k in ("form", "filings", "documents", "analyzed", "strong", "conditional", "weak")}
+    yield_rows = [{k: r.get(k, 0) for k in ("form", "filings", "documents", "analyzed", "strong", "announced", "conditional", "weak")}
                   for r in report["form_yield"]]
     files = {"summary": summary, "transactions": tx, "mentions": mentions,
              "coverage": coverage, "form_yield": yield_rows}

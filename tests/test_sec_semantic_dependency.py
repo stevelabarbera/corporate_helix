@@ -146,3 +146,32 @@ class MayMonthRegressionTests(SignalTierTests):
     def test_real_modal_may_still_excluded(self):
         text="The Company may acquire 100% of the shares of Example Holdings Inc. in the future."
         self.assertEqual(extract_semantic_candidates(text,nlp=self.nlp),[])
+
+
+class FinancingLanguageTests(SignalTierTests):
+    def test_underwriting_and_generic_targets_are_never_announced_or_strong(self):
+        for text in [
+            "Each of the Selling Stockholders agrees, severally and not jointly, to sell to the several Underwriters, and each Underwriter agrees to purchase Additional Shares.",
+            "Each Major Holder shall have twenty (20) days after any such notice is given to agree to purchase such Major Holder's pro rata share of New Securities.",
+            "On May 1, 2020, the Company acquired 100% of the Additional Shares.",
+        ]:
+            for r in extract_semantic_candidates(text, nlp=self.nlp):
+                self.assertNotIn(r["signal_tier"], {"STRONG", "ANNOUNCED"}, (text, r))
+
+    def test_us_10k_month_year_phrasing_is_strong(self):
+        for text, target in [("In April 2021, we acquired Alsid, which expanded our product offerings.", "Alsid"),
+                             ("In October 2021, we acquired Accurics.", "Accurics"),
+                             ("In June 2022, we acquired Bit Discovery, a leader in external attack surface management.", "Bit Discovery")]:
+            rows = [r for r in extract_semantic_candidates(text, nlp=self.nlp) if r["signal_tier"] == "STRONG"]
+            self.assertEqual([r["primary_target"] for r in rows], [target], text)
+
+    def test_definitive_agreement_is_announced_with_full_name(self):
+        rows = extract_semantic_candidates(
+            "We entered into a definitive agreement to acquire Bit Discovery, Inc.", nlp=self.nlp)
+        self.assertEqual([(r["signal_tier"], r["primary_target"]) for r in rows], [("ANNOUNCED", "Bit Discovery, Inc.")])
+
+    def test_accounting_line_items_are_not_companies(self):
+        for text in ["In 2022, we acquired intangible assets of $4 million.",
+                     "In April 2021, we acquired Property and Equipment from a vendor."]:
+            for r in extract_semantic_candidates(text, nlp=self.nlp):
+                self.assertNotEqual(r["signal_tier"], "STRONG", (text, r))

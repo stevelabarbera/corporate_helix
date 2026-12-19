@@ -16,6 +16,7 @@ from pathlib import Path
 
 from parsers.sec_semantic_dependency import VERSION
 from run_sec_semantic_pilot import analyze
+from sec_corpus_fetch import non_text_reason
 from sec_corpus_manifest import normalize_cik
 
 SUPPORTED=(".htm",".html",".xhtml",".txt",".xml")
@@ -26,22 +27,22 @@ def form_yield(dispositions,candidates):
     out={}
     for d in dispositions:
         f=out.setdefault(d["form"],{"filings":set(),"documents":0,"analyzed":0,
-                                    "STRONG":0,"CONDITIONAL":0,"WEAK":0,
+                                    "STRONG":0,"ANNOUNCED":0,"CONDITIONAL":0,"WEAK":0,
                                     "strong_transactions":set()})
         f["filings"].add(d["accession"]); f["documents"]+=1
         f["analyzed"]+=d["disposition"]=="ANALYZED"
     for c in candidates:
         f=out[c["source"]["form"]]
-        f[c["signal_tier"]]+=1
+        f[c["signal_tier"]]=f.get(c["signal_tier"],0)+1
         if c["signal_tier"]=="STRONG":
             f["strong_transactions"].add((c["reported_date"],c["primary_target"]))
     rows=[]
     for form,f in out.items():
         rows.append({"form":form,"filings":len(f["filings"]),"documents":f["documents"],
-                     "analyzed":f["analyzed"],"strong":f["STRONG"],
+                     "analyzed":f["analyzed"],"strong":f["STRONG"],"announced":f["ANNOUNCED"],
                      "conditional":f["CONDITIONAL"],"weak":f["WEAK"],
                      "distinct_strong_date_target_pairs":len(f["strong_transactions"])})
-    rows.sort(key=lambda r:(-r["strong"],-r["documents"],r["form"]))
+    rows.sort(key=lambda r:(-r["strong"],-r["announced"],-r["documents"],r["form"]))
     return rows
 
 CACHE_SCHEMA = """
@@ -90,6 +91,9 @@ def run(db_path,cik,model="en_core_web_sm",max_seconds=None,use_cache=True):
     dispositions=[]; candidates=[]; newly=0; cached=0
     for accession,filename,status,form,filing_date,err,sha in docs:
         rec={"accession":accession,"filename":filename,"form":form,"filing_date":filing_date}
+        if status=="DEFERRED_NON_TEXT":
+            rec.update(disposition="DEFERRED_NON_TEXT",reason=err)
+            dispositions.append(rec); continue
         if status!="DOWNLOADED":
             rec.update(disposition="NOT_ARCHIVED",reason=f"{status}: {err}")
             dispositions.append(rec); continue
@@ -99,6 +103,10 @@ def run(db_path,cik,model="en_core_web_sm",max_seconds=None,use_cache=True):
             dispositions.append(rec); continue
         if not filename.lower().endswith(SUPPORTED):
             rec.update(disposition="UNSUPPORTED_TYPE",reason="non-text document (image/pdf/archive)")
+            dispositions.append(rec); continue
+        derived=non_text_reason(accession,filename)
+        if derived:
+            rec.update(disposition="DEFERRED_NON_TEXT",reason=derived)
             dispositions.append(rec); continue
         hit=cache.get((accession,filename,sha))
         if hit:

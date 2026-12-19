@@ -41,3 +41,24 @@ def test_gleif_multiple_leads_are_reported_not_chosen(tmp_path):
     db = _lei_db(tmp_path, [("A", "ACME WIDGETS LLC", "US", "ACTIVE", "US"),
                             ("B", "ACME WIDGETS GMBH", "DE", "ACTIVE", "DE")])
     assert gleif_leads("Acme Widgets Inc.", db)["status"] == "MULTIPLE_LEADS"
+
+
+def test_non_text_reason_defers_only_files_without_own_text():
+    from sec_corpus_fetch import non_text_reason
+    acc = "0001660280-26-000046"
+    assert non_text_reason(acc, "slide-01.jpg")
+    assert non_text_reason(acc, f"{acc}.txt")
+    assert non_text_reason(acc, f"{acc}-index-headers.html")
+    assert non_text_reason(acc, f"{acc}-xbrl.zip")
+    for keep in ("a10132026pressrelease.htm", "ex99-1.txt", "d1234dex21.htm"):
+        assert non_text_reason(acc, keep) is None
+
+
+def test_xbrl_derivatives_are_deferred_but_primary_documents_kept():
+    from sec_corpus_fetch import non_text_reason
+    acc = "0001660280-26-000001"
+    for derived in ("R12.htm", "FilingSummary.xml", "tenb-20251231_lab.xml", "tenb-20251231.xsd",
+                    "tenb-20251231_htm.xml"):
+        assert non_text_reason(acc, derived), derived
+    for keep in ("tenb-20251231.htm", "wk-form4_1700000000.xml", "primary_doc.xml", "ex21.htm"):
+        assert non_text_reason(acc, keep) is None, keep

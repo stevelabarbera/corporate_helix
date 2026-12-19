@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sqlite3
 import tempfile
 import time
@@ -105,11 +106,38 @@ def _clear_failure(db_path, cik, accession, name):
             db.execute("DELETE FROM corpus_fetch_failures WHERE "
                        "cik=? AND accession=? AND filename=?", (cik, accession, name))
 
+TEXT_EXTENSIONS = (".htm", ".html", ".xhtml", ".txt", ".xml")
+
+
+def non_text_reason(accession, filename):
+    """Why a listed file carries no extractable text of its own, or None.
+
+    Used only when a caller opts in with defer_non_text=True. The file stays in
+    the inventory with status DEFERRED_NON_TEXT and this reason (auditable,
+    never silent) and can be fetched later by rerunning without the option.
+    """
+    name = filename.lower()
+    if name == f"{accession}.txt":
+        return "full-submission bundle; its individual documents are fetched separately"
+    if name.endswith(("-index-headers.html", "-index.html")):
+        return "EDGAR index page, not filing content"
+    if re.fullmatch(r"r\d+\.htm", name) or name in ("filingsummary.xml", "metalinks.json"):
+        return "XBRL viewer page re-rendering the primary document's financial statements"
+    if re.search(r"(_(cal|def|lab|pre)\.xml|_htm\.xml|\.xsd)$", name):
+        return "XBRL data file; its facts duplicate the primary document"
+    if not name.endswith(TEXT_EXTENSIONS):
+        return f"non-text file type ({Path(name).suffix or 'none'})"
+    return None
+
+
 def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
-                    max_documents=None, retry_not_found=False, retry_failed=True):
+                    max_documents=None, retry_not_found=False, retry_failed=True,
+                    defer_non_text=False):
     """Fetch the saved directory list and every pending file (or bounded sample).
 
     max_documents is for deliberate pilot tests; it does not change inventory.
+    defer_non_text records images/archives/index pages as DEFERRED_NON_TEXT
+    instead of downloading them (default off: unchanged behavior).
     """
     cik = normalize_cik(cik)
     accession = validate_accession(accession)
@@ -158,7 +186,21 @@ def fetch_accession(db_path, cik, accession, archive_dir, fetcher, *,
             "FROM corpus_documents WHERE cik=? AND accession=? ORDER BY filename",
             (cik, accession)).fetchall()
     attempted = 0
+    result["deferred_non_text"] = 0
     for filename, url, status, digest, stored in docs:
+        if status == "DEFERRED_NON_TEXT" and defer_non_text:
+            result["deferred_non_text"] += 1
+            continue
+        if defer_non_text and status not in ("DOWNLOADED", "ANALYZED", "ANALYZED_NO_MA") \
+                and filename != "index.json":
+            reason = non_text_reason(accession, filename)
+            if reason:
+                with sqlite3.connect(db_path) as db:
+                    db.execute("UPDATE corpus_documents SET status='DEFERRED_NON_TEXT', error_reason=? "
+                               "WHERE cik=? AND accession=? AND filename=?",
+                               (reason, cik, accession, filename))
+                result["deferred_non_text"] += 1
+                continue
         if status == "FAILED" and not retry_failed:
             result.setdefault("document_failed_retained", 0)
             result["document_failed_retained"] += 1
