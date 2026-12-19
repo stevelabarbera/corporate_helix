@@ -5,6 +5,104 @@
 **Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
 
+## Persistent transient SEC error handled — 2026-12-18
+
+Verified local user output: first seven Constellation SEC filing directories
+enumerated, 61 document records, 53 `DOWNLOADED`,
+7 `NOT_FOUND`, 1 `FAILED` (`0000895345-02-000590-index.html`,
+repeated SEC HTTP 504). No pending document records. Normal
+issuer-wide fetch now skips **failed-only** accessions so
+the repeated transient failure does not block the other 70
+un-enumerated filings. Explicit `--retry-failed` revisits
+those errors. Failed documents are **retained as incomplete source
+coverage**, not silently marked collected or suppressed. New fetch
+and issuer offline regression tests committed, awaiting local run.
+See [issuer runbook](SEC_ISSUER_WIDE_RUNBOOK.md).
+
+## First historical SEC fetch and 404 gap handling — 2026-12-17
+
+User's first issuer-wide live fetch processed the two oldest Constellation
+2001 filing records: both SEC accession directory listings were fetched;
+**8 documents archived** (4 each), **2** records deferred under
+`--max-documents-per-accession 5`, and **2** SEC synthetic
+`-index-headers.html` references returned HTTP 404. The issuer command's
+summary of 23 inventoried documents was captured **before** that run.
+New code now records persistent HTTP 404 gaps as `NOT_FOUND` rather
+than endlessly retrying `FAILED` documents, keeps all manifest records
+and error evidence, and permits explicit `--retry-not-found`.
+Previously recorded FAILED rows get retried once during migration-by-rerun.
+Tests added; local validation of fix and continued fetch still pending.
+See [issuer runbook](SEC_ISSUER_WIDE_RUNBOOK.md).
+
+## Issuer-wide expansion staged — 2026-12-17
+
+Building on the verified 23-document Constellation F-7 pilot and
+two review-only transaction groups, the next increment adds
+`code/sec_corpus_issuer.py`: inventory all 77 known filings for a
+CIK, then schedule bounded, resumable **fetch** and **analyze** modes
+without form/date exclusion. Uses existing SEC-compliant paced
+fetcher and per-document analysis ledger. `status` is available
+for read-only coverage reporting before any further network work.
+Tests in `tests/test_sec_corpus_issuer.py` and operating commands
+in [SEC issuer-wide runbook](SEC_ISSUER_WIDE_RUNBOOK.md).
+**Committed but local tests and real multi-accession operation are pending.**
+Cross-accession transaction clustering is not implemented in this
+increment; potential duplicate evidence must remain distinct across filings.
+
+## Candidate reconciliation checkpoint — 2026-12-17
+
+User reviewed all 23 Constellation F-7 document records: **4 ANALYZED**
+with candidates/observations, **9 ANALYZED_NO_MA**, **10 UNSUPPORTED**,
+**0 FAILED/PENDING**. Four dated-share-purchase observations amount to
+TSS (one source) and WideOrbit (three sources). A fourth WideOrbit
+document, EX-2.6, contributed a legacy `ACQUIRED` candidate with
+**February 22, 2023**, while three other documents report
+**February 23, 2023**. Both dates must be retained, not silently
+selected. The EX-2.6 narrative mentions **Lumine** as a transaction
+participant; that reference alone does not establish the legal acquirer
+or the current owner.
+
+Added `code/sec_corpus_reconcile_candidates.py` and
+`tests/test_sec_corpus_reconcile_candidates.py` for **REVIEW-only,
+within-accession potential duplicate clusters** with source-by-source
+evidence, reported date conflict, source hashes and explicit unresolved
+identity/roles. Original archive and analysis ledger remain read-only.
+**New tests and real grouping command are committed but not yet
+executed on the user's Mac.** This is deliberately not a verified
+corporate transaction or entity-resolution layer.
+
+## Latest verified milestone and current work — 2026-12-17
+
+**Constellation real-source verified by the user:** 77 filing metadata records for
+issuer CIK `0001113678`; filing `0001193125-23-205060` (F-7,
+2023-08-07) is `ENUMERATED`, with 23/23 documents `DOWNLOADED`.
+Exhibit `d484096dex21.htm` SHA-256
+`b7d6191a983817201630b834effdf01942dd856e8057d101e90210b8235bb880`.
+The validated three-backend full-text pilot analyzed 16 chunks and
+166,835 characters, finding **0 legacy extractor events** but **2
+review-only dated share purchase observations**: Total Specific Solutions
+(100%, 2013-12-31) and WideOrbit (100%, 2023-02-23). These are
+document-reported transactions, not verified present-day subsidiary
+ownership or ASM authority. User's real-source output supports this
+milestone; broader recall is not yet established.
+
+**Current engineering delivery:** `code/sec_corpus_analyze_batch.py` and
+`tests/test_sec_corpus_analyze_batch.py` implement an additive, per-document,
+versioned SQLite analysis ledger and evidence report storage over all
+downloaded documents of a selected accession, using the already validated
+`inspect_document` pilot. Unsupported formats, failures, untouched
+pending downloads, results without candidates, and successful review-only
+observations are distinguishable. A `--max-documents` cap is strictly
+an operational batch size, not a discovery exclusion. The original raw
+archive and download manifest statuses remain unchanged. **Code committed;
+new offline tests and real batch execution remain to be run locally.**
+
+**Immediate next step:** user pulls the branch, runs
+`test_sec_corpus_analyze_batch.py`, and executes a bounded batch on the
+Constellation F-7 accession. Review counts and output before expanding
+to full issuer corpus and larger-company benchmarks. See
+[SEC corpus analysis batch runbook](SEC_CORPUS_BATCH_RUNBOOK.md).
+
 ## CURRENT DIRECTION — read first (2026-12-10)
 
 **Canonical architecture decision:** [ADR_SEC_COMPLETE_CORPUS.md](ADR_SEC_COMPLETE_CORPUS.md).

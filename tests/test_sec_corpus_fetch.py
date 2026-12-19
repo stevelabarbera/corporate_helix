@@ -112,6 +112,56 @@ class SecArchiveFetchTests(unittest.TestCase):
         self.assertEqual(result["listing"], "FETCHED")
         self.assertEqual(coverage(self.db, CIK)["filing_listing_states"], {"ENUMERATED": 1})
 
+    def test_404_document_retained_without_blocking_resume(self):
+        missing = ROOT + "/primary.htm"
+        self.fail.add(missing)
+        result = fetch_accession(self.db, CIK, ACCESSION, self.archive, self.fetcher)
+        self.assertEqual(len(result["document_errors"]), 1)
+        with sqlite3.connect(self.db) as db:
+            status = db.execute(
+                "SELECT status FROM corpus_documents WHERE filename='primary.htm'"
+            ).fetchone()[0]
+        self.assertEqual(status, "NOT_FOUND")
+        calls_before = self.calls.count(missing)
+        resumed = fetch_accession(self.db, CIK, ACCESSION, self.archive, self.fetcher)
+        self.assertEqual(resumed["document_not_found_retained"], 1)
+        self.assertEqual(self.calls.count(missing), calls_before)
+        self.fail.clear()
+        explicit = fetch_accession(self.db, CIK, ACCESSION, self.archive,
+                                   self.fetcher, retry_not_found=True)
+        self.assertEqual(explicit["documents_downloaded"], 1)
+        with sqlite3.connect(self.db) as db:
+            status = db.execute(
+                "SELECT status FROM corpus_documents WHERE filename='primary.htm'"
+            ).fetchone()[0]
+        self.assertEqual(status, "DOWNLOADED")
+
+    def test_transient_failure_is_preserved_without_loop_and_explicitly_retryable(self):
+        missing = ROOT + "/primary.htm"
+        original_transport = self.fetcher.transport
+        self.fail.add(missing)
+        def gateway_timeout(req, timeout):
+            if req.full_url == missing and req.full_url in self.fail:
+                self.calls.append(req.full_url)
+                raise urllib.error.HTTPError(req.full_url, 504, "gateway timeout", {}, None)
+            return original_transport(req, timeout)
+        self.fetcher.transport = gateway_timeout
+        first = fetch_accession(self.db, CIK, ACCESSION, self.archive, self.fetcher)
+        self.assertEqual(len(first["document_errors"]), 1)
+        with sqlite3.connect(self.db) as db:
+            status = db.execute("SELECT status FROM corpus_documents "
+                                "WHERE filename='primary.htm'").fetchone()[0]
+        self.assertEqual(status, "FAILED")
+        previous_calls = self.calls.count(missing)
+        second = fetch_accession(self.db, CIK, ACCESSION, self.archive,
+                                 self.fetcher, retry_failed=False)
+        self.assertEqual(second["document_failed_retained"], 1)
+        self.assertEqual(self.calls.count(missing), previous_calls)
+        self.fail.clear()
+        third = fetch_accession(self.db, CIK, ACCESSION, self.archive,
+                                self.fetcher, retry_failed=True)
+        self.assertEqual(third["documents_downloaded"], 1)
+
     def test_refuses_unofficial_url_and_missing_identity(self):
         with self.assertRaisesRegex(ValueError, "SEC archive URL"):
             self.fetcher.get("https://malicious.invalid/attack")
