@@ -1,0 +1,59 @@
+"""Experimental V2 enrichment acceptance tests; require spaCy dependency model."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
+from parsers.sec_transaction_context_v2 import enrich_context
+
+
+class TransactionRoleV2Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import spacy
+            cls.nlp = spacy.load("en_core_web_sm")
+        except (ImportError, OSError) as exc:
+            raise unittest.SkipTest(f"spaCy model required: {exc}")
+
+    def test_allscripts_roles_are_source_grounded_candidates(self):
+        text = (
+            "On May 2, 2022, Constellation, through its wholly-owned subsidiary, "
+            "N. Harris Computer Corporation, completed the purchase from Allscripts "
+            "Healthcare Solutions of Allscripts' Hospitals and Large Physician "
+            "Practices business segment."
+        )
+        rows = enrich_context(text, candidates=[], nlp=self.nlp)
+        purchases = [r for r in rows if r["event_type"] == "COMPLETED_BUSINESS_PURCHASE_OBSERVATION"]
+        self.assertEqual(len(purchases), 1, rows)
+        details = purchases[0]["details"]
+        self.assertEqual(purchases[0]["detector_version"], "SEC_TRANSACTION_CONTEXT_V2")
+        self.assertIn("Constellation", details["buyer_surface"] or "",
+                      "Buyer not recovered; investigate spaCy subject attachment")
+        self.assertTrue(
+            any("Allscripts" in n for n in details["seller_surfaces"]), details
+        )
+        self.assertTrue(
+            any("business segment" in n.lower() for n in details["asset_candidate_surfaces"]), details
+        )
+        self.assertFalse(details["roles_verified"])
+        self.assertFalse(purchases[0]["pivot_eligible"])
+
+    def test_topicus_link_remains_review_only(self):
+        agreement = ("On May 20, 2020, the Corporation entered into a binding agreement "
+                     "with IJssel B.V. to purchase 100% of Topicus B.V.")
+        text = agreement + " On January 5, 2021, the Corporation completed this transaction."
+        candidates = [{"start_char": 0, "primary_target": "Topicus B.V.",
+                       "signal_tier": "WEAK", "reported_date": "May 20, 2020"}]
+        rows = enrich_context(text, candidates=candidates, nlp=self.nlp)
+        self.assertEqual(len(rows), 1, rows)
+        self.assertEqual(rows[0]["details"]["closing_date"], "January 5, 2021")
+        self.assertFalse(rows[0]["details"]["roles_verified"])
+
+    def test_non_purchase_completion_does_not_become_business_acquisition(self):
+        text = "Allscripts completed its financial report for the acquired business segment."
+        self.assertEqual(enrich_context(text, candidates=[], nlp=self.nlp), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
