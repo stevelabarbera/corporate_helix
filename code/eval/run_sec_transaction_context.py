@@ -10,11 +10,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from run_sec_semantic_pilot import analyze
-from parsers.sec_transaction_context_v1 import context_observations, VERSION
+from parsers.sec_transaction_context_v1 import context_observations, VERSION as V1_VERSION
+from parsers.sec_transaction_context_v2 import enrich_context, VERSION as V2_VERSION
 from providers.edgar_resolver import _decode_filing_bytes, strip_html
 
 
-def run(db_path, cik, accession, filename, model="en_core_web_sm"):
+def run(db_path, cik, accession, filename, model="en_core_web_sm", context_version="v1"):
     import spacy
     nlp = spacy.load(model)
     # Reuse the existing SHA-verified semantic pass and its exact source offsets.
@@ -40,9 +41,16 @@ def run(db_path, cik, accession, filename, model="en_core_web_sm"):
         raise ValueError("Unsupported document type")
     if len(text) != baseline["analysis"]["document_characters"]:
         raise ValueError("Semantic candidate offsets do not match normalized source")
-    context = context_observations(text, candidates=baseline["candidates"], nlp=nlp)
+    if context_version == "v2":
+        context = enrich_context(text, candidates=baseline["candidates"], nlp=nlp)
+        version = V2_VERSION
+    elif context_version == "v1":
+        context = context_observations(text, candidates=baseline["candidates"], nlp=nlp)
+        version = V1_VERSION
+    else:
+        raise ValueError("Unsupported context version")
     return {
-        "version": VERSION,
+        "version": version,
         "source": baseline["source"],
         "analysis": {
             "semantic_candidate_count": len(baseline["candidates"]),
@@ -65,9 +73,10 @@ def main():
     p.add_argument("--cik", default="0001113678")
     p.add_argument("--accession", default="0001193125-23-205060")
     p.add_argument("--filename", required=True)
+    p.add_argument("--context-version", choices=("v1", "v2"), default="v1")
     p.add_argument("--out", required=True)
     args = p.parse_args()
-    result = run(args.db, args.cik, args.accession, args.filename)
+    result = run(args.db, args.cik, args.accession, args.filename, context_version=args.context_version)
     dst = Path(args.out)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
