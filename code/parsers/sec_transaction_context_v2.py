@@ -41,6 +41,34 @@ def _prep_objects(head, prep_name, sentence):
     return list(dict.fromkeys(matches))
 
 
+def _business_asset_surfaces(sent, purchase):
+    """Find purchased business noun phrases even when 'of' attaches elsewhere.
+
+    Legal prose often says 'completed the purchase from SELLER of SELLER's
+    DIVISION', where the final 'of' phrase is attached inside the 'from'
+    subtree rather than directly to 'purchase'. Restrict candidates to
+    concrete business asset noun chunks AFTER the purchase token, not the
+    enclosing document or preceding financial tables.
+    """
+    surfaces = []
+    for chunk in sent.noun_chunks:
+        if chunk.start <= purchase.i:
+            continue
+        asset_heads = [
+            t for t in chunk
+            if t.lemma_.lower() in {"segment", "division", "business", "operations", "unit"}
+            and t.pos_ in {"NOUN", "PROPN"}
+        ]
+        if not asset_heads:
+            continue
+        # Favor a grammatical noun phrase for the asset. Do not return
+        # only the generic head noun 'segment' when the full NP exists.
+        surface = chunk.text.strip(" \\n\\t,;.")
+        if surface and surface not in surfaces:
+            surfaces.append(surface)
+    return surfaces
+
+
 def _purchase_noun_for_completion(sent):
     for verb in sent:
         if verb.lemma_.lower() not in {"complete", "consummate", "finalize"}:
@@ -69,7 +97,9 @@ def enrich_context(text, *, candidates, nlp):
                 if verb is not None:
                     buyer = _verb_subject(verb, sent)
                     sellers = _prep_objects(purchase, "from", sent)
-                    targets = _prep_objects(purchase, "of", sent)
+                    targets = _business_asset_surfaces(sent, purchase)
+                    if not targets:
+                        targets = _prep_objects(purchase, "of", sent)
                     # If spaCy parses 'from ... of ...' as a chain,
                     # search immediately adjacent 'from' object as well.
                     for child in purchase.children:
