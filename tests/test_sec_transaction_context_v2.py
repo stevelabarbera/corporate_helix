@@ -28,8 +28,14 @@ class TransactionRoleV2Tests(unittest.TestCase):
         self.assertEqual(len(purchases), 1, rows)
         details = purchases[0]["details"]
         self.assertEqual(purchases[0]["detector_version"], "SEC_TRANSACTION_CONTEXT_V2")
-        self.assertIn("Constellation", details["buyer_surface"] or "",
-                      "Buyer not recovered; investigate spaCy subject attachment")
+        # The source names Constellation as parent and N. Harris as the
+        # acquiring subsidiary. spaCy's grammatical subject may be the
+        # subsidiary, which is valid evidence; do NOT force the parent
+        # name into the direct-buyer field just to satisfy a test.
+        self.assertIn("N. Harris Computer Corporation", details["buyer_surface"] or "",
+                      "Acquiring subsidiary not recovered from source syntax")
+        self.assertIn("Constellation", purchases[0]["evidence"],
+                      "Parent context must survive in original source evidence")
         self.assertTrue(
             any("Allscripts" in n for n in details["seller_surfaces"]), details
         )
