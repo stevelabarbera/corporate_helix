@@ -40,10 +40,29 @@ class TransactionRoleV2Tests(unittest.TestCase):
             any("Allscripts" in n for n in details["seller_surfaces"]), details
         )
         self.assertTrue(
-            any("business segment" in n.lower() for n in details["asset_candidate_surfaces"]), details
+            any("Allscripts' Hospitals and Large Physician Practices business segment" in n
+                for n in details["asset_candidate_surfaces"]), details
         )
         self.assertFalse(details["roles_verified"])
         self.assertFalse(purchases[0]["pivot_eligible"])
+
+    def test_table_before_actual_purchase_does_not_bleed_into_evidence(self):
+        text = (
+            "For the three months ended March 31, 2023 \\n"
+            " Revenue 3% 8% 1% 5% \\n"
+            " Acquisition of business segment from Newline Software \\n"
+            " On May 2, 2022, Parent Corporation, through its subsidiary, "
+            "Delivery Systems Inc., completed the purchase from Newline Software "
+            "of Newline Software's Hospitals and Large Physician Practices business segment."
+        )
+        rows = enrich_context(text, candidates=[], nlp=self.nlp)
+        purchases = [r for r in rows if r["event_type"] == "COMPLETED_BUSINESS_PURCHASE_OBSERVATION"]
+        self.assertEqual(len(purchases), 1, rows)
+        row = purchases[0]
+        self.assertNotIn("Revenue 3%", row["evidence"])
+        self.assertIn("May 2, 2022", row["evidence"])
+        self.assertIn("Newline Software's Hospitals and Large Physician Practices business segment",
+                      row["details"]["asset_candidate_surfaces"])
 
     def test_topicus_link_remains_review_only(self):
         agreement = ("On May 20, 2020, the Corporation entered into a binding agreement "
