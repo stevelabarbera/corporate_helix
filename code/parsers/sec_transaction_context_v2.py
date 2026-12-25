@@ -63,7 +63,7 @@ def _business_asset_surfaces(sent, purchase):
             continue
         # Favor a grammatical noun phrase for the asset. Do not return
         # only the generic head noun 'segment' when the full NP exists.
-        surface = chunk.text.strip(" \\n\\t,;.")
+        surface = chunk.text.strip().strip(",;.").strip()
         if surface and surface not in surfaces:
             surfaces.append(surface)
     return surfaces
