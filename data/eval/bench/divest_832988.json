@@ -1,0 +1,91 @@
+{
+  "cik": "0000832988",
+  "documents_scanned": 1020,
+  "divestiture_leads": [
+    {
+      "divested": "Company’s UK",
+      "kinds": [
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": null,
+      "first_disclosed": "2024-03-21",
+      "mention_count": 6,
+      "mentions": [
+        {
+          "kind": "sale",
+          "divested": "Company’s UK",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "As part of its efforts to focus on growth, the Company substantially completed the divestiture of the Company’s UK prestige watch business during the fourth quarter of Fiscal 2024.",
+          "start_char": 245021,
+          "end_char": 245067,
+          "form": "10-K",
+          "filing_date": "2024-03-21",
+          "accession": "0000832988-24-000083",
+          "filename": "sig-20240203.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/832988/000083298824000083/sig-20240203.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "UK",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "In the fourth quarter of Fiscal 2024, the Company substantially completed the divestiture of its UK prestige watch business to third parties.",
+          "start_char": 178777,
+          "end_char": 178813,
+          "form": "10-K",
+          "filing_date": "2024-03-21",
+          "accession": "0000832988-24-000083",
+          "filename": "sig-20240203.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/832988/000083298824000083/sig-20240203.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Company’s UK",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "As part of its efforts to focus on its strategic business in the UK, the Company completed the divestiture of the Company’s UK prestige watch business during the fourth quarter of Fiscal 2024 and closed 16 stores, primarily at the Ernest Jones banner, in the UK in the first quarter of Fiscal 2025.",
+          "start_char": 109283,
+          "end_char": 109329,
+          "form": "10-Q",
+          "filing_date": "2024-06-13",
+          "accession": "0000832988-24-000135",
+          "filename": "sig-20240504.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/832988/000083298824000135/sig-20240504.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Company’s UK",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "As part of its efforts to focus on its strategic business in the UK, the Company completed the divestiture of the Company’s UK prestige watch business during the fourth quarter of Fiscal 2024 and closed 20 stores to date in Fiscal 2025, primarily at the Ernest Jones banner.",
+          "start_char": 138835,
+          "end_char": 138881,
+          "form": "10-Q",
+          "filing_date": "2024-09-12",
+          "accession": "0000832988-24-000192",
+          "filename": "sig-20240803.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/832988/000083298824000192/sig-20240803.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Company’s UK",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "As part of its efforts to focus on its strategic business in the UK, the Company completed the divestiture of the Company’s UK prestige watch business during the fourth quarter of Fiscal 2024 and closed 21 stores to date in Fiscal 2025, primarily at the Ernest Jones banner.",
+          "start_char": 146618,
+          "end_char": 146664,
+          "form": "10-Q",
+          "filing_date": "2024-12-05",
+          "accession": "0000832988-24-000257",
+          "filename": "sig-20241102.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/832988/000083298824000257/sig-20241102.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    }
+  ],
+  "note": "Pattern-based v0. Leads for review; not proof that a business left the group."
+}

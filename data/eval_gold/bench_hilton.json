@@ -1,0 +1,5315 @@
+{
+  "company": "Hilton Worldwide Holdings Inc.",
+  "ciks": [
+    "0001585689"
+  ],
+  "note": "User-provided benchmark (2026-12-26), compiled from SEC Exhibit 21 copies and public deal lists; not independently re-verified.",
+  "subsidiaries": [
+    {
+      "list": "exhibit21_older_user_copy",
+      "entities": [
+        {
+          "name": "259 Pitt Street Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "90210 Biltmore Management, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "90210 Desert Resorts Management Co., LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "90210 Grand Wailea Management Co., LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "90210 LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "90210 Management Company, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Adana Hilton Enternasyonal Otelcilik Limited Sirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Adda Hotels",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Adda Properties Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Addis Ababa Hilton Pvt Ltd Co",
+          "jurisdiction": "Ethiopia"
+        },
+        {
+          "name": "Admiral I Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Admiral II Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Admiral III Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Admiral Investments Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "African American Investment Corporation (Pty) Ltd",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "African American Properties (Pty) Ltd.",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "African American Properties Hotels (Pty) Ltd.",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "Andiamo’s O’Hare, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Aro Participation Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "ATM Hotels Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Avenue Louise Hotel Partners S.N.C.",
+          "jurisdiction": "Belgium"
+        },
+        {
+          "name": "Bally’s Grand Property Sub I, Inc.",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Belfast Hilton Limited",
+          "jurisdiction": "Northern Ireland, UK"
+        },
+        {
+          "name": "Blue Bonnet Security, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Bondarea Limited",
+          "jurisdiction": "Scotland, UK"
+        },
+        {
+          "name": "Bradley Court Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Brasilton Contagem Hoteis e Turismo SA",
+          "jurisdiction": "Brazil"
+        },
+        {
+          "name": "Brighton at Kingston Plantation, L.L.C.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Buckingham’s Chicago, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "CBYH LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Chancel Service Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Chesterfield Village Hotel, L.L.C.",
+          "jurisdiction": "Missouri"
+        },
+        {
+          "name": "Chicago Hilton LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "CHW Holdings, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Clive Hall Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Club Mack OPCO, L.L.C.",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Comfort Hotels International Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Comfort Hotels Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Comfort Inns BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Comfort Lodge (U.K.) Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Comfort Lodge Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Compris Hotel LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Conrad Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Conrad Hospitality, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Conrad Hotels Worldwide, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Conrad International (Belgium) LLC",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Conrad International (Egypt) Corporation",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Conrad International (Egypt) Resorts Corporation",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Conrad International (Indonesia) Corporation",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Conrad International (Thailand) Limited",
+          "jurisdiction": "Thailand"
+        },
+        {
+          "name": "Conrad International Hotels (HK) Limited",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Conrad International Investment (Jakarta) Corporation",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Conrad International Manage (CIS) LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Conrad International Management Services (Singapore) Pte Ltd",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Conrad Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Coylumbridge Highland Lodges (Management) Limited",
+          "jurisdiction": "Scotland, UK"
+        },
+        {
+          "name": "Craigendarroch Limited",
+          "jurisdiction": "Scotland, UK"
+        },
+        {
+          "name": "Crystal City LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Destination Resort Affiliates",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "Destination Resorts LLC",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "Die Flotte Schiffsgastronomie GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "DJONT Leasing LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Doubletree De Mexico, S.A. De C.V.",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Doubletree DTWC LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Doubletree Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Doubletree Hotel Systems LLC",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "Doubletree Hotels LLC",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "Doubletree International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Doubletree LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Doubletree Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Doubletree Partners",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "DR Spokane City Center LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "DT Management LLC",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DT Ontario Hotel Partners",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "DT Real Estate, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTM Atlanta/Legacy, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTM Cambridge, Inc.",
+          "jurisdiction": "Massachusetts"
+        },
+        {
+          "name": "DTM Coconut Grove, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTM Largo, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTM Maryland, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTM Santa Clara LLC",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTM Walnut Creek, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTR FCH Holdings, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTR Houston, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTR PAH Holding, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTR San Antonio, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTR TM Holdings, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTWC Spokane City Center SPE, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Dunkeld Lodges (Management) Limited",
+          "jurisdiction": "Scotland, UK"
+        },
+        {
+          "name": "Durban Hotel Asset Trust",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "EJP Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Development Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Equity Development LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Memphis Corporation",
+          "jurisdiction": "Tennessee"
+        },
+        {
+          "name": "Embassy Suites (Isla Verde), Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Suites (Puerto Rico), Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Suites Club No. 1, Inc.",
+          "jurisdiction": "Kansas"
+        },
+        {
+          "name": "Embassy Suites Club No. Three, Inc.",
+          "jurisdiction": "Louisiana"
+        },
+        {
+          "name": "Embassy Suites Club No. Two, Inc.",
+          "jurisdiction": "Texas"
+        },
+        {
+          "name": "Embassy Suites Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Suites International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Suites Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Syracuse Development LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "EPAM Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "EPT Atlanta-Perimeter Center Limited Partnership",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "EPT Austin Limited Partnership",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "EPT Kansas City Limited Partnership",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "EPT Meadowlands Limited Partnership",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "EPT Raleigh Limited Partnership",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Exhibition Hall Brighton",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Fess Parker-Red Lion Hotel",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Florida Conrad International Corp.",
+          "jurisdiction": "Florida"
+        },
+        {
+          "name": "Global Resort Partners",
+          "jurisdiction": "Hawaii"
+        },
+        {
+          "name": "Grand Vacations Realty, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Grand Vacations Services LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Grand Vacations Title, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Greatkey Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Grundstucksgesellschaft An Der Frauenkirche Dresden mbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Grundstucksgesellschaft Belvederer Allee Weimar mbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "GSP Investments 1, LLC",
+          "jurisdiction": "Hawaii"
+        },
+        {
+          "name": "H Alliance, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hampton Inns Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hampton Inns International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hampton Inns LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hampton Inns Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hapeville Hotel Limited Partnership",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hapeville Investors, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HCWW Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HFS San Francisco Liquor License, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HGV Depositor LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HHC BC Orlando, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HHC One Park Boulevard, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HHI Worldwide Holdings, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HI (Maldives) Pte Limited",
+          "jurisdiction": "Maldives"
+        },
+        {
+          "name": "HI Hotel Management (Guam), Inc.",
+          "jurisdiction": "Guam"
+        },
+        {
+          "name": "HI Investment (Colombia) EU",
+          "jurisdiction": "Colombia"
+        },
+        {
+          "name": "HI US Finance LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HI US Investments Unlimited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HIC Dormant Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC First Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Gaming California, Inc",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "HIC Group Finance Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HIC Group International Luxembourg Sarl",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "HIC Holdings BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "HIC Holdings Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Hotels U.S.A. Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Racing (Chiswick) Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HIC Racing Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Roissy Netherlands BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "HIC San Pablo Limited, Inc",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "HIC San Pablo, L.P.",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "HIC Second Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Treasury Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HIH Sweden AB",
+          "jurisdiction": "Sweden"
+        },
+        {
+          "name": "Hilstock Hotel Holding Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton (Hellas) Monoprosopi EPE",
+          "jurisdiction": "Greece"
+        },
+        {
+          "name": "Hilton Argentina SRL",
+          "jurisdiction": "Argentina"
+        },
+        {
+          "name": "Hilton Beverage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Canada Co.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Hilton Canada ULC",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Hilton Chicago Beverage I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Chicago Beverage II LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Chicago Beverage III LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Chicago Beverage IV LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton CMBS Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Copenhagen ApS",
+          "jurisdiction": "Denmark"
+        },
+        {
+          "name": "Hilton Corporate Director LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton CP Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton CP Operator LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Cyprus Limited",
+          "jurisdiction": "Cyprus"
+        },
+        {
+          "name": "Hilton do Brasil Ltd",
+          "jurisdiction": "Brazil"
+        },
+        {
+          "name": "Hilton Domestic Property LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Egypt Lil Tigara",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "Hilton El Con Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton El Con Operator LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton El Segundo LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Electronic Distribution Systems, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Energy Investments, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Enternasyonal Otelcilik AS",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Hilton ESJ Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton ESJ Operator LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Finance (UK) Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton Franchise Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Garden Inns Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Garden Inns International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Garden Inns Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Grand Vacations Club, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Grand Vacations Company, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Grand Vacations Financing, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Grand Vacations Japan Godo Kaisha",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Hilton Grand Vacations Management, LLC",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Hilton Grand Vacations Trust 2013-A",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Grand Vacations Trust I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Hawaii Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Hawaiian Village LLC",
+          "jurisdiction": "Hawaii"
+        },
+        {
+          "name": "Hilton HHC Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton HHonors Worldwide, L.L.C.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton HIH Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton Holdings LLC",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Hilton Hospitality LLC",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Hilton Hotel Management (Shanghai) Co Ltd",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Hilton Hotel Management Services Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Hilton Hotel Service Co Limited",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Hilton Hotels (Ireland) Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Hilton Hotels of Australia (Melbourne) Pty Ltd",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Hilton Hotels of Australia Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Hilton Illinois Corp.",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Hilton Illinois Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Inns LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Insurance Corporation",
+          "jurisdiction": "Vermont"
+        },
+        {
+          "name": "Hilton Internacional de Venezuela CA",
+          "jurisdiction": "Venezuela"
+        },
+        {
+          "name": "Hilton International (Bulgaria) EAD",
+          "jurisdiction": "Bulgaria"
+        },
+        {
+          "name": "Hilton International (France) SASU",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Hilton International (Germany) GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Hilton International (Moscow) LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International (Nederland) BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Hilton International (Switzerland) GmbH",
+          "jurisdiction": "Switzerland"
+        },
+        {
+          "name": "Hilton International (Thailand) Company Limited",
+          "jurisdiction": "Thailand"
+        },
+        {
+          "name": "Hilton International Aruba NV (DORMANT)",
+          "jurisdiction": "Aruba"
+        },
+        {
+          "name": "Hilton International Asia Pacific Pte Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Hilton International Australia Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Hilton International Barbados Limited",
+          "jurisdiction": "Barbados"
+        },
+        {
+          "name": "Hilton International Co (Belgium) SPRL/BVBA",
+          "jurisdiction": "Belgium"
+        },
+        {
+          "name": "Hilton International Co Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton International Co.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Ecuador LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Franchise (UK) Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton International Franchise Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Franchisor Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International GAMMA",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Hilton International Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Hotels (U.K.) Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton International Jamaica Limited",
+          "jurisdiction": "Jamaica"
+        },
+        {
+          "name": "Hilton International Manage (Americas) LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Manage (Argentina) SRL",
+          "jurisdiction": "Argentina"
+        },
+        {
+          "name": "Hilton International Manage (CIS) LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Manage (Maldives) Pvt. Ltd",
+          "jurisdiction": "Maldives"
+        },
+        {
+          "name": "Hilton International Manage (Middle East) LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Management (Americas) Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Management (India) Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Management (Middle East) Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Management Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International of Puerto Rico Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International South Africa (PTY) Limited",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "Hilton International Trinidad Limited",
+          "jurisdiction": "Trinidad and Tobago"
+        },
+        {
+          "name": "Hilton International Vermogensverwaltung GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Hilton Israel Ltd",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Hilton Italiana Srl",
+          "jurisdiction": "Italy"
+        },
+        {
+          "name": "Hilton Kingsland 1, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Land Investment 1, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Leisure Breaks Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton Malta Limited",
+          "jurisdiction": "Malta"
+        },
+        {
+          "name": "Hilton Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Mexico Promotora SA de CV (Dormant)",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Hilton Nairobi Limited",
+          "jurisdiction": "Kenya"
+        },
+        {
+          "name": "Hilton New Jersey Service Corp.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton New Orleans, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton of Malaysia LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton of Panama Limited",
+          "jurisdiction": "Panama"
+        },
+        {
+          "name": "Hilton of Singapore LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton of Spain S.L.",
+          "jurisdiction": "Spain"
+        },
+        {
+          "name": "Hilton OPB, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Orlando Partners II, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Orlando Partners III, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton PCB Sarl",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Hilton Recreation LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Reservations Worldwide, L.L.C.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Resorts Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Resorts Marketing Corp.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Resorts Marketing Korea, LLC",
+          "jurisdiction": "Korea, Republic of"
+        },
+        {
+          "name": "Hilton Riverside, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Russia LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton San Diego Corporation",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Hilton Seattle Airport LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Service Center GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Hilton Services Communs GIE",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Hilton Spring Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Suites, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Supply Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Systems Solutions, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Systems, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Tobago Limited",
+          "jurisdiction": "Trinidad and Tobago"
+        },
+        {
+          "name": "Hilton UK Hotels Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton UK Manage Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton UK Pension Trustee Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton Waldorf Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Worldwide Finance Corp.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Worldwide Finance, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Worldwide Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Hilton Worldwide, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton-OCCC Hotel, LLC",
+          "jurisdiction": "Florida"
+        },
+        {
+          "name": "Hilton-OCCC Mezz Lender, LLC",
+          "jurisdiction": "Florida"
+        },
+        {
+          "name": "Hiro Grundstucks GmbH & Co KG",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HIRO Hotel GmbH & Co KG",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HIRO Verwaltungs GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Adda GP Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Aro Manage Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Audubon LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Brazil LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT CA Hilton LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Canada Managed A GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed B GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed Borrower GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed C GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed D GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed E GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed F GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed G GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed H GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed I GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed J GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed K GP Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "HLT Canada Managed LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Conrad Domestic LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Conrad GP LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Conrad International Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Conrad International Management Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Conrad IP LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Conrad IP Sub Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Conrad LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Craigendarroch Suites Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT DC Owner LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Domestic IP LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Domestic IP Sub Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Domestic JV Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Domestic Owner LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Drake LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT English Operator Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT ESP Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT ESP International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT ESP International Franchisor Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT ESP International Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT ESP International Management Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT ESP Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Existing Franchise Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise I Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise II Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise III Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise IV Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz III-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz II-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz I-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz IV-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise Mezz V-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Franchise V Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT German Manage GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT German Services GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT GP LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Hawaii Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT HQ SPE LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT HSM Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT HSS Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT International Conrad Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT International Existing Franchise Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT International IP LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT International IP Sub Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT International Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT International Waldorf=Astoria Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT IP LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Acquisition LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV I Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Mezz I-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Lifestyle Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Lifestyle International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Lifestyle International Franchisor Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Lifestyle International Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Lifestyle International Management Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Lifestyle Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Logan LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT London Manage Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Holdco LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Holding Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed I Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed I-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed I-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed II Holding Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed II-A Borrower Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed II-A Holding Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed III-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed IV Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed IV-A Borrower Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed IV-A Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed IX Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed IX-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-A Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-B Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-C Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-D Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-E Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-F Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-G Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-H Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-I Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz III-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-J Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz II-K Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz I-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IV-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IV-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz IX-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz IX-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz V-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz V-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz V-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz V-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz V-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz V-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz V-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz V-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz V-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz VI-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VIII-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VII-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz V-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz V-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed Mezz X-A LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz X-B LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz X-C LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz X-D LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz X-E LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz X-F LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz X-G LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz X-H LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz X-I LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XI-A GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-B GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-C GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-D GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-E GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-F GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-G GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-H GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-I GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XII-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XII-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XI-J GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-K GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz X-J LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz X-K LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed V Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed V-A Borrower Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed V-A Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Managed VI Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed VI-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed VI-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed VII Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed VII-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed VII-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed VIII-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed X-A Borrower LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed XI-A Borrower GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed XII-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed XII-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Holdco LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Manage-Franchise Mezz I-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Memphis Data LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Memphis LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Mexico LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Milton Keynes Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT NY Hilton LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT NY Waldorf LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT O’Hare LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operate DTWC LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating II-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating II-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating III-A Borrower Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating III-A Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating IV-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating IV-A GP LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating IV-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz III-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz III-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz II-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz II-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz I-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz IV-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz V-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz VII-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating Mezz V-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating V-A Borrower Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating V-A Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Operating VII-A Borrower GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Owned II Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned II-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned IV-A Borrower Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned IV-A Holding Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned IX Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned IX-A Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IV-A Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-B Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-C Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-D Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-E Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-F Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-G Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-H Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-I Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-J Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IV-K Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz IX-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz IX-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz VI-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VI-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz V-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz V-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz XI-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned Mezz X-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned V Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned V-A Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned VI Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned VI-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned VII Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned VII-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned VIII Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned X Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned X-A Borrower Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned X-A Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned XI Holding Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Owned XI-A Borrower Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Palmer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Property Acquisition LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Resorts GP LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT San Jose LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Secretary Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Singapore Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Stakis IP Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Stakis Operator Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Stakis SPE Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Timeshare Borrower I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Borrower II LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz II-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Timeshare Mezz I-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Treasury Mezz I-A Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-B Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-C Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-D Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-E Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-F Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-G Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-H Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-I Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-J Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Treasury Mezz I-K Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "HLT Waldorf=Astoria International Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Waldorf=Astoria International Management Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Homewood Suites Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Homewood Suites International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Homewood Suites Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hotel Clubs of Corporate Woods, Inc.",
+          "jurisdiction": "Kansas"
+        },
+        {
+          "name": "Hotel Corporation of Europe",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "Hotel Hilton Plaza AB",
+          "jurisdiction": "Sweden"
+        },
+        {
+          "name": "Hotel Maatschappij Rotterdam BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Hotel Maatschappij Schiphol BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Hotel Management (Middle East) LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hotel Management of Minneapolis Inc.",
+          "jurisdiction": "Minnesota"
+        },
+        {
+          "name": "Hotelbetriebsgesellschaft Hochstrasse GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Hotels Statler Company, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HPP Hotels USA, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HPP International Corporation",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "HRC Islander LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HTGV, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hyden Holdings Limited",
+          "jurisdiction": "Gibraltar"
+        },
+        {
+          "name": "Inhil Co., Inc.",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "Innvision, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "International Brand Hospitality GmbH",
+          "jurisdiction": "Austria"
+        },
+        {
+          "name": "International Hotels (Kenya) Limited",
+          "jurisdiction": "Kenya"
+        },
+        {
+          "name": "International Rivercenter Lessee, L.L.C.",
+          "jurisdiction": "Louisiana"
+        },
+        {
+          "name": "International Rivercenter, L.L.C.",
+          "jurisdiction": "Louisiana"
+        },
+        {
+          "name": "Intersection Hotels Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Istanbul Park Hilton Enternasyonal Otelcilik Limited Sirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Izmir Hilton Enternasyonal Otelcilik AS",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Kayseri Hilton Enternasyonal Otelcilik AS",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Kenner Hotel Limited Partnership",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "King Street Station Hotel Associates, L.P.",
+          "jurisdiction": "Virginia"
+        },
+        {
+          "name": "Kitty O’Shea’s Chicago, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Konya Hilton Enternasyonal Otelcilik AS",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Livingwell Australia Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "LivingWell Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Lockwood Palmer House, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Madagascar Hilton SARL",
+          "jurisdiction": "Madagascar"
+        },
+        {
+          "name": "Maple Hotels Management Company Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Margate Towers at Kingston Plantation, L.L.C.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Marquette Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Marquette MPT, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Mayaguez Hilton Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "MC Treasury Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "McLean Hilton LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Meritex, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Mersin Hilton Enternasyonal Otelcilik AS",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Metropole Hotels Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "MHV Joint Venture",
+          "jurisdiction": "Texas"
+        },
+        {
+          "name": "Miami Airport LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Middle East Hotels LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Milbuck Holdings, Inc",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "New Orleans Rivercenter",
+          "jurisdiction": "Louisiana"
+        },
+        {
+          "name": "Nippon Hilton Co Ltd",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "NORC Riparian Property, Inc.",
+          "jurisdiction": "Louisiana"
+        },
+        {
+          "name": "Oakbrook Hilton Suites and Garden Inn LLC",
+          "jurisdiction": "Illinois"
+        },
+        {
+          "name": "Odawara Hilton Co., Ltd",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Operadora de Hoteles Loreto, S. de R.L. de C.V",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Osaka Hilton Co Ltd",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "P.T. Jakarta International Artha",
+          "jurisdiction": "Indonesia"
+        },
+        {
+          "name": "Peacock Alley Service Company, LLC",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "Pembroke Hotel Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Phoenix SP Hilton LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Potter’s Bar Palmer House, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Hotel Services, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Hotels Florida LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Hotels LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Hotels Minneapolis, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Hotels Parent LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Operating LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus/FCH Condominium Company, L.L.C.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus/FCH Development Company, L.L.C.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus/FelCor Hotels, L.L.C.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus/FelCor Lombard Venture",
+          "jurisdiction": "Illinois"
+        },
+        {
+          "name": "Promus/FelCor Manager, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus/FelCor Parsippany Venture",
+          "jurisdiction": "New Jersey"
+        },
+        {
+          "name": "Promus/FelCor San Antonio Venture",
+          "jurisdiction": "Texas"
+        },
+        {
+          "name": "Promus/Kingston Development Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "PT Hilton International Manage Indonesia",
+          "jurisdiction": "Indonesia"
+        },
+        {
+          "name": "PT. Conrad Management Indonesia",
+          "jurisdiction": "Indonesia"
+        },
+        {
+          "name": "Puckrup Hall Hotel Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "S.F. Hilton LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "SALC, Inc.",
+          "jurisdiction": "Texas"
+        },
+        {
+          "name": "Samantha Hotel LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Servicios y Recursos Administrativos Hoteleros S. de R.L. de C.V.",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Short Hills Hilton LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "SL Secundus GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "SL Secundus GmbH & Co. Objekt Nürnberg KG",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Societe d’Exploitation Hoteliere d’Orly EURL",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Societe d’Exploitation Hoteliere du XVeme EURL",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Societe d’Exploitation Hoteliere La Defense SAS",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Societe Tunis Hilton SARL",
+          "jurisdiction": "Tunisia"
+        },
+        {
+          "name": "Splendid Property Company Limited",
+          "jurisdiction": "Scotland, UK"
+        },
+        {
+          "name": "St Helens Hotels Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Stakis Central Services Limited",
+          "jurisdiction": "Scotland, UK"
+        },
+        {
+          "name": "Stakis Finance Limited",
+          "jurisdiction": "Scotland, UK"
+        },
+        {
+          "name": "Stakis Limited",
+          "jurisdiction": "Scotland, UK"
+        },
+        {
+          "name": "Suite Life, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Sunrise Resources (Australia) Pty Ltd",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Tandem Limited",
+          "jurisdiction": "Isle of Man"
+        },
+        {
+          "name": "Tel Aviv Hilton Limited",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Tex Holdings, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "The Lodore Hotel Limited",
+          "jurisdiction": "England, UK"
+        },
+        {
+          "name": "Village Motor Inn",
+          "jurisdiction": "Montana"
+        },
+        {
+          "name": "Vista International DE LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Vista Real Estate Management Company",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "WA Collection International, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Waldorf Astoria Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Waldorf=Astoria Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Washington Hilton, L.L.C.",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "World Hotels, B.V.",
+          "jurisdiction": "Netherlands"
+        }
+      ]
+    },
+    {
+      "list": "exhibit21_newer_user_copy",
+      "entities": [
+        {
+          "name": "259 Pitt Street Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "3750 Residential Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "3750 Residential Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "90210 Grand Wailea Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "90210 LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "90210 Management Company, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Adana Hilton Enternasyonal Otelcilik Limited Sirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Adda Hotels",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Addis Ababa Hilton Private Limited Company",
+          "jurisdiction": "Ethiopia"
+        },
+        {
+          "name": "Admiral I Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Admiral II Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Admiral III Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Admiral Investments Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Ankara Enternasyonal Otelcilik Anonim Sirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "ATM Hotels Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Bally's Grand Property Sub I, LLC",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Blue Bonnet Security Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Blue Bonnet Security, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Canopy Akasaka Godo Kaisha",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Canopy Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Canopy Hotel Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Comfort Hotels Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Comfort Inns BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Conrad Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Conrad International (Egypt) LLC",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Conrad International (Egypt) LLC - Egypt Branch",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "Conrad International (Egypt) Resorts Corporation",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Conrad International (Thailand) Limited",
+          "jurisdiction": "Thailand"
+        },
+        {
+          "name": "Conrad International Hotels (HK) Limited",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Conrad International Management Services (Singapore) Pte Ltd",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Conrad Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Conrad Nagoya Godo Kaisha",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Conrad Osaka Godo Kaisha",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Curio Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Curio Las Vegas Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Curio Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Custom House Hotel, L.P.",
+          "jurisdiction": "Missouri"
+        },
+        {
+          "name": "Destination Resorts LLC",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "Doubletree De Mexico, S.A. De C.V.",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Doubletree Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Doubletree Hotels LLC",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "Doubletree International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Doubletree LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Doubletree Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "DT Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "DT Management LLC",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DT Real Estate, LLC",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTR Boston Heights, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "DTR Houston, Inc.",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "Embassy Development LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Suites Club No. Two, Inc.",
+          "jurisdiction": "Texas"
+        },
+        {
+          "name": "Embassy Suites Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Embassy Suites Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Florida Conrad International Corp.",
+          "jurisdiction": "Florida"
+        },
+        {
+          "name": "GIC 11 E. Walton LLC",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "Grand Hotel Imperial dd",
+          "jurisdiction": "Croatia"
+        },
+        {
+          "name": "Grundstucksgesellschaft Belvederer Allee Weimar mbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "GW Hotel Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "GW Manager LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "H Alliance, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hampton Inns Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hampton Inns Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hapeville Investors, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HBM Global Risk Corporation",
+          "jurisdiction": "Arizona"
+        },
+        {
+          "name": "HI Investment (Colombia) EU",
+          "jurisdiction": "Colombia"
+        },
+        {
+          "name": "HI US Finance LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC First LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Gaming California, Inc",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "HIC Group International Luxembourg S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "HIC Holdings BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "HIC Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Hotels U.S.A. LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Racing (Chiswick) Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HIC Racing Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Roissy Netherlands BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "HIC San Pablo Limited, Inc",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "HIC San Pablo, L.P.",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "HIC Second LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HIC Treasury Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilmex Holdings, S. de R.L. de C.V. (in liquidation)",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Hilton (Hellas) Monoprosopi EPE",
+          "jurisdiction": "Greece"
+        },
+        {
+          "name": "Hilton 11 E. Walton Mezz LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Argentina SRL",
+          "jurisdiction": "Argentina"
+        },
+        {
+          "name": "Hilton Brazil Operacoes E Participacoes Ltda.",
+          "jurisdiction": "Brazil"
+        },
+        {
+          "name": "Hilton BVP Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Canada Co.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Hilton Corporate Director LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Cyprus Limited",
+          "jurisdiction": "Cyprus"
+        },
+        {
+          "name": "Hilton Domestic Operating Company Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Egypt Trading Company (a/k/a Hilton Lil Tigara)",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "Hilton Employer Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Enternasyonal Otelcilik Anonim Sirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Hilton Enternasyonal Otelcilik AS - Ankara branch",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Hilton Enterprise Management & Consulting (Nanjing) Co., Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Hilton Enterprise Management (Shanghai) Co. Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Hilton Enterprise Management (Shanghai) Co. Ltd. - Beijing Branch",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Hilton Enterprise Management (Shanghai) Co. Ltd. - Shenzhen Branch",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Hilton Finance (UK) Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Finance Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Franchise Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Garden Inns Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Garden Inns Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Global Foundation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton GW 11 E. Walton LLC",
+          "jurisdiction": "Delaware es"
+        },
+        {
+          "name": "Hilton HHC Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton HIH Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Holdings LLC",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Hilton Honors Worldwide LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Hospitality LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Hotel Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Hotel Management (Shanghai) Co Ltd",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Hilton Hotel Management (Shanghai) Co Ltd - Beijing branch",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Hilton Hotel Management Services Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Hilton Hotel Service Co Limited",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Hilton Hotels (Ireland) Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Hilton Hotels Management India Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Hilton Hotels of Australia (Melbourne) Pty Ltd",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Hilton Hotels of Australia Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Hilton Illinois Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Illinois LLC",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Hilton Internacional de Venezuela CA",
+          "jurisdiction": "Venezuela"
+        },
+        {
+          "name": "Hilton International (France) SAS",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Hilton International (Gaborone) (Proprietary) Limited",
+          "jurisdiction": "Botswana"
+        },
+        {
+          "name": "Hilton International (Germany) GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Hilton International (Moscow) LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International (Switzerland) GmbH",
+          "jurisdiction": "Switzerland"
+        },
+        {
+          "name": "Hilton International (Thailand) Limited",
+          "jurisdiction": "Thailand"
+        },
+        {
+          "name": "Hilton International Asia Pacific Pte Ltd",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Hilton International Australia Holding Pty Ltd",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Hilton International Australia Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Hilton International Barbados Limited",
+          "jurisdiction": "Barbados"
+        },
+        {
+          "name": "Hilton International Boulogne",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Hilton International Canada CRA ULC",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Hilton International Co - Sucursal em Portugal",
+          "jurisdiction": "Portugal"
+        },
+        {
+          "name": "Hilton International Co - Sudan",
+          "jurisdiction": "Sudan"
+        },
+        {
+          "name": "Hilton International Co (Belgium) BV",
+          "jurisdiction": "Belgium"
+        },
+        {
+          "name": "Hilton International Entities Holding Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton International Franchisor LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International GAMMA",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Hilton International Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Holding USA Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Hotels (UK) Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton International IP Holding 2 Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton International IP Holding Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton International Jamaica Limited",
+          "jurisdiction": "Jamaica"
+        },
+        {
+          "name": "Hilton International Laos Sole Co., Ltd.",
+          "jurisdiction": "Lao People's Democratic Republic"
+        },
+        {
+          "name": "Hilton International LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International LLC - DIFC Branch",
+          "jurisdiction": "United Arab Emirates"
+        },
+        {
+          "name": "Hilton International LLC - Egypt",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "Hilton International LLC (Foreign Branch) (RAK)",
+          "jurisdiction": "United Arab Emirates"
+        },
+        {
+          "name": "Hilton International Manage (Maldives) Pvt. Ltd",
+          "jurisdiction": "Maldives"
+        },
+        {
+          "name": "Hilton International Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Manage LLC - Canada",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Hilton International Manage LLC - Egypt",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "Hilton International Manage LLC Branche (Tunisia)",
+          "jurisdiction": "Tunisia"
+        },
+        {
+          "name": "Hilton International Management (Middle East) Corporation - Ukraine Representative Office",
+          "jurisdiction": "Ukraine"
+        },
+        {
+          "name": "Hilton International Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton International Management LLC (Sri Lanka)",
+          "jurisdiction": "Sri Lanka"
+        },
+        {
+          "name": "Hilton International Master Holding Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton International Nederland B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Hilton International New Zealand Limited",
+          "jurisdiction": "New Zealand"
+        },
+        {
+          "name": "Hilton International South Africa (PTY) Limited",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "Hilton International Trinidad Limited",
+          "jurisdiction": "Trinidad and Tobago"
+        },
+        {
+          "name": "Hilton International Trocadero",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Hilton International Vermogensverwaltung GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Hilton International Wien GmbH",
+          "jurisdiction": "Austria"
+        },
+        {
+          "name": "Hilton Israel Ltd",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Hilton Italiana Srl",
+          "jurisdiction": "Italy"
+        },
+        {
+          "name": "Hilton Malta Limited",
+          "jurisdiction": "Malta"
+        },
+        {
+          "name": "Hilton Management Liquor LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Munich Airport Hotel Manage GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Hilton Nairobi Limited",
+          "jurisdiction": "Kenya"
+        },
+        {
+          "name": "Hilton NUS HSS, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton of Panama, Ltd.",
+          "jurisdiction": "Panama"
+        },
+        {
+          "name": "Hilton of Spain S.L.",
+          "jurisdiction": "Spain"
+        },
+        {
+          "name": "Hilton PCB S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Hilton Reservations Worldwide, L.L.C.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Russia LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Russia LLC - Russian branch",
+          "jurisdiction": "Russian Federation"
+        },
+        {
+          "name": "Hilton Service Center GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Hilton Signia BT SPE LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Supply Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Systems Solutions, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Telemarketing LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Travel Services LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton UK Corporate Director Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton UK Foundation",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton UK Hotels Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton UK Madison Square Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton UK Manage Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton UK Manage Limited - Saudi Arabia",
+          "jurisdiction": "Saudi Arabia"
+        },
+        {
+          "name": "Hilton UK Manage Limited – Swedish Filial",
+          "jurisdiction": "Sweden"
+        },
+        {
+          "name": "Hilton UK Manage Limited-Sucursal em Portugal",
+          "jurisdiction": "Portugal"
+        },
+        {
+          "name": "Hilton UK Pension Trustee Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton US Madison Square LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Worldwide Domestic FS Treasury LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Worldwide Finance Corp.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Worldwide Franchising LP",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Worldwide FS Treasury Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Worldwide Holding 1 Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Worldwide Holding 2 Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Worldwide Holding LLP",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Worldwide Holdings Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Worldwide International do Brasil Ltda.",
+          "jurisdiction": "Brazil"
+        },
+        {
+          "name": "Hilton Worldwide International Holding 1 LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Worldwide International Japan Godo-Kaisha",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Hilton Worldwide International Luxembourg Holding S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Hilton Worldwide International Myanmar Company Limited",
+          "jurisdiction": "Myanmar"
+        },
+        {
+          "name": "Hilton Worldwide International Puerto Rico LLC",
+          "jurisdiction": "Puerto Rico"
+        },
+        {
+          "name": "Hilton Worldwide Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Worldwide Limited Hong Kong Branch",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited - Malaysia Branch",
+          "jurisdiction": "Malaysia"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited - Sucursal em Portugal",
+          "jurisdiction": "Portugal"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited (Ukraine)",
+          "jurisdiction": "Ukraine"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited Branch - Georgia",
+          "jurisdiction": "Georgia"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited Branch in Kosovo",
+          "jurisdiction": "Kosovo"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited -Colombia Branch",
+          "jurisdiction": "Colombia"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited Korea Branch",
+          "jurisdiction": "Republic of Korea"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited -Seychelles",
+          "jurisdiction": "Seychelles"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Limited spółka z ograniczona odpowiedzialnością Oddział w Polsce",
+          "jurisdiction": "Poland"
+        },
+        {
+          "name": "Hilton Worldwide Manage Branchco Ltd - Sucursal Uruguay",
+          "jurisdiction": "Uruguay"
+        },
+        {
+          "name": "Hilton Worldwide Manage Ghana Limited",
+          "jurisdiction": "Ghana"
+        },
+        {
+          "name": "Hilton Worldwide Manage Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Worldwide Parent LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hilton Worldwide Services Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Hilton Worldwide Services Limited - Dubai Branch",
+          "jurisdiction": "United Arab Emirates"
+        },
+        {
+          "name": "Hiro Grundstucks GmbH & Co KG",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HIRO Hotel GmbH & Co KG",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HIRO Verwaltungs GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Amity LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Aro Manage Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Audubon LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Brazil LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Conrad Domestic Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Conrad Domestic LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Drake Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Drake LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT English Operator Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT ESP International Franchise LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Existing Franchise Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT German Manage GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT German Services GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT HSM Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT HSS Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT International Existing Franchise Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT International Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT JV Acquisition LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT London Manage Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Managed Mezz VI-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-G LLC",
+          "jurisdiction": "Delaware s"
+        },
+        {
+          "name": "HLT Managed Mezz VI-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz VI-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed Mezz XI-A GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-B GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-C GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-D GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-E GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-F GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-G GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-H GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-I GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-J GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed Mezz XI-K GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed VI Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed VI-A Borrower LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed VI-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Managed XI-A Borrower GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Managed XII-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Mexico LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Operating Mezz VII-A Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-B Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-C Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-D Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-E Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-F Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-G Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-H Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-I Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-J Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating Mezz VII-K Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Operating VII-A Borrower GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "HLT Owned Mezz VII-A LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-B LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-C LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-D LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-E LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-F LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-G LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-H LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-J LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned Mezz VII-K LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned VI-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned VII Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Owned VII-A Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Palmer Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Palmer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Plastics Purchaser LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Prism LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HLT Secretary Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Stakis IP Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Stakis Operator Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "HLT Waldorf=Astoria International Manage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Home2 Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Home2 Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Homewood Suites Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Homewood Suites Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hotel Clubs of Corporate Woods, Inc.",
+          "jurisdiction": "Kansas"
+        },
+        {
+          "name": "Hotel Corporation of Europe (Milan Branch)",
+          "jurisdiction": "Italy"
+        },
+        {
+          "name": "Hotel Corporation of Europe LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hotel Maatschappij Schiphol BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Hotelbetriebsgesellschaft Hochstrasse GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Hotels Statler Company, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hotels Statler Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HPP Hotels USA LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "HPP International LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Inhil Co., Inc.",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "International Brand Hospitality Austria GmbH",
+          "jurisdiction": "Austria"
+        },
+        {
+          "name": "International Brand Hospitality GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "International Company for Touristic Investments, S.A.E.",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "International Hotels (Kenya) Limited",
+          "jurisdiction": "Kenya"
+        },
+        {
+          "name": "International Rivercenter Lessee, L.L.C.",
+          "jurisdiction": "Louisiana"
+        },
+        {
+          "name": "Istanbul Maçka Hilton Enternasyonal Otelcilik Limited Şirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Izmir Enternasyonal Otelcilik Anonim Sirketi (shares sold TBC)",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Izmir Hilton Enternasyonal Otelcilik AS",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Livingwell Australia Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "LXR Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "LXR Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Madagascar Hilton SARL",
+          "jurisdiction": "Madagascar"
+        },
+        {
+          "name": "Maple Hotels Management Company Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Mayaguez Hilton Corporation - Puerto Rico branch",
+          "jurisdiction": "Puerto Rico"
+        },
+        {
+          "name": "Mayaguez Hilton LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "MC Treasury Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Mersin Hilton Enternasyonal Otelcilik AS",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Morning Light Co Ltd",
+          "jurisdiction": "Mauritius"
+        },
+        {
+          "name": "Motto Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Motto Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "München Park Hilton Zweigniederlassung der Hilton International LLC",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Nagoya Hilton Co Ltd",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Nippon Hilton Co Ltd",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "On Command Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Operadora de Hoteles Loreto, S. de R.L. de C.V",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Osaka Hilton Co Ltd",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "P55 Beverage LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Hotel Services, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Hotels Florida LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Hotels LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Promus Hotels Parent LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "PT Conrad Management Indonesia",
+          "jurisdiction": "Indonesia"
+        },
+        {
+          "name": "PT Hilton International Manage Indonesia",
+          "jurisdiction": "Indonesia"
+        },
+        {
+          "name": "Puckrup Hall Hotel Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "SALC II LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "SALC III LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "SALC, Inc.",
+          "jurisdiction": "Texas"
+        },
+        {
+          "name": "Servicios y Recursos Administrativos Hoteleros S. de R.L. de C.V.",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Signia Hotel Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Signia Hotel Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Societe de Developpement Hotel Pointe des Blagueurs B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Societe d'Exploitation Hoteliere d'Orly SARL",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Societe d'exploitation Hoteliere La defense SAS",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Societe Tunis Hilton SARL",
+          "jurisdiction": "Tunisia"
+        },
+        {
+          "name": "Splendid Property Company Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Sunrise Resources (Australia) Pty Ltd",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Tapestry Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Tapestry Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Tel-Aviv Hilton Limited",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Tempo Hotel Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Tempo Hotel Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Tokyo Bay Hilton Co. Ltd",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Tru Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Tru Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "UK Leasing Leicester Ltd",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Vista Real Estate Management Company",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "Waldorf=Astoria Employer LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Waldorf=Astoria Management LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "World Hotels, B.V.",
+          "jurisdiction": "Netherlands"
+        }
+      ]
+    }
+  ]
+}

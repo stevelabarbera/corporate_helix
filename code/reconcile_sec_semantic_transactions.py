@@ -28,6 +28,13 @@ from pathlib import Path
 
 DATE_TOLERANCE_DAYS = 7
 MONTH_TOLERANCE_DAYS = 45
+# Signing and closing of one deal are often weeks apart and each restated
+# with "acquired" ('Merger Agreement, dated August 23, 2017 ... acquired').
+SIGN_CLOSE_DAYS = 120
+_COMMON_NAME_WORDS = {"restaurants", "restaurant", "group", "holdings", "holding", "international", "global",
+                      "systems", "solutions", "software", "technologies", "technology", "services", "company",
+                      "the", "and", "of", "capital", "partners", "brands", "networks", "financial", "american",
+                      "national", "united", "data", "digital", "health", "energy", "media", "north", "new"}
 SUFFIXES = {
     "bv", "nv", "inc", "llc", "ltd", "limited", "gmbh", "ag", "sa", "plc",
     "corp", "corporation", "co", "lp", "srl", "ab", "oy", "as", "sas", "pty",
@@ -148,6 +155,33 @@ def reconcile(report: dict) -> dict:
             continue
         kept.append(g)
     groups = kept
+    # Same-name groups within SIGN_CLOSE_DAYS: one deal (signing vs closing).
+    # The larger group's date stands; the other is kept as a flagged conflict.
+    kept = []
+    for g in groups:
+        host = next((k for k in kept if g["day"] is not None and k["day"] is not None
+                     and (g["tokens"] <= k["tokens"] or k["tokens"] <= g["tokens"])
+                     and abs((g["day"] - k["day"]).days) <= SIGN_CLOSE_DAYS), None)
+        if host is not None:
+            host["members"].extend(g["members"])
+            host["tokens"] |= g["tokens"]
+            host.setdefault("folded_dates", []).extend(c["reported_date"] for c in g["members"])
+            continue
+        kept.append(g)
+    groups = kept
+    # Same exact day and a shared distinctive word: one deal under two names
+    # ('Habit Burger Grill' / 'The Habit Restaurants, Inc.' on March 18, 2020).
+    kept = []
+    for g in groups:
+        host = next((k for k in kept if g["day"] is not None and k["day"] is not None
+                     and g["day"].precision == k["day"].precision == "day" and g["day"].date == k["day"].date
+                     and (g["tokens"] & k["tokens"]) - _COMMON_NAME_WORDS), None)
+        if host is not None:
+            host["members"].extend(g["members"])
+            host["tokens"] |= g["tokens"]
+            continue
+        kept.append(g)
+    groups = kept
     unresolved = []
     for c in fragments:
         day = parse_date(c["reported_date"])
@@ -169,6 +203,12 @@ def reconcile(report: dict) -> dict:
         when = said.date if said else datetime.strptime(c["source"]["filing_date"], "%Y-%m-%d").date()
         match = [g for g in groups if (toks <= g["tokens"] or g["tokens"] <= toks)
                  and g["day"] is not None and -31 <= (g["day"].date - when).days <= 366]
+        if not match and not said:
+            # Undated restatement after closing ('Signet entered into a definitive
+            # agreement to acquire Zale' in a 2016 10-K): the one same-name deal
+            # completed before this filing.
+            match = [g for g in groups if (toks <= g["tokens"] or g["tokens"] <= toks)
+                     and g["day"] is not None and g["day"].date <= when]
         if len(match) == 1:
             match[0].setdefault("announcements", []).append(c)
             continue
@@ -184,7 +224,10 @@ def reconcile(report: dict) -> dict:
         ms = [mention(c) for c in g["members"]]
         ann = [mention(c) for c in g.get("announcements", [])]
         completed = g["day"] is not None
-        names = sorted({m["target_as_written"] for m in ms + ann}, key=lambda n: (-len(n), n))
+        # Display name: the longest clean name (a clause like "Company acquired all of ... X" never wins).
+        counts = collections.Counter(m["target_as_written"] for m in ms + ann)
+        clause = lambda n: len(re.findall(r"\b[a-z]{2,}\b", n)) >= 3
+        names = sorted(counts, key=lambda n: (clause(n), -len(n), n))
         dates = sorted({m["reported_date"] for m in ms if m["reported_date"]}, key=lambda d: parse_date(d))
         dated = [parse_date(d) for d in dates]
         # A month-only date that agrees with a precise one is not a conflict.
@@ -201,6 +244,7 @@ def reconcile(report: dict) -> dict:
             conflicts.append({"field": "reported_date",
                               "values": sorted(set(main[:1] + g["folded_dates"]), key=lambda d: parse_date(d))})
             dated = [parse_date(d) for d in main] or dated
+        conflicts = [c for i, c in enumerate(conflicts) if c not in conflicts[:i]]
         if len(stakes) > 1:
             conflicts.append({"field": "ownership_percentage", "values": stakes})
         # The date most mentions agree on (precise dates first); earliest breaks ties.

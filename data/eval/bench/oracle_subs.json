@@ -1,0 +1,53 @@
+{
+  "company": "Oracle Corporation",
+  "ex21_filings_archived": 21,
+  "ex21_filings_parsed": 21,
+  "ex21_years": [
+    "2001",
+    "2002",
+    "2003",
+    "2005",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "not_archived": [],
+  "lists": [
+    {
+      "list": "exhibit21_user_copy",
+      "gold": 426,
+      "matched_filing": {
+        "filing_date": "2010-07-01",
+        "form": "10-K",
+        "accession": "0001193125-10-151896",
+        "filename": "dex2101.htm",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312510151896/dex2101.htm"
+      },
+      "parsed_rows": 426,
+      "found": 425,
+      "recall": 0.9977,
+      "precision": 0.9977,
+      "union_found": 425,
+      "missing": [
+        "nGate Software Worldwide LLC"
+      ],
+      "extra_in_filing": [
+        "GoldenGate Software Worldwide LLC"
+      ]
+    }
+  ]
+}

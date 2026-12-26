@@ -44,7 +44,7 @@ from sec_company_lookup import SecCompanyIndex  # noqa: E402
 TIER1 = {
     "8-K", "8-K/A", "8-K12B", "10-K", "10-K/A", "10-K405", "10-KT", "10-Q", "10-Q/A",
     "20-F", "20-F/A", "40-F", "40-F/A", "6-K", "6-K/A", "F-7", "F-7 POS", "F-10", "F-10/A",
-    "S-4", "S-4/A", "F-4", "F-4/A", "425", "DEFM14A", "PREM14A", "DEFA14A", "DEFM14C",
+    "S-4", "S-4/A", "F-4", "F-4/A", "S-1", "S-1/A", "F-1", "F-1/A", "10-12B", "10-12B/A", "10-12G", "425", "DEFM14A", "PREM14A", "DEFA14A", "DEFM14C",
     "SC TO-T", "SC TO-T/A", "SC 14D9", "SC 14D9/A", "SC TO-C",
 }
 TIER3 = {
@@ -173,6 +173,53 @@ def split_self_references(transactions: list, issuer_names: list) -> tuple[list,
     return keep, selfs
 
 
+def _doc_text_reader(db_path: str, cik: str):
+    """candidate -> archived document text (html stripped), cached per document."""
+    import sqlite3
+    from providers.edgar_resolver import _decode_filing_bytes, strip_html
+    paths = {(acc, fn): p for acc, fn, p in sqlite3.connect(db_path).execute(
+        "select accession, filename, stored_path from corpus_documents where cik=? and stored_path is not null", (cik,))}
+    cache: dict = {}
+
+    def read(c):
+        key = ((c.get("source") or {}).get("accession"), (c.get("source") or {}).get("filename"))
+        if key not in cache:
+            p = paths.get(key)
+            try:
+                raw = Path(p).read_bytes() if p else b""
+                txt = _decode_filing_bytes(raw)
+                cache[key] = strip_html(txt) if key[1] and key[1].lower().endswith((".htm", ".html")) else txt
+            except OSError:
+                cache[key] = None
+        return cache[key]
+    return read
+
+
+def inherited_lineage(candidates: list) -> list:
+    """Deals of companies the registrant later absorbed (their own filings or
+    statements re-filed by the registrant). Lineage leads for review, never the
+    registrant's own transactions."""
+    from reconcile_sec_semantic_transactions import name_tokens
+    groups: dict = {}
+    for c in candidates:
+        if not set(c.get("review_filters", [])) & {"tender_subject", "acquiree_financials"}:
+            continue
+        if c.get("original_signal_tier") != "STRONG" or not name_tokens(c.get("primary_target")):
+            continue
+        key = frozenset(name_tokens(c["primary_target"]))
+        g = next((v for k, v in groups.items() if k <= key or key <= k), None)
+        if g is None:
+            g = groups[key] = {"target": c["primary_target"], "via": c.get("inherited_via"), "dates": set(), "mentions": 0,
+                               "evidence": c["evidence"][:400], "source": c.get("source")}
+        if len(c["primary_target"]) > len(g["target"]):
+            g["target"] = c["primary_target"]
+        g["via"] = g["via"] or c.get("inherited_via")
+        if c.get("reported_date"):
+            g["dates"].add(c["reported_date"])
+        g["mentions"] += 1
+    return [dict(v, dates=sorted(v["dates"])) for v in groups.values()]
+
+
 # --------------------------------------------------------------------- driver
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -212,13 +259,44 @@ def main():
         log(f"fetching documents (budget {a.fetch_minutes:g} min, high-yield forms first)")
         stats["fetch"] = fetch_prioritized(a.db, cik, a.user_agent, a.archive_dir, a.fetch_minutes, a.delay)
         log(f"fetch: {stats['fetch']}")
+    else:
+        # Not fetching this run: still report what was never downloaded, so a
+        # report is never labelled complete while filings are missing.
+        from sec_corpus_issuer import fetch_resolved, inventory
+        rows = inventory(a.db, cik)
+        pend = [r for r in rows if not fetch_resolved(r)]
+        stats["fetch"] = {"filings": len(rows), "fetched_this_run": 0, "pending_filings": len(pend),
+                          **{f"tier{t}_pending": sum(1 for r in pend if form_tier(r["form"]) == t) for t in (1, 2, 3)}}
     log(f"analyzing documents (budget {a.analyze_minutes:g} min for new documents)")
     corpus = analyze_corpus(a.db, cik, a.model, max_seconds=a.analyze_minutes * 60)
     log(f"analysis: {corpus['summary']}")
+    issuer_names = [issuer["sec_name"], *issuer["other_edgar_names"],
+                    *stats.get("inventory", {}).get("former_names", []), *issuer.get("tickers", [])]
+    # Exhibit 21 subsidiaries: the registrant's own group, used to tell a
+    # subsidiary buyer ('Sterling Jewelers Inc. acquired ...') from an
+    # outside one ('Anglo American plc agreed to acquire ...').
+    from sec_exhibit21 import extract as extract_ex21
+    ex21 = extract_ex21(a.db, [cik])
+    group_names = sorted({e["name"] for f in ex21["exhibit21_filings"] for e in f["entities"]})
+    from ma_candidate_filters import apply_filters
+    stats["review_filters"] = apply_filters(corpus["candidates"], issuer_names + group_names,
+                                            doc_text=_doc_text_reader(a.db, cik), issuer_names=issuer_names)
+    log(f"review filters: {stats['review_filters']}")
+    lineage = inherited_lineage(corpus["candidates"])
+    from sec_divestiture_leads import scan_issuer as scan_divestitures
+    divest = scan_divestitures(a.db, cik, _doc_text_reader(a.db, cik))
+    log(f"divestiture leads: {len(divest['divestiture_leads'])}")
     tx = reconcile(corpus)
-    tx["transactions"], self_refs = split_self_references(
-        tx["transactions"], [issuer["sec_name"], *issuer["other_edgar_names"],
-                             *stats.get("inventory", {}).get("former_names", [])])
+    tx["transactions"], self_refs = split_self_references(tx["transactions"], issuer_names)
+    # Acquisitions named only in lists ('our acquisitions of A, B and C'):
+    # confirm existing records, add LISTED review records for the rest.
+    from sec_acquisition_lists import scan_issuer as scan_lists, attach as attach_lists
+    listed = attach_lists(tx["transactions"], scan_lists(a.db, cik, _doc_text_reader(a.db, cik)),
+                          issuer_names)
+    tx["transactions"].extend(listed["listed_only"])
+    stats["acquisition_lists"] = {"confirmed_mentions": listed["confirmed_mentions"],
+                                  "listed_only_records": len(listed["listed_only"])}
+    log(f"acquisition lists: {stats['acquisition_lists']}")
     for t in tx["transactions"]:
         t["gleif"] = gleif_leads(t["target"], a.lei_index)
 
@@ -233,8 +311,18 @@ def main():
         "run": stats,
         "complete": (corpus["summary"]["dispositions"].get("PENDING_ANALYSIS", 0) == 0
                      and stats.get("fetch", {}).get("pending_filings", 0) == 0),
+        # Deal-bearing forms (tier 1-2) all fetched and analyzed; only low-yield
+        # forms (insider Form 4s, 13F, S-8 ...) may remain.
+        "complete_for_deal_forms": (corpus["summary"]["dispositions"].get("PENDING_ANALYSIS", 0) == 0
+                                    and stats.get("fetch", {}).get("tier1_pending", 0) == 0
+                                    and stats.get("fetch", {}).get("tier2_pending", 0) == 0),
         **{k: tx[k] for k in ("merge_rule", "transactions", "unresolved_mentions", "non_strong_counts", "warning")},
         "self_references": self_refs,
+        "inherited_lineage": lineage,
+        "divestiture_leads": divest["divestiture_leads"],
+        "exhibit21": {"filings": [{k: f[k] for k in ("filing_date", "form", "accession", "filename", "source_url", "disposition")} | {"entity_count": len(f["entities"])} for f in ex21["exhibit21_filings"]],
+                      "latest_entities": next((f["entities"] for f in reversed(ex21["exhibit21_filings"]) if f["entities"]), []),
+                      "note": "Significant subsidiaries as disclosed at one fiscal year end; disclosure evidence, not proof of current ownership."},
         "corpus_summary": corpus["summary"],
         "form_yield": corpus["form_yield"],
         "documents": corpus["documents"],
@@ -244,7 +332,10 @@ def main():
     build(report, out / "report_data")
 
     print()
-    print(f"{issuer['sec_name']} (CIK {cik})  —  {'COMPLETE' if report['complete'] else 'PARTIAL: rerun to continue'}")
+    state = ("COMPLETE" if report["complete"] else
+             f"COMPLETE for deal-bearing forms ({stats['fetch']['tier3_pending']} low-yield filings, e.g. Form 4, not fetched)"
+             if report["complete_for_deal_forms"] else "PARTIAL: rerun to continue")
+    print(f"{issuer['sec_name']} (CIK {cik})  —  {state}")
     s = corpus["summary"]
     print(f"  documents {s['documents']} | {s['dispositions']}")
     print(f"  mentions: {s['candidate_tiers']}  ->  {len(tx['transactions'])} transactions")

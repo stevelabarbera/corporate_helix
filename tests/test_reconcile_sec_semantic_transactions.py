@@ -86,3 +86,33 @@ def test_transaction_date_is_the_one_most_mentions_agree_on():
     r = reconcile(_report([_c("Vulcan Cyber Ltd.", "February 2025"), _c("Vulcan Cyber Ltd.", "February 2025", acc="b"),
                            _c("Vulcan Cyber Ltd.", "January 2025", acc="c")]))
     assert r["transactions"][0]["transaction_date"] == "2025-02"
+
+
+def test_signing_and_closing_fold_into_one_deal_with_conflict():
+    r = reconcile(_report([_c("R2Net Inc.", "August 23, 2017"),
+                           _c("R2Net", "September 12, 2017"), _c("R2Net", "September 12, 2017"),
+                           _c("R2Net", "September 12, 2018")]))
+    assert len(r["transactions"]) == 2
+    deal = r["transactions"][0]
+    assert deal["transaction_date"] == "2017-09-12" and deal["mention_count"] == 3
+    assert any(c["field"] == "reported_date" for c in deal["conflicts"])
+
+
+def test_display_name_prefers_clean_common_name_over_clause():
+    r = reconcile(_report([_c("Company acquired all of the outstanding shares of Diamonds Direct USA, Inc.", "November 17, 2021"),
+                           _c("Diamonds Direct", "November 17, 2021"), _c("Diamonds Direct USA, Inc.", "November 17, 2021")]))
+    assert r["transactions"][0]["target"] == "Diamonds Direct USA, Inc."
+
+
+def test_undated_announcement_restated_after_closing_attaches():
+    late = _c("Zale Corporation", None)
+    late.update(signal_tier="ANNOUNCED")
+    late["source"] = dict(late["source"], filing_date="2016-03-24")
+    r = reconcile(_report([_c("Zale Corporation", "May 29, 2014"), late]))
+    assert len(r["transactions"]) == 1 and len(r["transactions"][0]["announcement_mentions"]) == 1
+
+
+def test_same_day_shared_distinctive_word_merges_but_generic_word_does_not():
+    r = reconcile(_report([_c("Habit Burger Grill", "March 18, 2020"), _c("The Habit Restaurants, Inc.", "March 18, 2020"),
+                           _c("Acme Restaurants", "March 18, 2020")]))
+    assert sorted(len(t["mentions"]) for t in r["transactions"]) == [1, 2]

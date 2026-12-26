@@ -1,9 +1,26 @@
 # Corporate Helix — Project status and session handoff
 
-**Last reviewed:** 2026-12-19  
+**Last reviewed:** 2026-12-26  
 **Current phase:** Demo path — one command from company to evidence-backed M&A report (`code/helix_ma.py`, PR #22)  
 **Next work item:** Gold lists for 3–5 demo companies (Helix M&A gold lists Sheet); per-company report pages; precision pass on large US filers  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
+
+## Four-company bench test (Oracle, Yum, Hilton, Signet) — 2026-12-26 (cloud session)
+
+Gold lists supplied by the user (`data/eval_gold/bench_*.json`; Exhibit 21 copies plus deal/brand lists). Scores in `data/eval/bench/`.
+
+**Subsidiaries (new `code/sec_exhibit21.py`, scored by `code/score_subsidiaries_against_gold.py`):** every list matched its source filing — Oracle FY2010 425/426 (the one miss is a paste artifact, "nGate" for "GoldenGate"), Yum 186/186, Hilton older 938/938 (from the Nov-2013 pre-IPO S-1/A) and newer 386/386, Signet 17/17 and 18/18.
+
+**M&A recall:** Signet 4/4 (+ Ultra Stores, Rocksbox, Sasmat stake, Gaborone factory, Service Jewelry & Repair — real, not in gold); Yum 1/1 (Habit) + Little Sheep, QuikOrder, franchise buy-backs; Tenable 6/6 and CrowdStrike 10/11 unchanged; Oracle 32/139. Oracle split: 71 gold deals never appear in Oracle's SEC filings (small private buys — SEC-only ceiling), 36 appear but are missed (mostly named only in lists, exhibit/plan titles or press-release exhibits; see `data/eval/bench/oracle_miss_diagnosis.json`).
+
+**New stages (all after the cached parser, so no corpus re-parse):**
+- `code/ma_candidate_filters.py` — precision review layer; re-tiers to WEAK with a named rule, never drops: markup cleanup, defined terms/role placeholders, legal boilerplate, period-end dates, own securities, quoted speech, tender-offer subject company, acquiree financial statements (inherited lineage), third-party buyers (Exhibit 21 group, acronyms and previously acquired companies count as own).
+- Reconcile: signing/closing fold (≤120 days, flagged conflict), same-day shared-word merge, clean display names, undated post-closing announcements attach.
+- `code/sec_acquisition_lists.py` — deals named in lists ("our acquisitions of A, B and C"); confirms records or adds `LISTED` review records.
+- `code/sec_divestiture_leads.py` (v0) — sales/spin-offs: Yum LJS/A&W 2011, China spin 2016, KFC Russia 2023, Pizza Hut 2026; Hilton Park/HGV 2017, Waldorf NY, Hilton Sydney.
+- Report adds `exhibit21`, `inherited_lineage` (Oracle → PeopleSoft → J.D. Edwards, Annuncio, SkillsVillage), `divestiture_leads`, `complete_for_deal_forms`. S-1/F-1/Form 10 now high-yield fetch forms.
+
+**Known gaps:** divestiture buyers rarely captured; pre-1997 Yum brands (PepsiCo era) not in Yum's filings; Signet pre-2008 (Signet Group plc) and 28 Oracle Systems filings not fetched; Oracle extras still include Siebel's own deals (UpShot, Eontec) and Sun's MySQL as COMPLETED rather than lineage.
 
 ## One-command M&A report, validated on three issuers — 2026-12-19 (cloud session)
 

@@ -44,7 +44,7 @@ def best_evidence(t: dict) -> dict:
     """The mention a reader should see first: one whose sentence names the
     target and states the date, shortest first (tables merged into one
     'sentence' are long). Falls back to the earliest mention."""
-    pool = t["mentions"] or t.get("announcement_mentions") or [{}]
+    pool = t["mentions"] or t.get("announcement_mentions") or t.get("list_mentions") or [{}]
     words = [w for w in (t["target"] or "").split()[:2] if len(w) > 2]
 
     def score(m):
@@ -79,9 +79,9 @@ def build(report: dict, out_dir: Path) -> dict:
             "first_disclosed": t["first_disclosed"],
             "conflict": "; ".join(f"{c['field'].replace('_', ' ')}: {' vs '.join(c['values'])}"
                                   for c in t["conflicts"]) or None,
-            "source_form": first["form"], "source_filing_date": first["filing_date"],
-            "source_url": first["document_url"],
-            "evidence": display_clause(first["evidence"], first.get("reported_date"), t["target"]),
+            "source_form": first.get("form"), "source_filing_date": first.get("filing_date"),
+            "source_url": first.get("document_url"),
+            "evidence": display_clause(first.get("evidence") or "", first.get("reported_date"), t["target"]),
             "lei_lead": lead.get("lei"), "lei_lead_name": lead.get("legal_name"),
             "lei_lead_country": lead.get("legal_address_country"),
             "lei_status": (g.get("status") or "NOT_CHECKED").replace("_", " ").capitalize(),

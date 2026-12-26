@@ -1,0 +1,471 @@
+{
+  "cik": "0001041061",
+  "documents_scanned": 938,
+  "divestiture_leads": [
+    {
+      "divested": "LJS and A&W",
+      "kinds": [
+        "agreement_to_sell",
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "September 22, 2011",
+      "first_disclosed": "2011-10-11",
+      "mention_count": 6,
+      "mentions": [
+        {
+          "kind": "agreement_to_sell",
+          "divested": "LJS and A&W",
+          "buyer": null,
+          "reported_date": "September 22, 2011",
+          "evidence": "On September 22, 2011 we entered into definitive agreements to sell the LJS and A&W brands to key franchisee leaders.",
+          "start_char": 22886,
+          "end_char": 22945,
+          "form": "10-Q",
+          "filing_date": "2011-10-11",
+          "accession": "0001041061-11-000052",
+          "filename": "yum-9032011x10q.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106111000052/yum-9032011x10q.htm"
+        },
+        {
+          "kind": "agreement_to_sell",
+          "divested": "LJS and A&W",
+          "buyer": null,
+          "reported_date": "September 22, 2011",
+          "evidence": "On September 22, 2011 we entered into definitive agreements to sell the LJS and A&W brands to key franchisee leaders.",
+          "start_char": 99493,
+          "end_char": 99552,
+          "form": "10-Q",
+          "filing_date": "2011-10-11",
+          "accession": "0001041061-11-000052",
+          "filename": "yum-9032011x10q.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106111000052/yum-9032011x10q.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "LJS and A&W",
+          "buyer": null,
+          "reported_date": "December 31, 2011",
+          "evidence": "(c) During the quarter ended December 31, 2011, we sold the LJS and A&W brands to key franchise leaders and strategic investors in separate transactions.",
+          "start_char": 45300,
+          "end_char": 45324,
+          "form": "8-K",
+          "filing_date": "2012-02-07",
+          "accession": "0001041061-12-000002",
+          "filename": "a8kex9912_06x12.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000002/a8kex9912_06x12.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "LJS and A&W",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "012 2011 Reported Ex F/X Traditional Restaurants 1 14,021 13,636 +3 NA System Sales Growth +6 +8 Restaurant Margin (%) 12.2 12.8 (0.6) (0.6) Franchise & License Fees ($MM) 199 186 +7 +9 Operating Profit ($MM) 2 168 158 +7 +9 Operating Margin (%) 23.7 24.1 (0.4) (0.3) 1 During the fourth quarter of 2011, we sold the LJS and A&W brands.",
+          "start_char": 6345,
+          "end_char": 6369,
+          "form": "8-K",
+          "filing_date": "2012-04-19",
+          "accession": "0001041061-12-000010",
+          "filename": "a8kex9914_18x12.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000010/a8kex9914_18x12.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "LJS and A&W",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "+4 +7 +5 +7 Restaurant Margin (%) 11.8 12.9 (1.1) (1.1) 12.0 12.9 (0.9) (0.9) Franchise & License Fees ($MM) 193 186 +4 +7 392 372 +5 +8 Operating Profit ($MM) 2 150 146 +3 +6 318 304 +5 +7 Operating Margin (%) 19.5 19.9 (0.4) (0.3) 21.5 21.9 (0.4) (0.3) 1 During the fourth quarter of 2011, we sold the LJS and A&W brands.",
+          "start_char": 7963,
+          "end_char": 7987,
+          "form": "8-K",
+          "filing_date": "2012-07-19",
+          "accession": "0001041061-12-000032",
+          "filename": "a8kex9917_18x12.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000032/a8kex9917_18x12.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "Long John Silver's and A&W All-American Restaurants",
+      "kinds": [
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": null,
+      "first_disclosed": "2012-02-07",
+      "mention_count": 2,
+      "mentions": [
+        {
+          "kind": "sale",
+          "divested": "Long John Silver's and A&W All-American Restaurants",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "staurants¹ 14,453 13,934 +4 NA 14,453 13,934 +4 NA System Sales Growth +11 +10 +13 +8 Franchise & License Fees ($MM) 275 242 +13 +13 868 741 +17 +12 Operating Profit ($MM) 207 184 +13 +12 673 589 +14 +9 Operating Margin (%) 19.7 18.6 1.1 1.3 20.6 19.1 1.5 1.4 ¹ During the fourth quarter of 2011, we sold the Long John Silver's and A&W All-American Restaurants brands.",
+          "start_char": 8121,
+          "end_char": 8185,
+          "form": "8-K",
+          "filing_date": "2012-02-07",
+          "accession": "0001041061-12-000002",
+          "filename": "a8kex9912_06x12.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000002/a8kex9912_06x12.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Long John Silver's and A&W All-American Restaurants",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "• During the fourth quarter, we divested our Long John Silver's and A&W All-American Restaurants brands.",
+          "start_char": 13126,
+          "end_char": 13194,
+          "form": "8-K",
+          "filing_date": "2012-02-07",
+          "accession": "0001041061-12-000002",
+          "filename": "a8kex9912_06x12.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000002/a8kex9912_06x12.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "Long John Silver's and A&W All American Food",
+      "kinds": [
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "December 2011",
+      "first_disclosed": "2012-02-21",
+      "mention_count": 24,
+      "mentions": [
+        {
+          "kind": "sale",
+          "divested": "Long John Silver's and A&W All American Food",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "LJS and A&W Divestitures During the fourth quarter of 2011 we sold the Long John Silver's and A&W All American Food Restaurants brands to key franchise leaders and strategic investors in separate transactions.",
+          "start_char": 93450,
+          "end_char": 93507,
+          "form": "10-K",
+          "filing_date": "2012-02-21",
+          "accession": "0001041061-12-000005",
+          "filename": "yum10k123111.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000005/yum10k123111.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Long John Silver's and A&W All American Food",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "LJS and A&W Divestitures During the fourth quarter of 2011 we sold the Long John Silver's and A&W All American Food Restaurants brands to key franchise leaders and strategic investors in separate transactions.",
+          "start_char": 254818,
+          "end_char": 254875,
+          "form": "10-K",
+          "filing_date": "2012-02-21",
+          "accession": "0001041061-12-000005",
+          "filename": "yum10k123111.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000005/yum10k123111.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Long John Silver's",
+          "buyer": null,
+          "reported_date": "December 2011",
+          "evidence": "In December 2011, the Company sold the Long John Silver's (\"LJS\") and A&W All-American Food Restaurants (\"A&W\") brands to key franchisee leaders and strategic investors in separate transactions.",
+          "start_char": 8001,
+          "end_char": 8041,
+          "form": "10-K",
+          "filing_date": "2012-02-21",
+          "accession": "0001041061-12-000005",
+          "filename": "yum10k123111.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000005/yum10k123111.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Long John Silver's",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "In December of 2011 we sold our Long John Silver's (\"LJS\") and A&W All American Food Restaurants (\"A&W\") brands to key franchise leaders and strategic investors in separate transactions.",
+          "start_char": 77840,
+          "end_char": 77871,
+          "form": "10-K",
+          "filing_date": "2012-02-21",
+          "accession": "0001041061-12-000005",
+          "filename": "yum10k123111.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000005/yum10k123111.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Long John Silver's",
+          "buyer": null,
+          "reported_date": "December 2011",
+          "evidence": "In December 2011 we sold our Long John Silver's (\"LJS\") and A&W All American Food Restaurants (\"A&W\") brands to key franchise leaders and strategic investors in separate transactions.",
+          "start_char": 209975,
+          "end_char": 210006,
+          "form": "10-K",
+          "filing_date": "2012-02-21",
+          "accession": "0001041061-12-000005",
+          "filename": "yum10k123111.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106112000005/yum10k123111.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "Yum China Holdings",
+      "kinds": [
+        "spin_off"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "October 2016",
+      "first_disclosed": "2015-12-10",
+      "mention_count": 28,
+      "mentions": [
+        {
+          "kind": "spin_off",
+          "divested": "China",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "The repurchases under this authorization will constitute a portion of the $6.2 billion of capital that the Company has previously announced it intends to return to shareholders prior to the planned completion of the separation of its China business.",
+          "start_char": 4756,
+          "end_char": 4798,
+          "form": "8-K",
+          "filing_date": "2015-12-10",
+          "accession": "0001041061-15-000043",
+          "filename": "form8k121015.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106115000043/form8k121015.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "Yum China Holdings",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "(NYSE: YUM) today announced that it has completed the separation of Yum China Holdings, Inc.",
+          "start_char": 629,
+          "end_char": 675,
+          "form": "8-K",
+          "filing_date": "2016-11-03",
+          "accession": "0001041061-16-000097",
+          "filename": "a8kex99111316.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106116000097/a8kex99111316.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "China",
+          "buyer": null,
+          "reported_date": "October 31, 2016",
+          "evidence": "On October 31, 2016 (the “Distribution Date”), we completed the spin-off of our China business (the \"Separation\") into an independent, publicly-traded company under the name of Yum China Holdings, Inc.",
+          "start_char": 62833,
+          "end_char": 62869,
+          "form": "10-K",
+          "filing_date": "2017-02-22",
+          "accession": "0001041061-17-000016",
+          "filename": "yum10k12312016.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106117000016/yum10k12312016.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "China",
+          "buyer": null,
+          "reported_date": "October 31, 2016",
+          "evidence": "On October 31, 2016 (the \"Distribution Date\"), we completed the spin-off of our China business (the \"Separation\") into an independent, publicly-traded company under the name Yum China Holdings, Inc.",
+          "start_char": 139447,
+          "end_char": 139483,
+          "form": "10-K",
+          "filing_date": "2017-02-22",
+          "accession": "0001041061-17-000016",
+          "filename": "yum10k12312016.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106117000016/yum10k12312016.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "China",
+          "buyer": null,
+          "reported_date": "October 31, 2016",
+          "evidence": "On October 31, 2016 (the “Distribution Date”), we completed the spin-off of our China business (the \"Separation\") into an independent, publicly-traded company under the name of Yum China Holdings, Inc.",
+          "start_char": 155676,
+          "end_char": 155712,
+          "form": "10-K",
+          "filing_date": "2017-02-22",
+          "accession": "0001041061-17-000016",
+          "filename": "yum10k12312016.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106117000016/yum10k12312016.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "KFC Russia",
+      "kinds": [
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "June 30, 2023",
+      "first_disclosed": "2023-08-02",
+      "mention_count": 7,
+      "mentions": [
+        {
+          "kind": "sale",
+          "divested": "KFC Russia",
+          "buyer": null,
+          "reported_date": "June 30, 2023",
+          "evidence": "Also recorded in Unallocated Other income (expense) were foreign exchange impacts attributable to fluctuations in the value of the Russian ruble and a $4 million loss recorded during the quarter ended June 30, 2023 as a result of the completion of the sale of the KFC Russia business.",
+          "start_char": 40308,
+          "end_char": 40349,
+          "form": "8-K",
+          "filing_date": "2023-08-02",
+          "accession": "0001041061-23-000037",
+          "filename": "a8kex991822023.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106123000037/a8kex991822023.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "KFC Russia",
+          "buyer": null,
+          "reported_date": "September 30, 2023",
+          "evidence": "Also recorded in Unallocated Other income (expense) were foreign exchange impacts attributable to fluctuations in the value of the Russian ruble and income of $1 million and a charge of $3 million recorded during the quarter and year to date ended September 30, 2023, respectively, as a result of the completion of the sale of the KFC Russia business.",
+          "start_char": 39961,
+          "end_char": 40002,
+          "form": "8-K",
+          "filing_date": "2023-11-01",
+          "accession": "0001041061-23-000046",
+          "filename": "a8kex9911112023.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106123000046/a8kex9911112023.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "KFC Russia",
+          "buyer": null,
+          "reported_date": "September 30, 2023",
+          "evidence": "Also recorded in Unallocated Other income (expense) were foreign exchange impacts attributable to fluctuations in the value of the Russian ruble and income of $1 million and a charge of $3 million recorded during the quarter and year to date ended September 30, 2023, respectively, as a result of the completion of the sale of the KFC Russia business.",
+          "start_char": 106386,
+          "end_char": 106427,
+          "form": "10-Q",
+          "filing_date": "2023-11-07",
+          "accession": "0001041061-23-000050",
+          "filename": "yum-20230930.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106123000050/yum-20230930.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "KFC Russia",
+          "buyer": null,
+          "reported_date": "December 31, 2023",
+          "evidence": "Also recorded in Unallocated Other income (expense) were foreign exchange impacts attributable to fluctuations in the value of the Russian ruble and a charge of $3 million recorded during the year ended December 31, 2023, as a result of the completion of the sale of the KFC Russia business.",
+          "start_char": 42496,
+          "end_char": 42537,
+          "form": "8-K",
+          "filing_date": "2024-02-07",
+          "accession": "0001041061-24-000003",
+          "filename": "a8kex991272024.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106124000003/a8kex991272024.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "KFC Russia",
+          "buyer": null,
+          "reported_date": "December 31, 2023",
+          "evidence": "Also recorded in Unallocated Other income (expense) were foreign exchange impacts attributable to fluctuations in the value of the Russian ruble and a charge of $3 million recorded during the year ended December 31, 2023, as a result of the completion of the sale of the KFC Russia business.",
+          "start_char": 210679,
+          "end_char": 210720,
+          "form": "10-K",
+          "filing_date": "2024-02-20",
+          "accession": "0001041061-24-000011",
+          "filename": "yum-20231231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106124000011/yum-20231231.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "Pizza Hut",
+      "kinds": [
+        "agreement_to_sell",
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "June 16, 2026",
+      "first_disclosed": "2026-06-16",
+      "mention_count": 15,
+      "mentions": [
+        {
+          "kind": "agreement_to_sell",
+          "divested": "Pizza Hut",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "(NYSE: YUM) (“Yum!” or the “Company”) today announced that it has entered into definitive agreements to sell Pizza Hut for $2.7 billion in the aggregate, subject to certain purchase price adjustments.",
+          "start_char": 855,
+          "end_char": 908,
+          "form": "8-K",
+          "filing_date": "2026-06-16",
+          "accession": "0001193125-26-271893",
+          "filename": "d158986dex991.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000119312526271893/d158986dex991.htm"
+        },
+        {
+          "kind": "agreement_to_sell",
+          "divested": "Pizza Hut",
+          "buyer": null,
+          "reported_date": "June 16, 2026",
+          "evidence": "Note 3 - Pizza Hut Divestitures On June 16, 2026, we entered into definitive agreements to sell Pizza Hut in two separate transactions.",
+          "start_char": 56501,
+          "end_char": 56554,
+          "form": "10-Q",
+          "filing_date": "2026-08-05",
+          "accession": "0001041061-26-000160",
+          "filename": "yum-20260630.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000160/yum-20260630.htm"
+        },
+        {
+          "kind": "agreement_to_sell",
+          "divested": "Pizza Hut",
+          "buyer": null,
+          "reported_date": "June 16, 2026",
+          "evidence": "On June 16, 2026, we entered into definitive agreements to sell Pizza Hut in two separate transactions completing our strategic options review.",
+          "start_char": 128360,
+          "end_char": 128413,
+          "form": "10-Q",
+          "filing_date": "2026-08-05",
+          "accession": "0001041061-26-000160",
+          "filename": "yum-20260630.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000160/yum-20260630.htm"
+        },
+        {
+          "kind": "agreement_to_sell",
+          "divested": "Pizza Hut",
+          "buyer": null,
+          "reported_date": "June 16, 2026",
+          "evidence": "Pizza Hut Divestitures On June 16, 2026 we entered into definitive agreements to sell Pizza Hut in two separate transactions.",
+          "start_char": 142761,
+          "end_char": 142814,
+          "form": "10-Q",
+          "filing_date": "2026-08-05",
+          "accession": "0001041061-26-000160",
+          "filename": "yum-20260630.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000160/yum-20260630.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Pizza Hut",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "(NYSE: YUM) (“Yum!” or the “Company”) today announced the completion of the sale of Pizza Hut in Mainland China (“Pizza Hut China”) to Yum China Holdings, Inc.",
+          "start_char": 403,
+          "end_char": 439,
+          "form": "8-K",
+          "filing_date": "2026-08-07",
+          "accession": "0001104659-26-092305",
+          "filename": "tm2622152d1_ex99-1.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926092305/tm2622152d1_ex99-1.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    }
+  ],
+  "note": "Pattern-based v0. Leads for review; not proof that a business left the group."
+}

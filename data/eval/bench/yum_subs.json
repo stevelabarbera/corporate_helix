@@ -1,0 +1,44 @@
+{
+  "company": "Yum! Brands, Inc.",
+  "ex21_filings_archived": 16,
+  "ex21_filings_parsed": 16,
+  "ex21_years": [
+    "2010",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "not_archived": [],
+  "lists": [
+    {
+      "list": "exhibit21_user_copy",
+      "gold": 186,
+      "matched_filing": {
+        "filing_date": "2017-02-22",
+        "form": "10-K",
+        "accession": "0001041061-17-000016",
+        "filename": "yum-12312016xex211.htm",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106117000016/yum-12312016xex211.htm"
+      },
+      "parsed_rows": 186,
+      "found": 186,
+      "recall": 1.0,
+      "precision": 1.0,
+      "union_found": 186,
+      "missing": [],
+      "extra_in_filing": []
+    }
+  ]
+}
