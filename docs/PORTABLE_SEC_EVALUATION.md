@@ -30,7 +30,7 @@ but the ZIP remains an explicit review artifact, not a GitHub commit.
    ```
 
    Runs the six selected Constellation cases through the existing, SHA-checked
-   semantic parser and the **experimental** V2 context layer. Every case,
+   semantic parser and the **experimental** V3 focused-context layer. Every case,
    including a failure, receives a disposition in the JSON output.
 
 4. Run the offline integrity unit tests:
@@ -66,3 +66,33 @@ to this repository.
 
 Do not substitute `spacy.blank('en')`: it lacks the trained dependency parser
 and cannot validate these experiments.
+
+
+## First independent portable environment verification (2026-12-26)
+
+- The user supplied a ZIP export of the existing `en_core_web_sm` model.
+- In the assistant's Python 3.13 / spaCy 3.8.11 environment, the exported
+  **3.8.0** trained model loaded successfully, with dependency parser and NER.
+- Independently extracted the previously supplied SEC corpus ZIP and
+  verified SHA-256 for **96/96** hashed archived documents.
+- Reproduced the original real Allscripts SEC V2 parse failure: the broad
+  source sentence includes a preceding accounting table and yields
+  `buyer_surface = null`, despite a correct seller and target span.
+- Independently exercised a focused-clause reparse on the original SHA-verified
+  `d484096dex27.htm` document. Extracted grammatical buyer surface
+  `N. Harris Computer Corporation`, seller
+  `Allscripts Healthcare Solutions`, and the complete asset phrase
+  `Allscripts’ Hospitals and Large Physician Practices business segment`.
+  Confirmed display excerpt excludes unrelated revenue table, while the
+  retained original context still contains it.
+- Archived Topicus `d484096dex22.htm` contains the earlier agreement
+  and the later January 5, 2021 closing statement; these were previously
+  linked by Mac V1 run.
+- This was an **independent local equivalence replay** using the archived
+  text plus the same grammatical role and focus-reparse operations, not
+  yet a full invocation of the committed GitHub portable runner.
+  The V3 GitHub acceptance suite remains unverified in the user's environment.
+  Do not overstate precision/recall or promote research observations.
+
+The portable runner now defaults to `--context-version v3`; specify
+`--context-version v2` to reproduce the previous baseline.
