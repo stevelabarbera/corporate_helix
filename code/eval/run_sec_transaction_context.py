@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from run_sec_semantic_pilot import analyze
 from parsers.sec_transaction_context_v1 import context_observations, VERSION as V1_VERSION
 from parsers.sec_transaction_context_v2 import enrich_context, VERSION as V2_VERSION
+from parsers.sec_transaction_context_v3 import enrich_focused_context, VERSION as V3_VERSION
 from providers.edgar_resolver import _decode_filing_bytes, strip_html
 
 
@@ -41,7 +42,10 @@ def run(db_path, cik, accession, filename, model="en_core_web_sm", context_versi
         raise ValueError("Unsupported document type")
     if len(text) != baseline["analysis"]["document_characters"]:
         raise ValueError("Semantic candidate offsets do not match normalized source")
-    if context_version == "v2":
+    if context_version == "v3":
+        context = enrich_focused_context(text, candidates=baseline["candidates"], nlp=nlp)
+        version = V3_VERSION
+    elif context_version == "v2":
         context = enrich_context(text, candidates=baseline["candidates"], nlp=nlp)
         version = V2_VERSION
     elif context_version == "v1":
@@ -73,7 +77,7 @@ def main():
     p.add_argument("--cik", default="0001113678")
     p.add_argument("--accession", default="0001193125-23-205060")
     p.add_argument("--filename", required=True)
-    p.add_argument("--context-version", choices=("v1", "v2"), default="v1")
+    p.add_argument("--context-version", choices=("v1", "v2", "v3"), default="v1")
     p.add_argument("--out", required=True)
     args = p.parse_args()
     result = run(args.db, args.cik, args.accession, args.filename, context_version=args.context_version)
