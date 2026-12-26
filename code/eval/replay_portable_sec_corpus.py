@@ -92,7 +92,7 @@ def _check_corpus(root, db_path, cik):
     return checked
 
 
-def replay(archive, *, cik="0001113678", check_only=False):
+def replay(archive, *, cik="0001113678", check_only=False, context_version="v3"):
     archive = Path(archive).resolve()
     if not archive.is_file():
         raise FileNotFoundError(archive)
@@ -138,7 +138,7 @@ def replay(archive, *, cik="0001113678", check_only=False):
             for label, accession, filename in CASES:
                 try:
                     result = run(str(db_path), cik, accession, filename,
-                                 context_version="v2")
+                                 context_version=context_version)
                     report["runs"].append({
                         "case": label, "accession": accession, "filename": filename,
                         "status": "ANALYZED", "result": result,
@@ -149,6 +149,7 @@ def replay(archive, *, cik="0001113678", check_only=False):
                         "status": "ERROR", "error": f"{type(exc).__name__}: {exc}",
                     })
         report["environment"] = {
+            "context_version": context_version,
             "spacy_version": spacy.__version__,
             "model": "en_core_web_sm",
             "model_version": nlp.meta.get("version"),
@@ -161,9 +162,11 @@ def main():
     p.add_argument("--archive", required=True, help="Portable archive with root SQLite and raw SEC files")
     p.add_argument("--cik", default="0001113678")
     p.add_argument("--check-only", action="store_true", help="Validate archive; no spaCy required")
+    p.add_argument("--context-version", choices=("v1", "v2", "v3"), default="v3")
     p.add_argument("--out", default="data/eval/sec_corpus/portable_sec_corpus_replay.json")
     args = p.parse_args()
-    report = replay(args.archive, cik=args.cik, check_only=args.check_only)
+    report = replay(args.archive, cik=args.cik, check_only=args.check_only,
+                    context_version=args.context_version)
     dst = Path(args.out)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
