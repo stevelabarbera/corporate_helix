@@ -59,6 +59,22 @@ class ContextV3Tests(unittest.TestCase):
         self.assertFalse(row["asm_scope_authorized"])
         self.assertFalse(row["pivot_eligible"])
 
+    def test_negated_purchase_is_preserved_but_not_closed(self):
+        text = (
+            "On March 5, 2020, Acme did not complete the purchase from Beta "
+            "of Beta's software business segment."
+        )
+        rows = enrich_focused_context(text, candidates=[], nlp=self.nlp)
+        self.assertEqual(len(rows), 1, rows)
+        self.assertEqual(
+            rows[0]["event_type"],
+            "NEGATED_BUSINESS_PURCHASE_COMPLETION_OBSERVATION",
+        )
+        self.assertTrue(rows[0]["details"]["negated_completion"])
+        self.assertEqual(rows[0]["evidence"], text)
+        self.assertFalse(rows[0]["pivot_eligible"])
+        self.assertFalse(rows[0]["ownership_current_verified"])
+
     def test_option_does_not_become_purchase(self):
         text = "Constellation may buy the Hospitals division after 2029."
         self.assertEqual(enrich_focused_context(text, candidates=[], nlp=self.nlp), [])
