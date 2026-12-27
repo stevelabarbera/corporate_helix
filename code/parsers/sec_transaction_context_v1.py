@@ -55,12 +55,20 @@ def context_observations(text, *, candidates, nlp):
             verb, purchase = completion
             target = _business_segment_mention(sent)
             if target:
+                # "did not complete the purchase" is evidence about a
+                # transaction, but it must never be classified as closed.
+                # Preserve the negative observation for broad research recall.
+                negated = any(child.dep_ == "neg" for child in verb.children)
                 observations.append(_source_event(
-                    "COMPLETED_BUSINESS_PURCHASE_OBSERVATION",
+                    ("NEGATED_BUSINESS_PURCHASE_COMPLETION_OBSERVATION" if negated
+                     else "COMPLETED_BUSINESS_PURCHASE_OBSERVATION"),
                     sent.text, sent.start_char, sent.end_char,
                     asset_surface=target, completion_predicate=verb.text,
                     purchase_noun=purchase.text, buyer=None, seller=None,
-                    notes="Business-segment purchase candidate; resolve party roles independently.",
+                    negated_completion=negated,
+                    notes=("Completion explicitly negated in source; not a closed purchase."
+                           if negated else
+                           "Business-segment purchase candidate; resolve party roles independently."),
                 ))
         if ix == 0:
             continue
