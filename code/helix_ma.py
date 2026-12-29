@@ -195,6 +195,57 @@ def _doc_text_reader(db_path: str, cik: str):
     return read
 
 
+def _semantic_text(path: str, filename: str, digest: str | None) -> str | None:
+    """Document text exactly as run_sec_semantic_pilot.analyze normalizes it,
+    so candidate offsets line up. None if the bytes fail their SHA-256."""
+    import hashlib
+    from providers.edgar_resolver import _decode_filing_bytes, strip_html
+    raw = Path(path).read_bytes()
+    if digest and hashlib.sha256(raw).hexdigest() != digest:
+        return None
+    low = filename.lower()
+    if low.endswith((".htm", ".html", ".xhtml")):
+        return strip_html(_decode_filing_bytes(raw), unwrap_source_lines=True)
+    if low.endswith((".txt", ".xml")):
+        return _decode_filing_bytes(raw)
+    return None
+
+
+def link_closings(db_path: str, cik: str, candidates: list, model: str) -> dict:
+    import sqlite3
+    import spacy
+    from parsers.sec_transaction_context_v4 import as_completion_candidate, link_completions
+    by_doc: dict = {}
+    for c in candidates:
+        if c.get("signal_tier") == "ANNOUNCED" and c.get("source"):
+            by_doc.setdefault((c["source"]["accession"], c["source"]["filename"]), []).append(c)
+    rows = {(acc, fn): (p, h) for acc, fn, p, h in sqlite3.connect(db_path).execute(
+        "select accession, filename, stored_path, sha256 from corpus_documents where cik=? and stored_path is not null", (cik,))}
+    nlp = spacy.load(model)
+    observations, added, skipped = [], 0, 0
+    for key, cs in by_doc.items():
+        p, h = rows.get(key, (None, None))
+        text = _semantic_text(p, key[1], h) if p else None
+        if text is None:
+            skipped += 1
+            continue
+        for obs in link_completions(text, cs, nlp):
+            observations.append(obs)
+            m = as_completion_candidate(obs)
+            if m is not None:
+                candidates.append(m)
+                added += 1
+    by_status: dict = {}
+    for o in observations:
+        by_status[o["status"]] = by_status.get(o["status"], 0) + 1
+    return {"_pending_all": [o for o in observations if o["status"] == "PENDING"],
+            "documents": len(by_doc), "documents_unreadable": skipped, "observations": len(observations),
+            "by_status": by_status, "completion_mentions_added": added,
+            "pending": [{k: o[k] for k in ("target_surface", "agreement_date", "expected_timing", "modality")}
+                        | {"filing_date": (o.get("source") or {}).get("filing_date")}
+                        for o in observations if o["status"] == "PENDING"][:50]}
+
+
 def inherited_lineage(candidates: list) -> list:
     """Deals of companies the registrant later absorbed (their own filings or
     statements re-filed by the registrant). Lineage leads for review, never the
@@ -270,6 +321,11 @@ def main():
     log(f"analyzing documents (budget {a.analyze_minutes:g} min for new documents)")
     corpus = analyze_corpus(a.db, cik, a.model, max_seconds=a.analyze_minutes * 60)
     log(f"analysis: {corpus['summary']}")
+    # Closings stated a sentence or two after the agreement ('On May 20, 2020
+    # ... agreement to purchase Topicus B.V. ... On January 5, 2021, the
+    # transaction closed.'): COMPLETED links become dated STRONG mentions.
+    stats["closing_links"] = link_closings(a.db, cik, corpus["candidates"], a.model)
+    log(f"closing links: {stats['closing_links']['by_status']}")
     issuer_names = [issuer["sec_name"], *issuer["other_edgar_names"],
                     *stats.get("inventory", {}).get("former_names", []), *issuer.get("tickers", [])]
     # Exhibit 21 subsidiaries: the registrant's own group, used to tell a
@@ -283,6 +339,7 @@ def main():
                                             doc_text=_doc_text_reader(a.db, cik), issuer_names=issuer_names)
     log(f"review filters: {stats['review_filters']}")
     lineage = inherited_lineage(corpus["candidates"])
+    pending_links = stats["closing_links"].pop("_pending_all", [])
     from sec_divestiture_leads import scan_issuer as scan_divestitures
     divest = scan_divestitures(a.db, cik, _doc_text_reader(a.db, cik))
     log(f"divestiture leads: {len(divest['divestiture_leads'])}")
@@ -297,6 +354,17 @@ def main():
     stats["acquisition_lists"] = {"confirmed_mentions": listed["confirmed_mentions"],
                                   "listed_only_records": len(listed["listed_only"])}
     log(f"acquisition lists: {stats['acquisition_lists']}")
+    from reconcile_sec_semantic_transactions import name_tokens
+    for t in tx["transactions"]:
+        if t["status"] == "ANNOUNCED":
+            tt = name_tokens(t["target"])
+            exp = sorted((p for p in pending_links if tt and name_tokens(p["target_surface"]) and
+                          (name_tokens(p["target_surface"]) <= tt or tt <= name_tokens(p["target_surface"]))),
+                         key=lambda p: (p.get("source") or {}).get("filing_date") or "")
+            if exp:
+                t["expected_closing"] = {"timing": exp[-1]["expected_timing"], "wording": exp[-1]["modality"],
+                                         "stated_in": (exp[-1].get("source") or {}).get("filing_date"),
+                                         "evidence": exp[-1]["closing_evidence"][:400]}
     for t in tx["transactions"]:
         t["gleif"] = gleif_leads(t["target"], a.lei_index)
 

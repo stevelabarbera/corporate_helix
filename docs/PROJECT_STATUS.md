@@ -1,9 +1,17 @@
 # Corporate Helix — Project status and session handoff
 
-**Last reviewed:** 2026-12-26  
+**Last reviewed:** 2026-12-29  
 **Current phase:** Demo path — one command from company to evidence-backed M&A report (`code/helix_ma.py`, PR #22)  
 **Next work item:** Gold lists for 3–5 demo companies (Helix M&A gold lists Sheet); per-company report pages; precision pass on large US filers  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
+
+## Closing links (PR #21 context work, V4) — 2026-12-29 (cloud session)
+
+PR #21's V1–V3 transaction-context layers were reviewed and run outside their six frozen Constellation cases. Cross-sentence closing links generalized (CrowdStrike Dreadnode, Adaptive Shield), but held-out runs showed: expected closings reported as completions (Fiddler Labs, Zscaler, XM Cyber: "closing date" = "the fourth quarter of fiscal 2027"), swapped agreement/closing dates on Signet 8-Ks, target names inherited from the older parser ("Inc."), and 3–4 full parses per document.
+
+`code/parsers/sec_transaction_context_v4.py` (V1–V3 unchanged for reproducibility) links each ANNOUNCED candidate to a closing sentence within two sentences: expected/anticipated/will/subject-to wording → PENDING (a past-tense "closed ... subject to working capital adjustments" stays COMPLETED); closing date = DATE nearest the verb and must parse; closing before agreement → DATE_ORDER_CONFLICT; "the acquisition of <other company>" does not link; one small window parsed per candidate. `helix_ma.link_closings` turns COMPLETED links into dated STRONG mentions (`derived_from: linked_closing`) before the review filters; ANNOUNCED deals get `expected_closing`.
+
+Result over 8 issuers (~12–50 s per issuer, no corpus re-parse): 12 completion links, all correct on review (Topicus 2021-01-05, Seraphic 2026-02-03, Dreadnode 2026-11-20, SecureCircle, Adaptive Shield, SGNL, Diamonds Direct); 3 deals move ANNOUNCED → COMPLETED with the real closing date; no deal added or lost; gold-list recall and dated-gold accuracy unchanged (those gold deals were already right). Still open: Preempt (dated only in inline-XBRL contexts, `crwd:PreemptSecurityIncMember 2020-09-30` — a structured source worth reading next); gold alias "Seraphic Algorithms Ltd." for "Seraphic Security".
 
 ## Four-company bench test (Oracle, Yum, Hilton, Signet) — 2026-12-26 (cloud session)
 

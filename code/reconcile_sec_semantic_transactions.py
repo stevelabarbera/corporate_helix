@@ -94,6 +94,7 @@ def mention(candidate: dict) -> dict:
         "reported_date": candidate["reported_date"],
         "ownership_percentage": candidate.get("ownership_percentage"),
         "predicate": candidate["predicate"],
+        "derived_from": candidate.get("derived_from"),   # 'linked_closing': agreement + later closing sentence
         "evidence": " ".join(candidate["evidence"].split()),
         "form": src["form"],
         "filing_date": src["filing_date"],
