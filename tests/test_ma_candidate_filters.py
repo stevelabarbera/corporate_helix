@@ -172,3 +172,20 @@ def test_named_outside_buyer_without_registrant_voice_weak():
              "AmeriServe's U.S. distribution business.", predicate="purchased", actor="McLane", date="November 30, 2000")
     apply_filters([c], ["YUM BRANDS INC", "TRICON GLOBAL RESTAURANTS INC"])
     assert c["signal_tier"] == "WEAK"
+
+
+def test_statement_headers_procurement_and_announced_that_it():
+    ORCL = ["ORACLE CORP"]
+    h = cand("PeopleSoft, Inc.", "May 31, 2007 Fiscal 2005 Acquisitions PeopleSoft, Inc. We acquired approximately 75% of PeopleSoft",
+             date="May 31, 2007", actor="We")
+    a = cand("Aconex", "(Continued) February 28, 2019 (Unaudited) The unaudited pro forma financial information ... as if we had acquired Aconex",
+             date="February 28, 2019", actor="we")
+    k = cand("Koplovitz", "In addition, the Company purchased approximately $1,205,000 of property and services from Koplovitz",
+             predicate="purchased", actor="the Company", date="July 2001")
+    j = cand("J.D. Edwards", "On July 18, 2003, PeopleSoft announced that it had successfully acquired over 88% of J.D. Edwards",
+             actor="it", form="8-K/A", date="July 18, 2003")
+    keep = cand("NetSuite Inc.", "On November 7, 2016, we acquired NetSuite Inc. (NetSuite).", actor="we", date="November 7, 2016")
+    apply_filters([h, a, k, j, keep], ORCL)
+    assert [x["signal_tier"] for x in (k, j)] == ["WEAK"] * 2, [x.get("tier_note") for x in (k, j)]
+    assert (h["signal_tier"], h["reported_date"], a["signal_tier"], a["reported_date"]) == ("STRONG", None, "STRONG", None)
+    assert keep["signal_tier"] == "STRONG"

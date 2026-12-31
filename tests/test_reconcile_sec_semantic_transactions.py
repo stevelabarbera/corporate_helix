@@ -116,3 +116,8 @@ def test_same_day_shared_distinctive_word_merges_but_generic_word_does_not():
     r = reconcile(_report([_c("Habit Burger Grill", "March 18, 2020"), _c("The Habit Restaurants, Inc.", "March 18, 2020"),
                            _c("Acme Restaurants", "March 18, 2020")]))
     assert sorted(len(t["mentions"]) for t in r["transactions"]) == [1, 2]
+
+
+def test_undated_mention_folded_into_dated_deal_does_not_crash():
+    r = reconcile(_report([_c("Aconex Limited", "May 2, 2018"), _c("Aconex Limited", "May 2, 2018"), _c("Aconex", None)]))
+    assert any(t["target"].startswith("Aconex") for t in r["transactions"])

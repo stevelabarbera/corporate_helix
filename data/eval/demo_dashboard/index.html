@@ -1,0 +1,471 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.hx { display: flex; flex-direction: column; gap: var(--cds-gap-xl); max-width: 1180px; }
+.hx h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.hx h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.hx .lede { font-size: var(--cds-font-size-body); line-height: 1.55; margin: var(--cds-gap-sm) 0 0; }
+.hx .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; margin: 0 0 var(--cds-gap-md); }
+.hx .picker { display: flex; gap: var(--cds-gap-sm); align-items: center; flex-wrap: wrap; margin-bottom: var(--cds-gap-md); }
+.hx .picker label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.hx .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.hx .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); }
+.hx .tile .label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.hx .tile .num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); }
+.hx .tile .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); line-height: 1.4; }
+.hx .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-md); }
+.hx .chart { position: relative; min-height: 220px; }
+.hx .chart svg { display: block; width: 100%; overflow: visible; }
+.hx .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.hx .chart .domain, .hx .chart .tick line { stroke: var(--cds-chart-axis); }
+.hx .chart .grid line { stroke: var(--cds-chart-grid); }
+.hx .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 260px; line-height: 1.4; z-index: 2; }
+.hx .tip .muted { color: var(--cds-text-secondary); }
+.hx .legend { display: flex; gap: var(--cds-gap-md); flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.hx .legend span.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.hx .tablewrap { overflow-x: auto; }
+.hx .tall { max-height: 520px; overflow-y: auto; }
+.hx table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+.hx th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; position: sticky; top: 0; background: var(--color-panel); }
+.hx td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; line-height: 1.45; }
+.hx td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hx td.nowrap { white-space: nowrap; }
+.hx td.ev { min-width: 300px; }
+.hx .muted { color: var(--color-fg-muted); }
+.hx .pill { display: inline-block; padding: 0 var(--cds-pad-xs); border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.hx .pill.ok { color: var(--color-ok); border-color: var(--color-ok); }
+.hx .pill.warn { color: var(--color-warn); border-color: var(--color-warn); }
+.hx .tag { display: block; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: 2px; }
+.hx .search { display: flex; gap: var(--cds-gap-sm); align-items: center; margin-bottom: var(--cds-gap-sm); flex-wrap: wrap; }
+.hx .search input { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); min-width: 200px; }
+.hx .err { color: var(--color-bad); }
+.hx details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.hx details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; line-height: 1.55; font-size: var(--cds-font-size-body); }
+</style>
+
+<div class="hx">
+  <header id="top">
+    <div class="picker">
+      <label for="company-pick">Company</label>
+      <select class="dash-select" id="company-pick" data-draw="company-pick" aria-label="Company" data-source="companies"></select>
+    </div>
+    <h1 data-draw="h-name">—</h1>
+    <p class="lede" id="takeaway">From <span data-draw="l-filings" class="dash-skeleton">—</span> of the company’s own SEC filings, Corporation Helix built its footprint: completed acquisitions <span data-draw="l-completed" class="dash-skeleton">—</span>, entities in the latest Exhibit 21 <span data-draw="l-subs" class="dash-skeleton">—</span>, divestitures and spin-offs <span data-draw="l-div" class="dash-skeleton">—</span>. Every item links to the filing sentence it came from.</p>
+    <p class="sub">SEC name <span data-draw="h-sec">—</span> · CIK <span data-draw="h-cik">—</span>. Review-only evidence: a name match never proves identity, and nothing here authorizes attack-surface scope.</p>
+  </header>
+
+  <section class="tiles" id="tiles">
+    <div class="card tile" id="tile-filings" data-embeddable>
+      <div class="label">SEC filings searched</div>
+      <div class="num" data-draw="t-filings">—</div>
+      <div class="note"><span data-draw="t-docs">—</span> documents read</div>
+    </div>
+    <div class="card tile" id="tile-completed" data-embeddable>
+      <div class="label">Completed acquisitions</div>
+      <div class="num" data-draw="t-completed">—</div>
+      <div class="note">Earliest in <span data-draw="t-earliest">—</span></div>
+    </div>
+    <div class="card tile" id="tile-announced" data-embeddable>
+      <div class="label">Announced, no closing found</div>
+      <div class="num" data-draw="t-announced">—</div>
+      <div class="note"><span data-draw="t-pending">—</span> with a stated expected closing</div>
+    </div>
+    <div class="card tile" id="tile-subs" data-embeddable>
+      <div class="label">Subsidiaries (latest Exhibit 21)</div>
+      <div class="num" data-draw="t-subs">—</div>
+      <div class="note" data-draw="t-subs-note">—</div>
+    </div>
+    <div class="card tile" id="tile-div" data-embeddable>
+      <div class="label">Divestitures and spin-offs</div>
+      <div class="num" data-draw="t-div">—</div>
+      <div class="note">Businesses that may have left the group</div>
+    </div>
+  </section>
+
+  <section class="card" id="bench-card" data-embeddable>
+    <h2>How it scores against hand-verified lists</h2>
+    <p class="sub">Gold lists were compiled by hand from Exhibit 21 copies and public deal lists. Found means Helix produced the same name from the company's own SEC filings.</p>
+    <div class="tablewrap">
+      <table id="bench-table" data-source="bench" data-row-key="id">
+        <thead><tr>
+          <th data-field="test">Test</th>
+          <th data-field="gold">On the list</th>
+          <th data-field="found">Found</th>
+          <th data-field="pct">Share</th>
+          <th data-field="note">Note</th>
+        </tr></thead>
+        <tbody data-draw="bench-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="timeline-card" data-embeddable>
+    <h2>Acquisitions over time</h2>
+    <p class="sub">One dot per deal, by year. Announced deals have an agreement but no completion found; listed deals are named only in a list of past acquisitions, so their year is approximate.</p>
+    <div class="legend" data-draw="timeline-legend"></div>
+    <div class="chart dash-skeleton" id="timeline" data-source="deals" data-draw="timeline"></div>
+  </section>
+
+  <section class="card" id="deals-card" data-embeddable>
+    <h2>Every deal and the sentence behind it</h2>
+    <p class="sub">Newest first. The source link opens the exact SEC document. A closing linked from the next sentence ("the transaction closed on …") is marked.</p>
+    <div class="tablewrap tall">
+      <table id="deals-table" data-source="deals" data-row-key="id">
+        <thead><tr>
+          <th data-field="date">Date</th>
+          <th data-field="target">Company acquired</th>
+          <th data-field="status">Status</th>
+          <th data-field="mentions">Mentions</th>
+          <th data-field="source_url">Source</th>
+          <th data-field="evidence">Evidence</th>
+        </tr></thead>
+        <tbody data-draw="deal-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="row2" id="subs">
+    <div class="card" id="ex21-card" data-embeddable>
+      <h2>Subsidiaries listed each year</h2>
+      <p class="sub">Count of entities in each Exhibit 21. A sudden drop usually means the company began listing only its significant subsidiaries, as the SEC allows, not that it sold them.</p>
+      <div class="chart dash-skeleton" id="ex21-chart" data-source="ex21_history" data-draw="ex21-chart"></div>
+    </div>
+    <div class="card" id="subs-card" data-embeddable>
+      <h2>Latest subsidiary list</h2>
+      <p class="sub">From the most recent Exhibit 21 Helix parsed, as of <span data-draw="subs-asof">—</span>.</p>
+      <div class="search">
+        <input type="search" id="subs-search" placeholder="Filter by name or jurisdiction" aria-label="Filter subsidiaries">
+        <span class="muted" data-draw="subs-count"></span>
+      </div>
+      <div class="tablewrap tall">
+        <table id="subs-table" data-source="subsidiaries" data-row-key="id">
+          <thead><tr>
+            <th data-field="name">Entity</th>
+            <th data-field="jurisdiction">Jurisdiction</th>
+          </tr></thead>
+          <tbody data-draw="subs-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="div-card" data-embeddable>
+    <h2>Divestitures and spin-offs</h2>
+    <p class="sub">Sales, spin-offs and separations the company reported. These are leads: a business here may have left the group, so its assets may no longer belong in scope.</p>
+    <div class="tablewrap">
+      <table id="div-table" data-source="divestitures" data-row-key="id">
+        <thead><tr>
+          <th data-field="reported_date">Date</th>
+          <th data-field="divested">Business</th>
+          <th data-field="kind">Kind</th>
+          <th data-field="mentions">Mentions</th>
+          <th data-field="source_url">Source</th>
+          <th data-field="evidence">Evidence</th>
+        </tr></thead>
+        <tbody data-draw="div-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="lineage-card" data-embeddable>
+    <h2>Inherited deal history</h2>
+    <p class="sub">Deals made by companies this one later absorbed, found in their financial statements or tender-offer filings. For example, Oracle filed PeopleSoft's statements after the takeover, which name PeopleSoft's own purchase of J.D. Edwards.</p>
+    <div class="tablewrap">
+      <table id="lineage-table" data-source="lineage" data-row-key="id">
+        <thead><tr>
+          <th data-field="via">Via</th>
+          <th data-field="target">Company it acquired</th>
+          <th data-field="dates">Date</th>
+          <th data-field="source_url">Source</th>
+          <th data-field="evidence">Evidence</th>
+        </tr></thead>
+        <tbody data-draw="lineage-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="coverage-card" data-embeddable>
+    <h2>What this run covered</h2>
+    <p class="lede" data-draw="coverage-text">—</p>
+  </section>
+
+  <details class="card" id="method">
+    <summary>How this was produced, and what it does not cover</summary>
+    <ul>
+      <li>Every filing the SEC lists for the company is inventoried. Text documents are downloaded and stored with a SHA-256 hash; images and archives are recorded with a reason instead of being skipped silently.</li>
+      <li>A grammar-based extractor reads each sentence for completed acquisitions with a date and a named target. Agreements, options and strategy prose are kept as lower tiers rather than discarded.</li>
+      <li>A review layer re-ranks doubtful mentions instead of deleting them: another company's deal, a holder buying the company's own shares, contract boilerplate, reporting-period dates.</li>
+      <li>An agreement is linked to a closing stated a sentence or two later. "Expected to close" stays announced.</li>
+      <li>Subsidiaries come from Exhibit 21 tables. Exhibit 21 lists significant subsidiaries at one fiscal year end; it is disclosure evidence, not proof of current ownership.</li>
+      <li>Only the company's own SEC filings are read. Small private deals that were never disclosed, and companies that file no Exhibit 21 (foreign filers such as Constellation, on Form 40-F), will not appear.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.hx = {
+  co() { return dash.params().company || 'ORCL'; },
+  rows(id) { const d = dash.data(id); return d.status === 'ok' ? d.data.filter((r) => r.company === hx.co()) : []; },
+  state(id) { return dash.data(id).status; },
+  company() { const d = dash.data('companies'); return d.status === 'ok' ? d.data.find((r) => r.company === hx.co()) : null; },
+  int: d3.format(','),
+  mark(el, field, text) {
+    const s = document.createElement('span');
+    s.dataset.source = 'companies'; s.dataset.field = field; s.dataset.where = 'company=' + encodeURIComponent(hx.co());
+    s.textContent = text;
+    el.replaceChildren(s);
+  },
+  link(url, label) {
+    if (!url || !/^https?:\/\//.test(url)) { const s = document.createElement('span'); s.textContent = label || '—'; return s; }
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; return a;
+  },
+  td(text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; if (text instanceof Node) td.append(text); else td.textContent = text ?? '—'; return td; },
+  emptyRow(tbody, cols, msg) { const tr = document.createElement('tr'); const td = hx.td(msg, 'muted'); td.colSpan = cols; tr.append(td); tbody.replaceChildren(tr); },
+  unskeleton(el, id) { if (hx.state(id) !== 'loading') el.classList.remove('dash-skeleton'); },
+  statusColor(s) { return { Completed: dash.colors[0], Announced: dash.colors[1], Listed: dash.colors[2] }[s] || 'var(--cds-chart-muted)'; },
+  subsQuery: '',
+};
+
+document.querySelectorAll('#subs-search').forEach((inp) => {
+  inp.addEventListener('input', () => { hx.subsQuery = inp.value.trim().toLowerCase(); dash.draw('subs-rows'); dash.draw('subs-count'); });
+});
+
+dash.draw('company-pick', (sel) => {
+  const d = dash.data('companies');
+  const list = d.status === 'ok' ? d.data : [];
+  sel.replaceChildren(...list.map((r) => new Option(`${r.name} (${r.ticker})`, r.company)));
+  sel.value = hx.co();
+  sel.onchange = () => {
+    hx.subsQuery = '';
+    document.querySelectorAll('#subs-search').forEach((i) => { i.value = ''; });
+    dash.setParams({ company: sel.value });
+  };
+});
+
+// Header and tiles: one company row, marked by company.
+const one = (name, field, fmt = (v) => v ?? '—') => dash.draw(name, (el) => {
+  const c = hx.company();
+  if (!c) { el.textContent = hx.state('companies') === 'error' ? 'Couldn’t load' : '—'; hx.unskeleton(el, 'companies'); return; }
+  hx.mark(el, field, fmt(c[field]));
+  hx.unskeleton(el, 'companies');
+});
+one('h-name', 'name');
+one('h-sec', 'sec_name');
+one('h-cik', 'ciks');
+one('l-filings', 'filings', hx.int);
+one('l-completed', 'deals_completed', hx.int);
+one('l-subs', 'subsidiaries', hx.int);
+one('l-div', 'divestitures', hx.int);
+one('t-filings', 'filings', hx.int);
+one('t-docs', 'documents_read', hx.int);
+one('t-completed', 'deals_completed', hx.int);
+one('t-earliest', 'earliest_deal_year', (v) => v ?? '—');
+one('t-announced', 'deals_announced', hx.int);
+one('t-pending', 'pending_closings', hx.int);
+one('t-subs', 'subsidiaries', hx.int);
+one('t-div', 'divestitures', hx.int);
+
+dash.draw('t-subs-note', (el) => {
+  const c = hx.company();
+  if (!c) { el.textContent = '—'; return; }
+  if (!c.subsidiaries_as_of) { el.textContent = 'No Exhibit 21: this company files as a foreign issuer'; return; }
+  const s = document.createElement('span');
+  s.dataset.source = 'companies'; s.dataset.field = 'subsidiaries_as_of'; s.dataset.where = 'company=' + encodeURIComponent(hx.co());
+  s.textContent = 'As of ' + c.subsidiaries_as_of;
+  el.replaceChildren(s);
+});
+
+dash.draw('subs-asof', (el) => {
+  const c = hx.company();
+  el.textContent = c && c.subsidiaries_as_of ? c.subsidiaries_as_of : 'no list on file';
+});
+
+dash.draw('bench-rows', (tbody) => {
+  const st = hx.state('bench');
+  if (st === 'error') return hx.emptyRow(tbody, 5, 'Couldn’t load the benchmark.');
+  if (st !== 'ok') return tbody.replaceChildren();
+  const rows = hx.rows('bench');
+  if (!rows.length) return hx.emptyRow(tbody, 5, 'No hand-verified list for this company yet.');
+  tbody.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.id;
+    tr.append(hx.td(r.test), hx.td(hx.int(r.gold), 'num'), hx.td(hx.int(r.found), 'num'),
+              hx.td(r.pct == null ? '—' : r.pct + '%', 'num'), hx.td(r.note || '', 'muted'));
+    return tr;
+  }));
+});
+
+dash.draw('timeline-legend', (el) => {
+  el.replaceChildren(...['Completed', 'Announced', 'Listed'].map((s) => {
+    const span = document.createElement('span'); const sw = document.createElement('span');
+    sw.className = 'sw'; sw.style.background = hx.statusColor(s);
+    span.append(sw, document.createTextNode(s === 'Listed' ? 'Listed only' : s)); return span;
+  }));
+});
+
+dash.draw('timeline', {
+  mount(el) { el.replaceChildren(); const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; return { tip }; },
+  update(el, { tip }) {
+    hx.unskeleton(el, 'deals');
+    el.querySelectorAll('svg, p').forEach((n) => n.remove());
+    const st = hx.state('deals');
+    if (st === 'error') { const p = document.createElement('p'); p.className = 'err'; p.textContent = 'Couldn’t load the deals.'; el.append(p); return; }
+    const rows = hx.rows('deals').filter((r) => r.year);
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = st === 'ok' ? 'No dated deals found.' : '—'; el.append(p); return; }
+    if (!tip.isConnected) el.append(tip);
+    const W = el.clientWidth || 600, lanes = ['Completed', 'Announced', 'Listed'];
+    const m = { t: 8, r: 16, b: 28, l: 84 }, laneH = 58, H = m.t + m.b + laneH * lanes.length;
+    const yrs = d3.extent(rows, (r) => r.year);
+    const x = d3.scaleLinear().domain([yrs[0] - 0.5, yrs[1] + 0.5]).range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(lanes).range([m.t, H - m.b]).padding(0.1);
+    const svg = d3.select(el).insert('svg', ':first-child').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', `${rows.length} deals by year and status`);
+    const span = yrs[1] - yrs[0] + 1, every = Math.max(1, Math.ceil(span / Math.max(2, Math.floor((W - m.l) / 46))));
+    const ticks = d3.range(yrs[0], yrs[1] + 1).filter((v) => (v - yrs[0]) % every === 0);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d3.format('d')).tickSizeOuter(0));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0).tickFormat((s) => s === 'Listed' ? 'Listed only' : s)).select('.domain').remove();
+    const groups = d3.group(rows, (r) => r.status, (r) => r.year);
+    const pts = [];
+    for (const [s, byYear] of groups) for (const [yr, list] of byYear) list.forEach((r, i) => {
+      const n = list.length, cols = Math.max(1, Math.ceil(n / 6));
+      const col = Math.floor(i / 6), row = i % 6, rowsInCol = Math.min(6, n - col * 6);
+      pts.push({ r, cx: x(yr) + (col - (cols - 1) / 2) * 9, cy: y(s) + y.bandwidth() / 2 + (row - (rowsInCol - 1) / 2) * 8.5 });
+    });
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (p) => p.cx).attr('cy', (p) => p.cy).attr('r', 4)
+      .style('fill', (p) => hx.statusColor(p.r.status)).style('cursor', 'pointer')
+      .on('pointerenter pointermove', (ev, p) => {
+        tip.replaceChildren();
+        const b = document.createElement('b'); b.textContent = p.r.target;
+        const s = document.createElement('div'); s.className = 'muted'; s.textContent = `${p.r.status} · ${p.r.date || p.r.year}`;
+        tip.append(b, s); tip.hidden = false;
+        const [px, py] = d3.pointer(ev, el);
+        tip.style.left = Math.min(px + 12, el.clientWidth - 220) + 'px'; tip.style.top = (py + 12) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  },
+});
+
+dash.draw('deal-rows', (tbody) => {
+  const st = hx.state('deals');
+  if (st === 'error') return hx.emptyRow(tbody, 6, 'Couldn’t load the deals.');
+  if (st !== 'ok') return tbody.replaceChildren();
+  const rows = hx.rows('deals');
+  if (!rows.length) return hx.emptyRow(tbody, 6, 'No acquisitions found in this company’s filings.');
+  tbody.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.id;
+    const status = document.createElement('div');
+    const pill = document.createElement('span'); pill.className = 'pill' + (r.status === 'Completed' ? ' ok' : r.status === 'Announced' ? ' warn' : '');
+    pill.textContent = r.status === 'Listed' ? 'Listed only' : r.status; status.append(pill);
+    const add = (t) => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; status.append(s); };
+    if (r.closing_linked) add('Closing linked');
+    if (r.expected_closing) add('Expected: ' + r.expected_closing);
+    if (r.date_conflict) add('Dates disagree');
+    if (r.stake) add(r.stake + ' stake');
+    const src = document.createElement('div');
+    src.append(hx.link(r.source_url, r.source_form || 'Filing'));
+    if (r.source_filing_date) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = r.source_filing_date; src.append(s); }
+    tr.append(hx.td(r.date || '—', 'nowrap'), hx.td(r.target), hx.td(status), hx.td(hx.int(r.mentions), 'num'), hx.td(src, 'nowrap'), hx.td(r.evidence || '', 'ev'));
+    return tr;
+  }));
+});
+
+dash.draw('ex21-chart', {
+  mount(el) { el.replaceChildren(); const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; return { tip }; },
+  update(el, { tip }) {
+    hx.unskeleton(el, 'ex21_history');
+    el.querySelectorAll('svg, p').forEach((n) => n.remove());
+    const st = hx.state('ex21_history');
+    if (st === 'error') { const p = document.createElement('p'); p.className = 'err'; p.textContent = 'Couldn’t load the Exhibit 21 history.'; el.append(p); return; }
+    const parse = d3.utcParse('%Y-%m-%d');
+    const rows = hx.rows('ex21_history').map((r) => ({ ...r, d: parse(r.filing_date) })).filter((r) => r.d).sort((a, b) => a.d - b.d);
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = st === 'ok' ? 'No Exhibit 21 in this company’s filings.' : '—'; el.append(p); return; }
+    if (!tip.isConnected) el.append(tip);
+    const W = el.clientWidth || 400, H = 220, m = { t: 10, r: 14, b: 26, l: 44 };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.d)).range([m.l, W - m.r]);
+    if (rows.length === 1) x.domain([d3.utcYear.offset(rows[0].d, -1), d3.utcYear.offset(rows[0].d, 1)]);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.subsidiaries)]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).insert('svg', ':first-child').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Subsidiaries listed in each Exhibit 21 over time');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat('')).select('.domain').remove();
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l) / 70))).tickSizeOuter(0));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s'))).select('.domain').remove();
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.5)
+      .attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r.subsidiaries)));
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.subsidiaries)).attr('r', 3.5)
+      .style('fill', dash.colors[0]).style('cursor', 'pointer')
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.replaceChildren();
+        const b = document.createElement('b'); b.textContent = hx.int(r.subsidiaries) + ' entities';
+        const s = document.createElement('div'); s.className = 'muted'; s.textContent = `${r.form} filed ${r.filing_date}`;
+        tip.append(b, s); tip.hidden = false;
+        const [px, py] = d3.pointer(ev, el);
+        tip.style.left = Math.min(px + 12, el.clientWidth - 200) + 'px'; tip.style.top = (py + 12) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  },
+});
+
+const subsMatching = () => hx.rows('subsidiaries').filter((r) => !hx.subsQuery ||
+  (r.name || '').toLowerCase().includes(hx.subsQuery) || (r.jurisdiction || '').toLowerCase().includes(hx.subsQuery));
+dash.draw('subs-rows', (tbody) => {
+  const st = hx.state('subsidiaries');
+  if (st === 'error') return hx.emptyRow(tbody, 2, 'Couldn’t load the subsidiaries.');
+  if (st !== 'ok') return tbody.replaceChildren();
+  const rows = subsMatching();
+  if (!rows.length) return hx.emptyRow(tbody, 2, hx.rows('subsidiaries').length ? 'No entity matches that filter.' : 'No Exhibit 21 list for this company.');
+  tbody.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.id;
+    tr.append(hx.td(r.name), hx.td(r.jurisdiction || '—', 'muted'));
+    return tr;
+  }));
+});
+dash.draw('subs-count', (el) => {
+  if (hx.state('subsidiaries') !== 'ok') { el.textContent = ''; return; }
+  const all = hx.rows('subsidiaries').length, n = subsMatching().length;
+  el.textContent = all ? (n === all ? `${hx.int(all)} entities` : `${hx.int(n)} of ${hx.int(all)}`) : '';
+});
+
+dash.draw('div-rows', (tbody) => {
+  const st = hx.state('divestitures');
+  if (st === 'error') return hx.emptyRow(tbody, 6, 'Couldn’t load the divestitures.');
+  if (st !== 'ok') return tbody.replaceChildren();
+  const rows = hx.rows('divestitures').slice().sort((a, b) => (b.first_disclosed || '').localeCompare(a.first_disclosed || ''));
+  if (!rows.length) return hx.emptyRow(tbody, 6, 'No sales or spin-offs found in this company’s filings.');
+  tbody.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.id;
+    const src = document.createElement('div'); src.append(hx.link(r.source_url, r.source_form || 'Filing'));
+    const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'First filed ' + (r.first_disclosed || '—'); src.append(s);
+    const biz = document.createElement('div'); biz.append(document.createTextNode(r.divested));
+    if (r.buyer) { const b = document.createElement('span'); b.className = 'tag'; b.textContent = 'To ' + r.buyer; biz.append(b); }
+    tr.append(hx.td(r.reported_date || '—', 'nowrap'), hx.td(biz), hx.td(r.kind), hx.td(hx.int(r.mentions), 'num'), hx.td(src, 'nowrap'), hx.td(r.evidence || '', 'ev'));
+    return tr;
+  }));
+});
+
+dash.draw('lineage-rows', (tbody) => {
+  const st = hx.state('lineage');
+  if (st === 'error') return hx.emptyRow(tbody, 5, 'Couldn’t load the inherited history.');
+  if (st !== 'ok') return tbody.replaceChildren();
+  const rows = hx.rows('lineage');
+  if (!rows.length) return hx.emptyRow(tbody, 5, 'None found for this company.');
+  tbody.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.id;
+    tr.append(hx.td(r.via || '—'), hx.td(r.target), hx.td(r.dates || '—', 'nowrap'), hx.td(hx.link(r.source_url, r.source_form || 'Filing'), 'nowrap'), hx.td(r.evidence || '', 'ev'));
+    return tr;
+  }));
+});
+
+dash.draw('coverage-text', (el) => {
+  const c = hx.company();
+  if (!c) { el.textContent = '—'; return; }
+  const n = document.createElement('span');
+  n.dataset.source = 'companies'; n.dataset.field = 'low_yield_filings_not_fetched'; n.dataset.where = 'company=' + encodeURIComponent(hx.co());
+  n.textContent = hx.int(c.low_yield_filings_not_fetched);
+  const parts = [];
+  if (c.deal_forms_complete) parts.push(document.createTextNode('Every deal-bearing filing (annual and quarterly reports, 8-Ks, proxies, registration and tender-offer filings) was downloaded and read.'));
+  else parts.push(document.createTextNode('Most deal-bearing filings were read; some of the oldest are still to be downloaded, so early deals may be missing.'));
+  if (c.low_yield_filings_not_fetched > 0) parts.push(document.createTextNode(' '), n, document.createTextNode(' low-yield filings, such as insider Form 4s, were not downloaded; they rarely mention deals.'));
+  if (!c.subsidiaries_as_of) parts.push(document.createTextNode(' This company files no Exhibit 21, so it has no subsidiary list here.'));
+  el.replaceChildren(...parts);
+});
+</script>

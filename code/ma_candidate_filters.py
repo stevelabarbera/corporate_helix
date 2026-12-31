@@ -13,6 +13,9 @@ Rules (each learned from a benchmark miss, see tests/test_ma_candidate_filters.p
   own_securities  'stockholders that acquired the Company's securities' -> WEAK
   period_date     'during the 13 weeks ended July 30, 2022, the Company acquired' -> WEAK
                   (a reporting-period end, not the deal date; other mentions carry the real date)
+  period_header   'May 31, 2007 Fiscal 2005 Acquisitions', '(Continued) February 28, 2019 (Unaudited)':
+                  a statement or table heading date -> the date is dropped, the mention kept (undated)
+  procurement     'the Company purchased approximately $1,205,000 of property and services' -> WEAK
   period_word     target 'Fiscal' ('first quarter of Fiscal 2022') -> WEAK
   page_header     'Contents ORACLE CORPORATION' (a 'Table of Contents' running header) -> prefix removed
   geo_descriptor  'Columbia, Maryland-based Micros' -> target 'Micros'; a bare place ('India') -> WEAK
@@ -45,7 +48,7 @@ _TRAIL_DEFINED = re.compile(r"\s*\((?:the\s+)?[\"“”][^\"“”]{1,40}[\"“�
 _ROLE_TERMS = {"company", "company parent", "parent", "purchaser", "purchaser parent", "buyer", "seller",
                "sellers", "merger sub", "merger subsidiary", "target", "acquiror", "acquirer", "holdco",
                "investor", "purchasers", "the company", "surviving corporation", "shareholder", "stockholder"}
-_LEGAL_BOILER_HEADS = {"vie", "vies", "yen", "dollar", "dollars", "euro", "euros", "currency", "offer", "transaction", "transactions", "head", "merger", "lien", "liens", "act", "agreement", "agreements", "law", "laws", "regulation",
+_LEGAL_BOILER_HEADS = {"certificate", "certificates", "vie", "vies", "yen", "dollar", "dollars", "euro", "euros", "currency", "offer", "transaction", "transactions", "head", "merger", "lien", "liens", "act", "agreement", "agreements", "law", "laws", "regulation",
                        "regulations", "rule", "rules", "code", "commission", "court", "plaintiff", "plaintiffs",
                        "class", "complaint", "encumbrance", "encumbrances", "closing", "date", "section"}
 _OWN_SEC = re.compile(r"\b(?:the\s+)?(?:Company|Registrant|Corporation|Issuer)[’']s\s+(?:[\w-]+\s+){0,3}"
@@ -202,6 +205,18 @@ def apply_filters(candidates: list[dict], own_names: list[str], doc_text=None, i
             _review(c, "real_estate", "purchase of land/facilities, not a company"); hit("real_estate"); continue
         if own_stock_re and own_stock_re.search(ev):
             _review(c, "own_securities", "a holder buying the registrant's own shares"); hit("own_securities"); continue
+        if rd and rd in ev:
+            at = ev.find(rd)
+            after, before = ev[at + len(rd): at + len(rd) + 25], ev[max(0, at - 15): at]
+            if re.match(r"\s*(?:\(Unaudited\)|Fiscal\s+(?:19|20)\d\d\b)", after) or re.search(r"\(Continued\)\s*$", before):
+                # The deal is real ('as if we had acquired Aconex'); only the date is not its date.
+                c["date_note"] = f"'{rd}' heads a statement or table; not used as the deal date"
+                c["reported_date"] = rd = None
+                c.setdefault("review_filters", []).append("period_header"); hit("period_header")
+        vat2 = ev.find(c.get("predicate") or "\0")
+        if vat2 >= 0 and re.match(r"\s+(?:approximately\s+|about\s+)?\$\s?[\d,.]+\s*(?:million|billion|thousand)?\s+(?:of|in|worth of)\s",
+                                  ev[vat2 + len(c.get("predicate") or ""): vat2 + 80]):
+            _review(c, "procurement", "a purchase of goods or services by amount, not of a company"); hit("procurement"); continue
         if _OWN_SEC.search(ev):
             _review(c, "own_securities", "describes the registrant's own securities"); hit("own_securities"); continue
         if doc_text is not None:
@@ -239,7 +254,10 @@ def apply_filters(candidates: list[dict], own_names: list[str], doc_text=None, i
             orgs = [m.group(1).strip() for m in _ORG_BEFORE.finditer(ev[:verb_at])
                     if not re.search(r"\bwith\s*$", ev[:m.start(1)])]
             orgs = [o for o in orgs if o.casefold() not in sellers]
-            said = _NAMED_BUYER_VERB.search(ev[:verb_at]) if narrative else None
+            said = _NAMED_BUYER_VERB.search(ev[:verb_at])
+            # Outside narrative forms only the explicit 'X announced that it had ... acquired' shape counts.
+            if said and not narrative and not re.search(r"\bannounced\s+that\s+it\b", ev[said.start(): verb_at]):
+                said = None
             if said:
                 orgs.append(re.sub(r"^(?:On|In|At|By|During|Under|As|Then)\s+", "", said.group(1)))
             orgs = [o for o in orgs if name_tokens(o) and not (name_tokens(o) <= name_tokens(tgt))]

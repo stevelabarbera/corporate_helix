@@ -224,7 +224,9 @@ def reconcile(report: dict) -> dict:
     for g in groups + pending:
         ms = [mention(c) for c in g["members"]]
         ann = [mention(c) for c in g.get("announcements", [])]
-        completed = g["day"] is not None
+        # A STRONG mention ('as if we had acquired Aconex') is a completion even when
+        # its only date was dropped as a statement heading; the date stays None.
+        completed = g["day"] is not None or any(c.get("signal_tier") == "STRONG" for c in g["members"])
         # Display name: the longest clean name (a clause like "Company acquired all of ... X" never wins).
         counts = collections.Counter(m["target_as_written"] for m in ms + ann)
         clause = lambda n: len(re.findall(r"\b[a-z]{2,}\b", n)) >= 3
@@ -240,10 +242,11 @@ def reconcile(report: dict) -> dict:
         conflicts = []
         if conflict_dates:
             conflicts.append({"field": "reported_date", "values": conflict_dates})
-        if g.get("folded_dates"):
-            main = [d for d in dates if d not in g["folded_dates"]]
+        folded = [d for d in g.get("folded_dates", []) if d and parse_date(d)]   # undated mentions carry no date to compare
+        if folded:
+            main = [d for d in dates if d not in folded]
             conflicts.append({"field": "reported_date",
-                              "values": sorted(set(main[:1] + g["folded_dates"]), key=lambda d: parse_date(d))})
+                              "values": sorted(set(main[:1] + folded), key=lambda d: parse_date(d))})
             dated = [parse_date(d) for d in main] or dated
         conflicts = [c for i, c in enumerate(conflicts) if c not in conflicts[:i]]
         if len(stakes) > 1:
