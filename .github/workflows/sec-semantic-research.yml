@@ -8,6 +8,7 @@ on:
       - "code/helix_ma.py"
       - "code/sec_corpus_issuer.py"
       - "tests/test_helix_ma_fetch_completeness.py"
+      - "tests/test_helix_ma_end_to_end.py"
       - "tests/test_helix_company_root_resolution.py"
       - "tests/test_sec_transaction_context_v*.py"
       - "tests/test_portable_sec_corpus_replay.py"
