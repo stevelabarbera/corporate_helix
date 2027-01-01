@@ -38,7 +38,7 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Install spaCy and trained English model
         run: |
-          python -m pip install tldextract "spacy>=3.8,<3.9" pytest
+          python -m pip install tldextract beautifulsoup4 "spacy>=3.8,<3.9" pytest
           python -m spacy download en_core_web_sm
           python - <<'PY'
           import spacy
