@@ -81,7 +81,7 @@ def coverage_totals(rows):
 
 def fetch_resolved(row, *, retry_not_found=False, retry_failed=False):
     states = row["document_states"]
-    resolved = (row["ready_documents"] +
+    resolved = (row["ready_documents"] + states.get("DEFERRED_NON_TEXT", 0) +
                 (0 if retry_not_found else states.get("NOT_FOUND", 0)) +
                 (0 if retry_failed else states.get("FAILED", 0)))
     return (row["listing_status"] == "ENUMERATED" and row["documents"] > 0

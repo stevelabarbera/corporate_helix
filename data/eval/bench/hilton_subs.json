@@ -1,0 +1,62 @@
+{
+  "company": "Hilton Worldwide Holdings Inc.",
+  "ex21_filings_archived": 16,
+  "ex21_filings_parsed": 16,
+  "ex21_years": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "not_archived": [],
+  "lists": [
+    {
+      "list": "exhibit21_older_user_copy",
+      "gold": 938,
+      "matched_filing": {
+        "filing_date": "2013-11-27",
+        "form": "S-1/A",
+        "accession": "0001193125-13-455793",
+        "filename": "d593452dex211.htm",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312513455793/d593452dex211.htm"
+      },
+      "parsed_rows": 938,
+      "found": 938,
+      "recall": 1.0,
+      "precision": 1.0,
+      "union_found": 938,
+      "missing": [],
+      "extra_in_filing": []
+    },
+    {
+      "list": "exhibit21_newer_user_copy",
+      "gold": 386,
+      "matched_filing": {
+        "filing_date": "2026-02-11",
+        "form": "10-K",
+        "accession": "0001585689-26-000007",
+        "filename": "ex211-202510ksubsidiariesex.htm",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568926000007/ex211-202510ksubsidiariesex.htm"
+      },
+      "parsed_rows": 387,
+      "found": 386,
+      "recall": 1.0,
+      "precision": 0.9974,
+      "union_found": 386,
+      "missing": [],
+      "extra_in_filing": [
+        "Hilton International Malaysia Sdn Bhd"
+      ]
+    }
+  ]
+}

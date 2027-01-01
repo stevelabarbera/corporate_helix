@@ -1,0 +1,513 @@
+{
+  "cik": "0001585689",
+  "documents_scanned": 1368,
+  "divestiture_leads": [
+    {
+      "divested": "Hilton HHonors",
+      "kinds": [
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "October 2013",
+      "first_disclosed": "2013-10-18",
+      "mention_count": 18,
+      "mentions": [
+        {
+          "kind": "sale",
+          "divested": "Hilton HHonors",
+          "buyer": null,
+          "reported_date": "October 2013",
+          "evidence": "Recent Events In October 2013, we sold Hilton HHonors points to American Express Travel Related Services Company, Inc., or Amex, and Citibank, N.A., or Citi, for $400 million and $250 million, respectively, in cash.",
+          "start_char": 221030,
+          "end_char": 221053,
+          "form": "S-1/A",
+          "filing_date": "2013-10-18",
+          "accession": "0001193125-13-403840",
+          "filename": "d593452ds1a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312513403840/d593452ds1a.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton HHonors",
+          "buyer": null,
+          "reported_date": "October 2013",
+          "evidence": "Recent Events In October 2013, we sold Hilton HHonors points to American Express Travel Related Services Company, Inc.",
+          "start_char": 226881,
+          "end_char": 226904,
+          "form": "S-1/A",
+          "filing_date": "2013-11-08",
+          "accession": "0001193125-13-435529",
+          "filename": "d593452ds1a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312513435529/d593452ds1a.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton HHonors",
+          "buyer": null,
+          "reported_date": "October 2013",
+          "evidence": "Additionally, the contractual maturities of our long-term debt and non-recourse debt as of September 30, 2013 would have been as follows: Year (in millions) 2013 (remaining) $ 40 2014 126 2015 149 2016 698 2017 171 Thereafter 13,115 14,299 Less: Discount (38) Total long-term debt and non-recourse debt $ 14,261 Hilton HHonors Point Sales In October 2013, we sold Hilton HHonors points to American Express Travel Related Services Company, Inc.",
+          "start_char": 978067,
+          "end_char": 978090,
+          "form": "S-1/A",
+          "filing_date": "2013-11-08",
+          "accession": "0001193125-13-435529",
+          "filename": "d593452ds1a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312513435529/d593452ds1a.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton HHonors",
+          "buyer": null,
+          "reported_date": "October 2013",
+          "evidence": "Recent Events In October 2013, we sold Hilton HHonors points to American Express Travel Related Services Company, Inc.",
+          "start_char": 233130,
+          "end_char": 233153,
+          "form": "S-1/A",
+          "filing_date": "2013-11-27",
+          "accession": "0001193125-13-455793",
+          "filename": "d593452ds1a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312513455793/d593452ds1a.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton HHonors",
+          "buyer": null,
+          "reported_date": "October 2013",
+          "evidence": "Additionally, the contractual maturities of our long-term debt and non-recourse debt as of September 30, 2013 would have been as follows: Year (in millions) 2013 (remaining) $ 40 2014 126 2015 149 2016 698 2017 171 Thereafter 13,115 14,299 Less: Discount (38) Total long-term debt and non-recourse debt $ 14,261 Hilton HHonors Point Sales In October 2013, we sold Hilton HHonors points to American Express Travel Related Services Company, Inc.",
+          "start_char": 999136,
+          "end_char": 999159,
+          "form": "S-1/A",
+          "filing_date": "2013-11-27",
+          "accession": "0001193125-13-455793",
+          "filename": "d593452ds1a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312513455793/d593452ds1a.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "Waldorf Astoria New York",
+      "kinds": [
+        "agreement_to_sell",
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "October 2014",
+      "first_disclosed": "2014-10-31",
+      "mention_count": 32,
+      "mentions": [
+        {
+          "kind": "agreement_to_sell",
+          "divested": "Waldorf Astoria New York",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "As recently announced, Hilton Worldwide entered into an agreement to sell the Waldorf Astoria New York hotel for $1.95 billion .",
+          "start_char": 6796,
+          "end_char": 6859,
+          "form": "8-K",
+          "filing_date": "2014-10-31",
+          "accession": "0001445305-14-004638",
+          "filename": "q32014earningsrelease.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000144530514004638/q32014earningsrelease.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Waldorf Astoria New York",
+          "buyer": null,
+          "reported_date": "December 31, 2014",
+          "evidence": "In addition, we will be required to make payment in full of our $525 million mortgage loan upon closing of the sale of the Waldorf Astoria New York hotel, which is currently scheduled for December 31, 2014.",
+          "start_char": 113990,
+          "end_char": 114042,
+          "form": "10-Q",
+          "filing_date": "2014-10-31",
+          "accession": "0001445305-14-004646",
+          "filename": "q32014hwhfsandmda.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000144530514004646/q32014hwhfsandmda.htm"
+        },
+        {
+          "kind": "agreement_to_sell",
+          "divested": "Waldorf Astoria New York",
+          "buyer": null,
+          "reported_date": "October 2014",
+          "evidence": "Additionally, in October 2014, we announced that we have entered into an agreement to sell the Waldorf Astoria New York for $1.95 billion and that we will enter into a management agreement with the buyer for a 100-year term.",
+          "start_char": 27658,
+          "end_char": 27721,
+          "form": "S-1/A",
+          "filing_date": "2014-11-03",
+          "accession": "0001193125-14-392706",
+          "filename": "d785734ds1a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312514392706/d785734ds1a.htm"
+        },
+        {
+          "kind": "agreement_to_sell",
+          "divested": "Waldorf Astoria New York",
+          "buyer": null,
+          "reported_date": "October 2014",
+          "evidence": "Additionally, in October 2014, we announced that we have entered into an agreement to sell the Waldorf Astoria New York for $1.95 billion and that we will enter into a management agreement with the buyer for a 100-year term.",
+          "start_char": 23326,
+          "end_char": 23389,
+          "form": "424B4",
+          "filing_date": "2014-11-05",
+          "accession": "0001193125-14-396786",
+          "filename": "d785734d424b4.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312514396786/d785734d424b4.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Waldorf Astoria New York",
+          "buyer": null,
+          "reported_date": "December 31, 2014",
+          "evidence": "In addition, we will be required to make payment in full of our $525 million mortgage loan upon closing of the sale of the Waldorf Astoria New York hotel, which is currently scheduled for December 31, 2014.",
+          "start_char": 358441,
+          "end_char": 358494,
+          "form": "S-4/A",
+          "filing_date": "2014-11-19",
+          "accession": "0001193125-14-418446",
+          "filename": "d785237ds4a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312514418446/d785237ds4a.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "Hilton Sydney",
+      "kinds": [
+        "agreement_to_sell",
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "April 2015",
+      "first_disclosed": "2015-04-29",
+      "mention_count": 13,
+      "mentions": [
+        {
+          "kind": "agreement_to_sell",
+          "divested": "Hilton Sydney",
+          "buyer": null,
+          "reported_date": "April 2015",
+          "evidence": "In April 2015, we entered into an agreement to sell the Hilton Sydney for A$ 442 million Australian Dollars, which is payable in cash at closing and is subject to customary pro rations and adjustments.",
+          "start_char": 85456,
+          "end_char": 85508,
+          "form": "10-Q",
+          "filing_date": "2015-04-29",
+          "accession": "0001585689-15-000060",
+          "filename": "q12015hwhfsandmda.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568915000060/q12015hwhfsandmda.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton Sydney",
+          "buyer": null,
+          "reported_date": "July 2015",
+          "evidence": "ies — — (513 ) (85 ) 157 (441 ) Effect of exchange rate changes on cash and cash equivalents — — — 1 — 1 Net decrease in cash and cash equivalents — — (37 ) (12 ) — (49 ) Cash and cash equivalents, beginning of period — — 329 265 — 594 Cash and cash equivalents, end of period $ — $ — $ 292 $ 253 $ — $ 545 Note 20 : Subsequent Events In July 2015, we completed the sale of the Hilton Sydney for a purchase price of 442 million AUD and at closing, we entered into a management agreement with a 50 -year term, including extensions solely at our option, with the buyer.",
+          "start_char": 97536,
+          "end_char": 97576,
+          "form": "10-Q",
+          "filing_date": "2015-07-29",
+          "accession": "0001585689-15-000080",
+          "filename": "q22015hwhfsandmda.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568915000080/q22015hwhfsandmda.htm"
+        },
+        {
+          "kind": "agreement_to_sell",
+          "divested": "Hilton Sydney",
+          "buyer": null,
+          "reported_date": "April 2015",
+          "evidence": "The results of operations from these properties included in the condensed consolidated statements of operations were as follows: Three Months Ended Six Months Ended June 30, 2015 June 30, 2015 (in millions) Total revenues $ 89 $ 144 Income before income taxes 19 34 Note 4 : Assets Held for Sale and Disposals Hilton Sydney In April 2015, we entered into an agreement to sell the Hilton Sydney, a wholly owned hotel, for a purchase price of 442 million Australian Dollars (\"AUD\") (equivalent to $339 million as of June 30, 2015), which is payable in cash at closing and is subject to customary pro ra",
+          "start_char": 22352,
+          "end_char": 22403,
+          "form": "10-Q",
+          "filing_date": "2015-07-29",
+          "accession": "0001585689-15-000080",
+          "filename": "q22015hwhfsandmda.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568915000080/q22015hwhfsandmda.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton Sydney",
+          "buyer": null,
+          "reported_date": "July 2015",
+          "evidence": "Note 4 : Disposals Hilton Sydney In July 2015, we completed the sale of the Hilton Sydney for a purchase price of 442 million Australian Dollars (\"AUD\") (equivalent to $340 million as of the closing date).",
+          "start_char": 24195,
+          "end_char": 24235,
+          "form": "10-Q",
+          "filing_date": "2015-10-28",
+          "accession": "0001585689-15-000112",
+          "filename": "q32015hwhfsandmda.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568915000112/q32015hwhfsandmda.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton Sydney",
+          "buyer": null,
+          "reported_date": "July 2015",
+          "evidence": "Note 4 : Disposals Hilton Sydney In July 2015, we completed the sale of the Hilton Sydney for a purchase price of 442 million Australian dollars (\"AUD\") (equivalent to $340 million as of the closing date).",
+          "start_char": 354517,
+          "end_char": 354557,
+          "form": "10-K",
+          "filing_date": "2016-02-26",
+          "accession": "0001585689-16-000161",
+          "filename": "a2015hwh10-k.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568916000161/a2015hwh10-k.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "Park Hotels & Resorts Inc",
+      "kinds": [
+        "spin_off"
+      ],
+      "buyers": [],
+      "earliest_reported_date": null,
+      "first_disclosed": "2017-02-15",
+      "mention_count": 1,
+      "mentions": [
+        {
+          "kind": "spin_off",
+          "divested": "Park Hotels & Resorts Inc",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "The Company completed the spin-off of Park Hotels & Resorts Inc. (\"Park\") and Hilton Grand Vacations Inc.",
+          "start_char": 511,
+          "end_char": 564,
+          "form": "8-K",
+          "filing_date": "2017-02-15",
+          "accession": "0001585689-17-000036",
+          "filename": "a2016-q4earningsrelease.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568917000036/a2016-q4earningsrelease.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "HGV",
+      "kinds": [
+        "spin_off"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "January 2017",
+      "first_disclosed": "2017-04-13",
+      "mention_count": 4,
+      "mentions": [
+        {
+          "kind": "spin_off",
+          "divested": "HGV",
+          "buyer": null,
+          "reported_date": "January 2017",
+          "evidence": "Wang became the President & CEO of HGV in January 2017 when we completed the spin-off of HGV. CD&A ROADMAP 1.",
+          "start_char": 120374,
+          "end_char": 120420,
+          "form": "DEF 14A",
+          "filing_date": "2017-04-13",
+          "accession": "0001193125-17-122064",
+          "filename": "d525199ddef14a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312517122064/d525199ddef14a.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "HGV",
+          "buyer": null,
+          "reported_date": "January 2017",
+          "evidence": "Wang became the President & CEO of HGV in January 2017 when we completed the spin-off of HGV. To the extent that HGV awards Mr.",
+          "start_char": 157752,
+          "end_char": 157786,
+          "form": "DEF 14A",
+          "filing_date": "2017-04-13",
+          "accession": "0001193125-17-122064",
+          "filename": "d525199ddef14a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312517122064/d525199ddef14a.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "HGV",
+          "buyer": null,
+          "reported_date": "January 2017",
+          "evidence": "Wang became the President & CEO of HGV in January 2017 when we completed the spin-off of HGV. Executive Summary 2016 Company Performance Highlights of our 2016 achievements included the following: • Successfully completed the spin-offs of our Timeshare and Real Estate businesses in January 2017 • Adjusted EBITDA was $2,975 million compared to $2,879 million for the prior year (see “Prospectus Summary—Su",
+          "start_char": 401488,
+          "end_char": 401539,
+          "form": "S-4",
+          "filing_date": "2017-06-23",
+          "accession": "0001193125-17-211816",
+          "filename": "d379102ds4.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312517211816/d379102ds4.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "HGV",
+          "buyer": null,
+          "reported_date": "January 2017",
+          "evidence": "Wang became the President & CEO of HGV in January 2017 when we completed the spin-off of HGV. To the extent that HGV awards Mr.",
+          "start_char": 435295,
+          "end_char": 435329,
+          "form": "S-4",
+          "filing_date": "2017-06-23",
+          "accession": "0001193125-17-211816",
+          "filename": "d379102ds4.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312517211816/d379102ds4.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "Wyndham Hotels & Resorts",
+      "kinds": [
+        "spin_off"
+      ],
+      "buyers": [],
+      "earliest_reported_date": null,
+      "first_disclosed": "2019-03-29",
+      "mention_count": 4,
+      "mentions": [
+        {
+          "kind": "spin_off",
+          "divested": "Wyndham Hotels & Resorts",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "and completed the spin-off of Wyndham Hotels & Resorts, Inc.",
+          "start_char": 370717,
+          "end_char": 370767,
+          "form": "S-4",
+          "filing_date": "2019-03-29",
+          "accession": "0001193125-19-092835",
+          "filename": "d644142ds4.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312519092835/d644142ds4.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "Wyndham Hotels & Resorts",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "and completed the spin-off of Wyndham Hotels & Resorts, Inc.",
+          "start_char": 112875,
+          "end_char": 112925,
+          "form": "DEF 14A",
+          "filing_date": "2019-03-29",
+          "accession": "0001193125-19-091400",
+          "filename": "d685494ddef14a.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000119312519091400/d685494ddef14a.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "Wyndham Hotels & Resorts",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "and completed the spin-off of Wyndham Hotels & Resorts, Inc.",
+          "start_char": 488688,
+          "end_char": 488738,
+          "form": "S-4",
+          "filing_date": "2019-09-20",
+          "accession": "0001628280-19-011858",
+          "filename": "a2019s-4.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000162828019011858/a2019s-4.htm"
+        },
+        {
+          "kind": "spin_off",
+          "divested": "Wyndham Hotels & Resorts",
+          "buyer": null,
+          "reported_date": null,
+          "evidence": "(a timeshare business) and completed the spin-off of Wyndham Hotels & Resorts, Inc.",
+          "start_char": 93881,
+          "end_char": 93931,
+          "form": "DEF 14A",
+          "filing_date": "2020-04-24",
+          "accession": "0001585689-20-000097",
+          "filename": "a2020proxy.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568920000097/a2020proxy.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    },
+    {
+      "divested": "Hilton Odawara Resort & Spa",
+      "kinds": [
+        "sale"
+      ],
+      "buyers": [],
+      "earliest_reported_date": "September 2019",
+      "first_disclosed": "2019-10-23",
+      "mention_count": 11,
+      "mentions": [
+        {
+          "kind": "sale",
+          "divested": "Hilton Odawara Resort & Spa",
+          "buyer": null,
+          "reported_date": "September 30, 2019",
+          "evidence": "During the three months ended September 30, 2019, the Company completed the sale of the Hilton Odawara Resort & Spa and subsequently entered into a 30-year management contract with the purchaser of the hotel.",
+          "start_char": 3943,
+          "end_char": 4001,
+          "form": "8-K",
+          "filing_date": "2019-10-23",
+          "accession": "0001585689-19-000153",
+          "filename": "a2019-q3earningsrelease.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568919000153/a2019-q3earningsrelease.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton Odawara Resort & Spa",
+          "buyer": null,
+          "reported_date": "September 2019",
+          "evidence": "Note 3: Disposal In September 2019, we completed the sale of the Hilton Odawara Resort & Spa (\"Hilton Odawara\") for a price of 13 billion Japanese yen (equivalent to $ 122 million as of the closing date) and subsequently entered into a 30-year management contract with the purchaser of the hotel.",
+          "start_char": 59215,
+          "end_char": 59287,
+          "form": "10-Q",
+          "filing_date": "2019-10-23",
+          "accession": "0001585689-19-000154",
+          "filename": "hlt-20190930.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568919000154/hlt-20190930.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton Odawara",
+          "buyer": null,
+          "reported_date": "September 2019",
+          "evidence": "In September 2019, we recognized a gain upon completion of the sale of the Hilton Odawara. See Note 3: \"Disposal\" in our unaudited condensed consolidated financial statements for additional information.",
+          "start_char": 141187,
+          "end_char": 141242,
+          "form": "10-Q",
+          "filing_date": "2019-10-23",
+          "accession": "0001585689-19-000154",
+          "filename": "hlt-20190930.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568919000154/hlt-20190930.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton Odawara Resort & Spa",
+          "buyer": null,
+          "reported_date": "December 31, 2019",
+          "evidence": "During the year ended December 31, 2019, the Company completed the sale of the Hilton Odawara Resort & Spa (the \"Hilton Odawara\") and subsequently entered into a 30-year management contract with the purchaser of the hotel.",
+          "start_char": 3870,
+          "end_char": 3946,
+          "form": "8-K",
+          "filing_date": "2020-02-11",
+          "accession": "0001585689-20-000010",
+          "filename": "a2019-q4earningsrelease.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568920000010/a2019-q4earningsrelease.htm"
+        },
+        {
+          "kind": "sale",
+          "divested": "Hilton Odawara Resort & Spa",
+          "buyer": null,
+          "reported_date": "September 2019",
+          "evidence": "Note 3: Disposal In September 2019, we completed the sale of the Hilton Odawara Resort & Spa for a price of 13 billion Japanese yen (equivalent to $ 122 million as of the closing date) and subsequently entered into a 30-year management contract with the purchaser of the hotel.",
+          "start_char": 373973,
+          "end_char": 374027,
+          "form": "10-K",
+          "filing_date": "2020-02-11",
+          "accession": "0001585689-20-000013",
+          "filename": "hlt-20191231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568920000013/hlt-20191231.htm"
+        }
+      ],
+      "review_status": "REVIEW",
+      "asm_scope_change_authorized": false
+    }
+  ],
+  "note": "Pattern-based v0. Leads for review; not proof that a business left the group."
+}

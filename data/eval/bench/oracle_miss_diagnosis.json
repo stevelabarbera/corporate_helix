@@ -1,0 +1,242 @@
+{
+ "found": [
+  "The Agile Company",
+  "Cerner",
+  "Aconex",
+  "NetSuite",
+  "Opower",
+  "Textura",
+  "Micros Systems",
+  "GreenBytes",
+  "Responsys",
+  "Tekelec",
+  "Acme Packet",
+  "Eloqua",
+  "Xsigo Systems",
+  "Taleo",
+  "RightNow Technologies",
+  "Pillar Data Systems",
+  "Art Technology Group",
+  "PhaseForward",
+  "Sun Microsystems",
+  "BEA Systems",
+  "Agile Software Corporation",
+  "Lodestar Corporation",
+  "Hyperion Solutions Corporation",
+  "Stellent Inc",
+  "SPL WorldGroup",
+  "MetaSolv",
+  "Portal Software",
+  "Siebel Systems",
+  "I-flex Solutions",
+  "Profit Logic",
+  "PeopleSoft",
+  "Collaxa"
+ ],
+ "visible_missed": {
+  "Oracle Financial Services Software": [
+   "10-K",
+   "10-Q"
+  ],
+  "Datalogix": [
+   "10-K"
+  ],
+  "TOA Technologies": [
+   "10-K"
+  ],
+  "LiveLOOK": [
+   "10-K"
+  ],
+  "BlueKai": [
+   "10-K"
+  ],
+  "Bitzer Mobile": [
+   "10-K"
+  ],
+  "Compendium": [
+   "SC TO-C"
+  ],
+  "Endeca": [
+   "10-K",
+   "DEFA14A",
+   "PX14A6G"
+  ],
+  "GoAhead Software": [
+   "10-K"
+  ],
+  "InQuira": [
+   "10-K",
+   "DEFA14A"
+  ],
+  "Ksplice": [
+   "10-K"
+  ],
+  "AmberPoint": [
+   "10-K",
+   "DEFA14A"
+  ],
+  "Convergin": [
+   "10-K"
+  ],
+  "Silver Creek Systems": [
+   "10-K",
+   "8-K/A"
+  ],
+  "SOPHOI": [
+   "DEFA14A"
+  ],
+  "HyperRoll": [
+   "10-K"
+  ],
+  "GoldenGate Software": [
+   "10-K",
+   "8-K/A"
+  ],
+  "Conformia": [
+   "DEFA14A"
+  ],
+  "Advanced Visual Technology": [
+   "10-K"
+  ],
+  "Primavera": [
+   "10-K",
+   "8-K",
+   "8-K/A",
+   "DEF 14A",
+   "SC TO-C",
+   "SC TO-T"
+  ],
+  "Skywire Software": [
+   "10-K"
+  ],
+  "Moniforce": [
+   "DEFA14A"
+  ],
+  "Bridgestream": [
+   "10-K",
+   "8-K/A"
+  ],
+  "Demantra": [
+   "10-K",
+   "8-K",
+   "DEFA14A",
+   "SC TO-C"
+  ],
+  "HotSip": [
+   "DFAN14A"
+  ],
+  "360Commerce": [
+   "DEFA14A"
+  ],
+  "Thor Technologies": [
+   "10-K"
+  ],
+  "Innobase": [
+   "10-K"
+  ],
+  "G-Log": [
+   "10-K",
+   "8-K",
+   "S-4/A",
+   "SC TO-C"
+  ],
+  "Context Media": [
+   "425"
+  ],
+  "Times Ten": [
+   "10-K",
+   "425",
+   "DEFA14A",
+   "DFAN14A",
+   "SC TO-C"
+  ],
+  "Triple": [
+   "8-K"
+  ],
+  "Steltor": [
+   "10-K"
+  ],
+  "Tinoway": [
+   "10-K"
+  ],
+  "E-Travel": [
+   "10-K"
+  ],
+  "Treasury Services Corporation": [
+   "10-K"
+  ]
+ },
+ "never_in_sec": [
+  "add insights.b",
+  "Verenia",
+  "GloriaFood",
+  "CrowdTwist",
+  "Talari Networks",
+  "DataFox",
+  "goBalto",
+  "Indize",
+  "Data Science",
+  "Volcado",
+  "Grapeshot",
+  "OxygenSystems",
+  "SparkineData",
+  "Zenedge",
+  "Moat",
+  "Wercker",
+  "Apiary",
+  "Dyn",
+  "Palerra",
+  "LogFire",
+  "Crosswise",
+  "Ravello Systems",
+  "AddThis",
+  "StackEngine",
+  "Maxymiser",
+  "Cloudmonkey",
+  "Front Porch Digital",
+  "Corente",
+  "Nirvanix",
+  "BigMachines",
+  "Nimbula",
+  "DataRaker",
+  "Instantis",
+  "SelectMind",
+  "Skire",
+  "Involver",
+  "Collective Intellect",
+  "Virtue",
+  "ClearTrial",
+  "FatWire Software",
+  "Datanomic",
+  "Ndevr",
+  "Prepaid Software",
+  "Market2lead",
+  "Secemo",
+  "Virtual Iron Software",
+  "Relsys International",
+  "Haley (RuleBurst Holdings)",
+  "AdminServe",
+  "Captovation",
+  "Bharosa, Inc",
+  "Tangosol Inc",
+  "Sonopsis",
+  "Telephony@Work",
+  "Net4Cal",
+  "Sleepycat Software",
+  "Temposoft",
+  "OctetString",
+  "Phoas Corporation",
+  "SiteWorks",
+  "FileFish",
+  "Netforce Corporation",
+  "InDiCast Corporation",
+  "TopLink",
+  "Carlton Corporation",
+  "ConCentra Corporation",
+  "Thinking Machines Corporation",
+  "Geodan EDT",
+  "Clear Thinking Technology",
+  "IRI Software",
+  "Rdb division of Digital Equipment Corporation"
+ ]
+}

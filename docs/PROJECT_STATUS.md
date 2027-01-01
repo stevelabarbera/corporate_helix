@@ -1,9 +1,53 @@
 # Corporate Helix — Project status and session handoff
 
-**Last reviewed:** 2026-12-11  
-**Current phase:** SEC comprehensive local corpus and full-document analysis (accepted architecture; implementation pending)  
-**Next work item:** Constellation end-to-end SEC filing/attachment ingestion, then full-document extraction  
+**Last reviewed:** 2026-12-26  
+**Current phase:** Demo path — one command from company to evidence-backed M&A report (`code/helix_ma.py`, PR #22)  
+**Next work item:** Gold lists for 3–5 demo companies (Helix M&A gold lists Sheet); per-company report pages; precision pass on large US filers  
 **Status convention:** This is a planning/handoff snapshot, not a claim that unverified local work or branches are merged.
+
+## Four-company bench test (Oracle, Yum, Hilton, Signet) — 2026-12-26 (cloud session)
+
+Gold lists supplied by the user (`data/eval_gold/bench_*.json`; Exhibit 21 copies plus deal/brand lists). Scores in `data/eval/bench/`.
+
+**Subsidiaries (new `code/sec_exhibit21.py`, scored by `code/score_subsidiaries_against_gold.py`):** every list matched its source filing — Oracle FY2010 425/426 (the one miss is a paste artifact, "nGate" for "GoldenGate"), Yum 186/186, Hilton older 938/938 (from the Nov-2013 pre-IPO S-1/A) and newer 386/386, Signet 17/17 and 18/18.
+
+**M&A recall:** Signet 4/4 (+ Ultra Stores, Rocksbox, Sasmat stake, Gaborone factory, Service Jewelry & Repair — real, not in gold); Yum 1/1 (Habit) + Little Sheep, QuikOrder, franchise buy-backs; Tenable 6/6 and CrowdStrike 10/11 unchanged; Oracle 32/139. Oracle split: 71 gold deals never appear in Oracle's SEC filings (small private buys — SEC-only ceiling), 36 appear but are missed (mostly named only in lists, exhibit/plan titles or press-release exhibits; see `data/eval/bench/oracle_miss_diagnosis.json`).
+
+**New stages (all after the cached parser, so no corpus re-parse):**
+- `code/ma_candidate_filters.py` — precision review layer; re-tiers to WEAK with a named rule, never drops: markup cleanup, defined terms/role placeholders, legal boilerplate, period-end dates, own securities, quoted speech, tender-offer subject company, acquiree financial statements (inherited lineage), third-party buyers (Exhibit 21 group, acronyms and previously acquired companies count as own).
+- Reconcile: signing/closing fold (≤120 days, flagged conflict), same-day shared-word merge, clean display names, undated post-closing announcements attach.
+- `code/sec_acquisition_lists.py` — deals named in lists ("our acquisitions of A, B and C"); confirms records or adds `LISTED` review records.
+- `code/sec_divestiture_leads.py` (v0) — sales/spin-offs: Yum LJS/A&W 2011, China spin 2016, KFC Russia 2023, Pizza Hut 2026; Hilton Park/HGV 2017, Waldorf NY, Hilton Sydney.
+- Report adds `exhibit21`, `inherited_lineage` (Oracle → PeopleSoft → J.D. Edwards, Annuncio, SkillsVillage), `divestiture_leads`, `complete_for_deal_forms`. S-1/F-1/Form 10 now high-yield fetch forms.
+
+**Known gaps:** divestiture buyers rarely captured; pre-1997 Yum brands (PepsiCo era) not in Yum's filings; Signet pre-2008 (Signet Group plc) and 28 Oracle Systems filings not fetched; Oracle extras still include Siebel's own deals (UpShot, Eontec) and Sun's MySQL as COMPLETED rather than lineage.
+
+## One-command M&A report, validated on three issuers — 2026-12-19 (cloud session)
+
+`python3 code/helix_ma.py <name|ticker|CIK>` (PR #22) runs: SEC front door
+(`sec_company_lookup.py`, PR #20, merged) → full submissions inventory →
+prioritized, resumable fetch (reuses `sec_corpus_fetch`/`sec_corpus_issuer`;
+opt-in `defer_non_text` records images/archives/index/XBRL-viewer files as
+`DEFERRED_NON_TEXT` with reasons) → cached semantic analysis → per-transaction
+reconcile → exploratory GLEIF LEI leads → `data/eval/helix_ma/<cik>/report.json`
+plus report-page data. Score with `code/score_ma_against_gold.py`.
+
+| Issuer | Filings | Gold recall | Notes |
+| --- | --- | --- | --- |
+| Tenable (TENB) | 906, all fetched in ~15 min | **6/6** (was 1/6) | + Eureka, Vulcan Cyber, Apex (real, newer than gold) |
+| CrowdStrike (CRWD) | 1,364 in ~25 min | **11/11** by name (scorer shows naming variants) | + Payload Security, Pangea, XM Cyber; Zscaler announced (Form 425) |
+| Constellation | 77 | — | 6 → 10 transactions (Maximus businesses, Topicus, Allscripts hospitals, Black Knight) |
+
+Extractor changes driving this: proper-name direct objects ("we acquired
+Alsid"), month-year dates, possessive targets, ANNOUNCED tier; precision
+guards for procurement, issuer's own securities, financing/underwriting
+language, ownership forms (3/4/5, 13D/G capped at WEAK), markup/generic
+names, and issuer self-references. GLEIF Level 1/2 indexes rebuilt in the
+cloud from the 2026-12-18 golden copy (3,532,720 entities, 0 skipped).
+
+Known gaps: gold lists are thin/partly stale (Tenable Indegy date likely
+wrong in gold); `test_helix_company_root_resolution` NTT expectation predates
+the conservative identity policy (1 failing test).
 
 ## Persistent transient SEC error handled — 2026-12-18
 
