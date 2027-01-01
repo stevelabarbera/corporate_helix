@@ -89,11 +89,11 @@ def refresh_inventory(db: str, cik: str, ua: str, archive_dir: str) -> dict:
 
 
 # -------------------------------------------------------------------- 3. fetch
-def fetch_prioritized(db: str, cik: str, ua: str, archive_dir: str, minutes: float, delay: float) -> dict:
+def fetch_prioritized(db: str, cik: str, ua: str, archive_dir: str, minutes: float, delay: float, *, fast_fetch: bool = False) -> dict:
     from sec_corpus_fetch import SecFetcher, fetch_accession
     from sec_corpus_issuer import fetch_resolved, inventory
     rows = inventory(db, cik)
-    todo = [r for r in rows if not fetch_resolved(r)]
+    todo = [r for r in rows if not fetch_resolved(r, include_deferred=fast_fetch)]
     # Highest-yield tier first; newest first within a tier.
     tiers: dict[int, list] = {}
     for r in todo:
@@ -107,7 +107,7 @@ def fetch_prioritized(db: str, cik: str, ua: str, archive_dir: str, minutes: flo
             break
         try:
             fetch_accession(db, cik, r["accession"], archive_dir, fetcher, retry_failed=False,
-                            defer_non_text=True)
+                            defer_non_text=fast_fetch)
             done += 1
         except Exception as exc:  # recorded by fetch_accession where possible
             errors += 1
@@ -115,9 +115,11 @@ def fetch_prioritized(db: str, cik: str, ua: str, archive_dir: str, minutes: flo
         if done and done % 25 == 0:
             log(f"fetched {done}/{len(ordered)} pending filings")
     after = inventory(db, cik)
-    pending = [r for r in after if not fetch_resolved(r)]
+    pending = [r for r in after if not fetch_resolved(r, include_deferred=fast_fetch)]
     by_tier = {f"tier{t}_pending": sum(1 for r in pending if form_tier(r["form"]) == t) for t in (1, 2, 3)}
     return {"filings": len(after), "fetched_this_run": done, "errors": errors,
+            "fetch_mode": "FAST_DEFER_NON_TEXT" if fast_fetch else "COMPLETE_ARCHIVE",
+            "deferred_documents": sum(r["document_states"].get("DEFERRED_NON_TEXT", 0) for r in after),
             "pending_filings": len(pending), **by_tier}
 
 
@@ -283,6 +285,7 @@ def main():
     ap.add_argument("--analyze-minutes", type=float, default=15)
     ap.add_argument("--delay", type=float, default=0.12, help="seconds between SEC requests (SEC limit is 10/s)")
     ap.add_argument("--skip-fetch", action="store_true", help="analyze what is already archived")
+    ap.add_argument("--fast-fetch", action="store_true", help="opt-in: inventory but defer non-text and XBRL derivatives; not a complete archive")
     ap.add_argument("--user-agent", default=os.environ.get("SEC_USER_AGENT"))
     ap.add_argument("--model", default="en_core_web_sm")
     a = ap.parse_args()
@@ -308,15 +311,17 @@ def main():
         log("refreshing SEC submissions inventory")
         stats["inventory"] = refresh_inventory(a.db, cik, a.user_agent, a.archive_dir)
         log(f"fetching documents (budget {a.fetch_minutes:g} min, high-yield forms first)")
-        stats["fetch"] = fetch_prioritized(a.db, cik, a.user_agent, a.archive_dir, a.fetch_minutes, a.delay)
+        stats["fetch"] = fetch_prioritized(a.db, cik, a.user_agent, a.archive_dir, a.fetch_minutes, a.delay, fast_fetch=a.fast_fetch)
         log(f"fetch: {stats['fetch']}")
     else:
         # Not fetching this run: still report what was never downloaded, so a
         # report is never labelled complete while filings are missing.
         from sec_corpus_issuer import fetch_resolved, inventory
         rows = inventory(a.db, cik)
-        pend = [r for r in rows if not fetch_resolved(r)]
+        pend = [r for r in rows if not fetch_resolved(r, include_deferred=a.fast_fetch)]
         stats["fetch"] = {"filings": len(rows), "fetched_this_run": 0, "pending_filings": len(pend),
+                          "fetch_mode": "FAST_DEFER_NON_TEXT" if a.fast_fetch else "COMPLETE_ARCHIVE",
+                          "deferred_documents": sum(r["document_states"].get("DEFERRED_NON_TEXT", 0) for r in rows),
                           **{f"tier{t}_pending": sum(1 for r in pend if form_tier(r["form"]) == t) for t in (1, 2, 3)}}
     log(f"analyzing documents (budget {a.analyze_minutes:g} min for new documents)")
     corpus = analyze_corpus(a.db, cik, a.model, max_seconds=a.analyze_minutes * 60)
@@ -378,12 +383,14 @@ def main():
                    "former_names": issuer["other_edgar_names"], "resolved_by": look["rule"]},
         "run": stats,
         "complete": (corpus["summary"]["dispositions"].get("PENDING_ANALYSIS", 0) == 0
-                     and stats.get("fetch", {}).get("pending_filings", 0) == 0),
+                     and stats.get("fetch", {}).get("pending_filings", 0) == 0
+                     and stats.get("fetch", {}).get("deferred_documents", 0) == 0),
         # Deal-bearing forms (tier 1-2) all fetched and analyzed; only low-yield
         # forms (insider Form 4s, 13F, S-8 ...) may remain.
         "complete_for_deal_forms": (corpus["summary"]["dispositions"].get("PENDING_ANALYSIS", 0) == 0
                                     and stats.get("fetch", {}).get("tier1_pending", 0) == 0
-                                    and stats.get("fetch", {}).get("tier2_pending", 0) == 0),
+                                    and stats.get("fetch", {}).get("tier2_pending", 0) == 0
+                                    and stats.get("fetch", {}).get("deferred_documents", 0) == 0),
         **{k: tx[k] for k in ("merge_rule", "transactions", "unresolved_mentions", "non_strong_counts", "warning")},
         "self_references": self_refs,
         "inherited_lineage": lineage,
