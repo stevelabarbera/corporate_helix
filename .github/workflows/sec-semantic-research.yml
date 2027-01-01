@@ -55,6 +55,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_portable_sec_corpus_replay.py' -v
           python -m unittest discover -s tests -p 'test_helix_ma_fetch_completeness.py' -v
           python tests/test_helix_company_root_resolution.py
+      - name: Inspect end-to-end archived-issuer smoke report
+        run: python -m pytest -q -s tests/test_helix_ma_end_to_end.py
       - name: Run full repository pytest suite
         run: |
           python -m pytest -q tests
