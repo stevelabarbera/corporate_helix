@@ -17,9 +17,15 @@ VERSION = "SEMANTIC_MA_DEPENDENCY_V1"
 _ACTIONS = {"acquire": "ACQUIRE", "purchase": "PURCHASE", "buy": "PURCHASE"}
 _CORPORATE_INSTRUMENTS = {"share", "stock", "equity", "interest", "stake", "business", "company"}
 _FINANCIAL_INSTRUMENTS = {"debenture", "bond", "note", "warrant", "option", "dividend"}
+# "purchased goods and services from certain investors" is procurement, not M&A.
+_PROCUREMENT_OBJECTS = {"good", "goods", "service", "services", "supply", "supplies", "material",
+                        "materials", "inventory", "license", "licenses", "subscription"}
 _GEO_DESCRIPTOR = re.compile(r"^(?:[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s+based\s+")
-_DATE = re.compile(r"(?:January|February|March|April|May|June|July|August|"
-                   r"September|October|November|December)\s+\d{1,2},?\s+\d{4}",re.I)
+_MONTH_RE = (r"(?:January|February|March|April|May|June|July|August|"
+             r"September|October|November|December)")
+# Full dates first; month-year ("In April 2021") is how US 10-K notes date
+# acquisitions. The reported string keeps its own precision.
+_DATE = re.compile(_MONTH_RE + r"\s+\d{1,2},?\s+\d{4}|" + _MONTH_RE + r",?\s+\d{4}\b")
 _PERCENT = re.compile(r"\b\d{1,3}(?:\.\d+)?\s*%")
 
 def _collect_nounish(span):
@@ -73,6 +79,33 @@ _MONTHS = {"january","february","march","april","may","june","july","august",
 # completed transaction. Kept as evidence, tiered CONDITIONAL.
 _CONDITIONAL = re.compile(r"\b(?:option to|right to|at its option|entitled to|has the right|call option|put option)\b",re.I)
 
+# Financing/underwriting language uses "agree to purchase" for securities,
+# not companies; a "target" ending in one of these words is not a company.
+_FINANCING_CONTEXT = re.compile(r"underwrit|selling stockholder|major holder|pro rata|lender|"
+                                r"credit agreement|public offering|notes due|indenture|unregistered sales|"
+                                r"repurchase|tender offer for|related part", re.I)
+_GENERIC_HEADS = {"share","shares","security","securities","loan","loans","underwriter","underwriters",
+                  "stockholder","stockholders","holder","holders","acquisition","acquisitions","lender",
+                  "lenders","note","notes","interest","interests","asset","assets","business","businesses",
+                  "company","companies","entity","entities","party","parties","seller","sellers","buyer",
+                  "director","directors","officer","officers","plan","plans","espp","rsu","rsus","form",
+                  "table","fact","person","persons","series","refusal","sales","amount","amortization",
+                  "investor","investors","affiliate","affiliates","trust","fund","funds"}
+
+_OWN_SECURITIES = re.compile(r"\bshares of (?:our|its)\b|\b(?:our|its)\s+(?:[\w-]+\s+){0,5}"
+                             r"(?:common|preferred|capital|convertible)\s+(?:stock|shares)\b", re.I)
+
+def _generic_name(name):
+    if "<" in (name or "") or ">" in (name or ""):
+        return True   # markup fragment from an XML/HTML document, never a name
+    if re.match(r"\s*[\d$%]", name or "") or "%" in (name or ""):
+        return True   # "100%of", "$43.8 million": numbers glued to words
+    words=re.findall(r"[A-Za-z]+",name or "")
+    if not words or words[-1].lower() in _GENERIC_HEADS:
+        return True
+    # A one-word "name" that is an accounting line item ("Property").
+    return len(words)==1 and words[0].lower().rstrip("s") in _ACCOUNTING_TERMS
+
 def _signal_tier(verb, sentence, date, primary_target):
     """Reviewer ranking only; never drops a candidate (no silent omission).
 
@@ -82,13 +115,51 @@ def _signal_tier(verb, sentence, date, primary_target):
     """
     if _CONDITIONAL.search(sentence.text):
         return "CONDITIONAL"
+    if primary_target and _generic_name(primary_target):
+        return "WEAK"
+    if _FINANCING_CONTEXT.search(sentence.text):
+        return "WEAK"
+    # Someone buying "shares of our ... stock" is a purchase of the issuer's
+    # own securities (investors, insiders), never an acquisition target.
+    after=sentence.doc.text[verb.idx:sentence.end_char]
+    if _OWN_SECURITIES.search(after):
+        return "WEAK"
+    # "entered into a definitive agreement to acquire X", "agreed to acquire X":
+    # an announced intent, not a completed transaction.
+    if verb.tag_=="VB" and any(c.dep_=="aux" and c.lower_=="to" for c in verb.children):
+        head=verb.head
+        if head.lemma_.casefold() in _ANNOUNCE_HEADS or any(
+                t.lemma_.casefold() in {"agreement","agree"} for t in sentence[max(sentence.start,verb.i-6):verb.i]):
+            return "ANNOUNCED" if primary_target else "WEAK"
     # Capitalized predicate = table row label/heading ('Acquired'), not prose.
     if date and primary_target and verb.tag_ in {"VBD","VBN"} and not verb.text[:1].isupper():
         return "STRONG"
     return "WEAK"
 
+_ANNOUNCE_HEADS = {"agree","agreement","sign","enter","announce"}
+
 _NAME_PUNCT = {"(", ")", "&", "-", ".", ",", "'s"}
 _LEGAL_SUFFIX = re.compile(r"^(?:B\.?V\.?|N\.?V\.?|Inc\.?|LLC|Ltd\.?|Limited|GmbH|AG|S\.?A\.?|plc|Corp\.?|Corporation|Co\.?|L\.?P\.?|S\.?r\.?l\.?|AB|Oy|A/S|SAS|Pty)$", re.I)
+
+# Capitalized line-item nouns in financial statements are not company names.
+_ACCOUNTING_TERMS = {
+    "property","equipment","plant","license","licence","software","asset","goodwill",
+    "intangible","technology","inventory","land","building","facility","patent",
+    "trademark","customer","relationship","right","lease","receivable","liability",
+    "revenue","service","product","content","data","domain","ip","portfolio","contract",
+    "account","statement","note","schedule","balance","fund","cash","security","loan","share",
+}
+
+def _namey(t, sentence):
+    """Proper noun, or a capitalized mid-sentence noun the small model
+    mis-tags (e.g. 'we acquired Accurics' -> NOUN). Months never count."""
+    if t.lower_ in _MONTHS:
+        return False
+    if t.pos_=="PROPN":
+        return True
+    return (t.pos_=="NOUN" and t.text[:1].isupper() and t.i!=sentence.start
+            and not t.is_stop and t.lemma_.lower() not in _ACCOUNTING_TERMS and t.lemma_.lower() not in _CORPORATE_INSTRUMENTS
+            and t.lemma_.lower() not in _FINANCIAL_INSTRUMENTS)
 
 def _name_run(token, sentence):
     """Parse-independent fallback: contiguous proper-name run from token.
@@ -102,16 +173,24 @@ def _name_run(token, sentence):
     like ', a US-based vertical market software provider' are excluded.
     Returns exact source surface text or None.
     """
-    if token.pos_ != "PROPN" or token.lower_ in _MONTHS:
+    if not _namey(token, sentence) and not _LEGAL_SUFFIX.match(token.text):
         return None
     doc=token.doc
     # The dependency head may be the *last* token of a compound name
     # (e.g. 'U.A.' in '... Holdings Cooperatief U.A.'); extend left over
     # the contiguous proper-noun prefix first.
     start=token.i
-    while (start-1 >= sentence.start and doc[start-1].pos_=="PROPN"
-           and doc[start-1].lower_ not in _MONTHS):
-        start-=1
+    while start-1 >= sentence.start:
+        prev=doc[start-1]
+        if _namey(prev, sentence):
+            start-=1
+        elif (prev.text=="," and _LEGAL_SUFFIX.match(doc[start].text)
+              and start-2 >= sentence.start and _namey(doc[start-2], sentence)):
+            start-=2   # "Bit Discovery, Inc.": suffix after a comma
+        else:
+            break
+    if start==token.i and _LEGAL_SUFFIX.match(token.text):
+        return None    # a bare legal suffix is never a name
     end=token.i+1
     i=token.i+1
     while i < sentence.end:
@@ -119,7 +198,7 @@ def _name_run(token, sentence):
         nxt=doc[i+1] if i+1 < sentence.end else None
         if t.lower_ in _MONTHS:
             break
-        if t.pos_=="PROPN" or _LEGAL_SUFFIX.match(t.text):
+        if _namey(t, sentence) or _LEGAL_SUFFIX.match(t.text):
             end=i+1
         elif t.lower_ in {"based","-based"} and nxt is not None and nxt.pos_=="PROPN":
             pass
@@ -186,6 +265,10 @@ def extract_semantic_candidates(text, *, nlp):
             targets=[]
             for obj in objects:
                 targets.extend(_walk_of_chain(obj))
+                # "100% of Bit Discovery's equity": the possessor of the
+                # instrument is the target.
+                for t in list(_walk_of_chain(obj))+[obj]:
+                    targets.extend(c for c in t.children if c.dep_=="poss" and c.pos_=="PROPN")
                 if obj.lemma_.lower() not in _CORPORATE_INSTRUMENTS and obj.lemma_.lower() not in _FINANCIAL_INSTRUMENTS:
                     targets.append(obj)
             # Some parsers attach 'of WideOrbit' to the verb or a prep
@@ -205,22 +288,33 @@ def extract_semantic_candidates(text, *, nlp):
                         target_names.append(run)
                     # Primary target must follow the predicate; text before
                     # it is usually a heading or the buyer, not the target.
-                    if run and run_start > verb.i and run not in run_names:
-                        run_names.append(run)
+                    if run and run_start > verb.i and run not in [r for _, r in run_names]:
+                        run_names.append((run_start, run))
                 name=_participant_surface(candidate,sentence)
                 name=_GEO_DESCRIPTOR.sub("",name).strip()
                 if name and name not in target_names:
                     target_names.append(name)
             # 'acquired X' can have an entity as direct object, but a
             # generic "acquired intangibles" must not be converted to M&A.
-            excluded=any(t.lemma_.lower() in _FINANCIAL_INSTRUMENTS for t in objects)
+            excluded=any(t.lemma_.lower() in _FINANCIAL_INSTRUMENTS or t.lower_ in _PROCUREMENT_OBJECTS
+                         or t.lemma_.lower() in _PROCUREMENT_OBJECTS for t in objects)
             corporate_clue=any(t.lemma_.lower() in _CORPORATE_INSTRUMENTS for t in sentence)
+            # "we acquired Alsid": a proper-name direct object is itself a
+            # company clue. Common-noun objects ("acquired intangible assets",
+            # "acquired licenses") still need an explicit corporate word.
+            if not corporate_clue:
+                corporate_clue=any((_namey(o,sentence) or _LEGAL_SUFFIX.match(o.text))
+                                   and o.lemma_.lower() not in _FINANCIAL_INSTRUMENTS
+                                   and _name_run(o,sentence) for o in objects)
             if excluded or not corporate_clue or not target_names:
                 continue
             date=_reported_date(sentence,verb)
             percent=_PERCENT.search(sent_text)
             # Spacy sentence offsets are absolute to full original text.
-            primary=(max(run_names,key=len) if run_names else None)
+            # Nearest name after the predicate ("acquire Zscaler, the pioneer
+            # of Zero Trust SASE" -> Zscaler); longest breaks ties.
+            named=[x for x in run_names if not _generic_name(x[1])]
+            primary=(min(named,key=lambda x:(x[0],-len(x[1])))[1] if named else None)
             candidates.append({
                 "detector_version":VERSION,
                 "event_type":"ACQUISITION_CANDIDATE",

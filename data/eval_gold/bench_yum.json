@@ -1,0 +1,786 @@
+{
+  "company": "Yum! Brands, Inc.",
+  "ciks": [
+    "0001041061"
+  ],
+  "note": "User-provided benchmark (2026-12-26), compiled from SEC Exhibit 21 copies and public deal lists; not independently re-verified.",
+  "subsidiaries": [
+    {
+      "list": "exhibit21_user_copy",
+      "entities": [
+        {
+          "name": "A.C.N. 003 190 163 Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "A.C.N. 003 190 172 Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "A.C.N. 003 273 854 Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "A.C.N. 054 055 917 Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "A.C.N. 054 121 416 Pty. Ltd. f/k/a Pizza Hut Australia Pty Limited f/k/a ACN 054 121 416 Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "A.C.N. 085 239 961 Pty. Ltd. (SA1)",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "A.C.N. 085 239 998 Pty. Ltd. (SA2)",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "A.C.N. 107 434 882 Pty Limited f/k/a/ Yum! Restaurants KFC Australia Services Pty Ltd f/k/a Yum! Restaurants Australia Services Pty Ltd",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "A.C.N. 108 123 502 Pty Limited f/k/a/ Yum! Restaurants New Zealand Services Pty. Ltd",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "ABR Insurance Company",
+          "jurisdiction": "Vermont"
+        },
+        {
+          "name": "Ashton Fried Chicken Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Cyprus Caramel Restaurants Limited",
+          "jurisdiction": "Cyprus"
+        },
+        {
+          "name": "Finger Lickin' Chicken Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "GCTB, LLC f/k/a GCTB, Inc.",
+          "jurisdiction": "Virginia"
+        },
+        {
+          "name": "Gloucester Properties Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Inventure Restaurantes Ltda.",
+          "jurisdiction": "Brazil"
+        },
+        {
+          "name": "Kentucky Fried Chicken (Germany) Restaurant Holdings GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Kentucky Fried Chicken (Great Britain) Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Kentucky Fried Chicken (Great Britain) Services Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Kentucky Fried Chicken Canada Company",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Kentucky Fried Chicken International Holdings, LLC f/k/a Kentucky Fried Chicken International Holdings, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Kentucky Fried Chicken Limited f/k/a Norfolk Fast Foods Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Kentucky Fried Chicken Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "KFC (Pty) Ltd f/k/a Yum Restaurants International (Proprietary) Limited",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "KFC Advertising, Ltd.",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "KFC Asia LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "KFC Brasil Publicidade e Propaganda Ltda",
+          "jurisdiction": "Brazil"
+        },
+        {
+          "name": "KFC Chamnord SAS",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "KFC Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "KFC Europe S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "KFC France SAS",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "KFC Global Holdings, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "KFC Holding Co.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "KFC Holding SAS",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "KFC Holdings B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "KFC Intermediate Holdings S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "KFC International Finance Company S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "KFC International Holdings I S.à r.l. f/k/a Yum! Finance Holdings ll Sarl f/k/a Stealth Investments Sarl",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "KFC International Holdings II S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "KFC International Holdings III GmbH",
+          "jurisdiction": "Switzerland"
+        },
+        {
+          "name": "KFC Italy S.r.l.",
+          "jurisdiction": "Italy"
+        },
+        {
+          "name": "KFC Menapak LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "KFC MENAPAK S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "KFC Mexico B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "KFC Mexico Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "KFC Netherlands B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "KFC North America S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "KFC Pacific Holdings Ltd f/k/a THC II Limited",
+          "jurisdiction": "Malta"
+        },
+        {
+          "name": "KFC Pacific LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "KFC Real Estate B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "KFC Restaurants Asia Pte., Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "KFC Restaurants Spain S.L.",
+          "jurisdiction": "Spain"
+        },
+        {
+          "name": "KFC Russia Holdings I S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "KFC South Africa Holdings B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "KFC THC V Ltd f/k/a THC V Limited",
+          "jurisdiction": "Malta"
+        },
+        {
+          "name": "KFC Turkey LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "KFC US, LLC f/k/a KFC Franchisor, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "KFC YFI Holdco S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "KFC Yum! Franchise I LP",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "KFC Yum! Franchise III f/k/a Yum! Franchise III",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Multibranding Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Newcastle Fried Chicken Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Northside Fried Chicken Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Novo BL SAS",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Novo Re IMMO SAS",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "PH Asia LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "PH Canada Company",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "PH Canada Holdco Company",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "PH Digico LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "PH Europe LLC f/k/a PH US LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "PH Europe S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "PH Global Holdings, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "PH Intermediate Holdings S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "PH International Finance Company S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "PH International Holdings I S.à r.l. f/k/a Yum! Finance Holdings lll Sarl f/k/a ITRAS Holdings Sarl",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "PH International Holdings II S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "PH International Holdings III GmbH",
+          "jurisdiction": "Switzerland"
+        },
+        {
+          "name": "PH Mexico B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "PH Mexico S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "PH North America S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "PH Restaurant Holdings GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "PH South Africa Holdings B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "PH THC V Ltd",
+          "jurisdiction": "Malta"
+        },
+        {
+          "name": "PH YFI Holdco S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "PH Yum! Franchise I LP",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "PH Yum! Franchise III",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Pizza Hut (Pty) Ltd f/k/a Friedshelf 1503 Proprietary Limited",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "Pizza Hut Delivery Germany GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Pizza Hut Europe Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Pizza Hut Gida ve Ticaret Anonim Sirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Pizza Hut Guarantor, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Pizza Hut Holdings, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Pizza Hut HSR Advertising Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Pizza Hut International, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Pizza Hut Korea Limited f/k/a Pizza Hut Korea Co., Ltd.",
+          "jurisdiction": "Korea, Republic of"
+        },
+        {
+          "name": "Pizza Hut MENAPAK Counsulting FZE",
+          "jurisdiction": "U.A.E."
+        },
+        {
+          "name": "Pizza Hut MENAPAK S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Pizza Hut of America, LLC f/k/a Pizza Hut of America, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Pizza Hut Pacific Holdings Ltd.",
+          "jurisdiction": "Malta"
+        },
+        {
+          "name": "Pizza Hut Restaurants Asia Pte., Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Pizza Hut Turkey LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Pizza Hut, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Restaurant Concepts LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Restaurant Holdings Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Southern Fast Foods Limited f/k/a Milne Fast Foods Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Suffolk Fast Foods Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Taco Bell Cantina Corp.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Taco Bell Corp",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Taco Bell Franchise Holder 1, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Taco Bell Franchisor Holdings, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Taco Bell Franchisor, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Taco Bell Funding, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Taco Bell IP Holder, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Taco Bell of America, LLC f/k/a Taco Bell of America, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Taco Bell Restaurants Asia Pte., Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "TB Asia LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "TB Canada Company",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "TB Cantina, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "TB Global Holdings, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "TB Intermediate Holdings S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "TB International Finance Company S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "TB International Holdings I S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "TB International Holdings II S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "TB International Holdings III GmbH",
+          "jurisdiction": "Switzerland"
+        },
+        {
+          "name": "TB North America S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "TB YFI Holdco S.à r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "TB Yum! Franchise I LP",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "THC I Limited",
+          "jurisdiction": "Malta"
+        },
+        {
+          "name": "THC III Limited",
+          "jurisdiction": "Malta"
+        },
+        {
+          "name": "Tricon Global Restaurants, Inc.",
+          "jurisdiction": "North Carolina"
+        },
+        {
+          "name": "Turkent Gida Ve Turizm Sanayi Ve Ticaret A.S.",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "U.S. Taco Co., LLC",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "U.S. Taco Holding Co., LLC",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "Versailles Resto S.A.S.",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "YA Company One Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "YCH S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "YEB Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "YEB II LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "YEB III LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "YRH Holdco Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "YRI Europe S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "YRI Global Liquidity S.a.r.l. f/k/a Bolden Holding Sarl",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "YRI Investment Company S.a.r.l. f/k/a Brownstone Holdings Sarl",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Yum Cyprus Limited",
+          "jurisdiction": "Cyprus"
+        },
+        {
+          "name": "Yum Restaurant Services Group, LLC f/k/a Yum Restaurant Services Group, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! Asia Franchise Pte Ltd",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Yum! Asia Holdings II S.a.r.l",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Yum! Asia Holdings S.a.r.l",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Yum! Australia Equipment Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Yum! Brands Mexico Holdings II LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! Finance Holdings IV S.a.r.l",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "YUM! Finance Holdings l Sarl f/k/a Sunhill Holdings Sarl",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Yum! Finance Holdings V S.a.r.l",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Yum! Franchise de Mexico, S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Yum! Franchise II LLP",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Yum! III (UK) Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Yum! International Finance Company S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Yum! International Finance II S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Yum! International Participations LLC f/k/a Yum! International Participations S.a.r.l",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! KFC Australia Holdings I LLC f/k/a Yum! Australia Holdings I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! KFC Australia Holdings II LLC f/k/a Yum! Australia Holdings II LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! Luxembourg Investments LLC f/k/a Yum! Luxembourg Investments S.a.r.l.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! PH Australia Holdings I LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! PH Australia Holdings II LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! Restaurant Holdings",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Yum! Restaurantes do Brasil Ltda.",
+          "jurisdiction": "Brazil"
+        },
+        {
+          "name": "Yum! Restaurants (India) Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Yum! Restaurants (NZ) Ltd.",
+          "jurisdiction": "New Zealand"
+        },
+        {
+          "name": "Yum! Restaurants Asia Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Yum! Restaurants Australia Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Yum! Restaurants Europe Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Yum! Restaurants Germany GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Yum! Restaurants International (MENAPAK) Co. S.P.C.",
+          "jurisdiction": "Bahrain"
+        },
+        {
+          "name": "Yum! Restaurants International (Thailand) Co., Ltd.",
+          "jurisdiction": "Thailand"
+        },
+        {
+          "name": "Yum! Restaurants International Holdings, LLC f/k/a Yum! Restaurants International Holdings, Ltd.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! Restaurants International Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Yum! Restaurants International Ltd. & Co. Kommanditgesellschaft",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Yum! Restaurants International Management LLC f/k/a Yum! Restaurants International Management S.a.r.l.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "YUM! Restaurants International MENAPAK Consulting FZE.",
+          "jurisdiction": "U.A.E."
+        },
+        {
+          "name": "Yum! Restaurants International Russia and CIS LLC",
+          "jurisdiction": "Russian Federation"
+        },
+        {
+          "name": "Yum! Restaurants International Russia LLC",
+          "jurisdiction": "Russian Federation"
+        },
+        {
+          "name": "Yum! Restaurants International, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Yum! Restaurants International, S de RL de CV",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Yum! Restaurants Limited f/k/a Valleythorn Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Yum! Restaurants Marketing Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Yumsop Pty Limited",
+          "jurisdiction": "Australia"
+        }
+      ]
+    }
+  ],
+  "brands_current": [
+    "KFC",
+    "Taco Bell",
+    "Banh Shop (minority investor)",
+    "Habit Burger & Grill"
+  ],
+  "false_positive_rule": "Former brands reported as current holdings are false positives (user note).",
+  "events": [
+    {
+      "counterparty": "Habit Restaurants",
+      "approx_date": "2020-03",
+      "type": "acquisition",
+      "aliases": [
+        "The Habit Burger Grill"
+      ]
+    }
+  ],
+  "divestitures": [
+    "A&W Restaurants – Sold to A Great American Brand LLC, a consortium of A&W franchisees, in 2011[37]",
+    "D'Angelo Grilled Sandwiches – Sold to Papa Gino's in 1997",
+    "Hot 'n Now – Acquired by PepsiCo in 1990, placed under the Taco Bell branch. Now mostly defunct, with only 1 out of 150 remaining in Sturgis, Michigan, now owned by BTND, LLC the owner of Burger Time",
+    "Long John Silver's – Sold to LJS Partners, Long John Silver's franchisees and other private investors, in 2011[37]",
+    "Pasta Bravo",
+    "Super Chix[45]",
+    "East Dawning – Spun off into Yum China in 2016",
+    "Little Sheep – Spun off into Yum China in 2016",
+    "Pizza Hut – Sold to LongRange Capital and Yum China in 2026"
+  ]
+}

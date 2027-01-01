@@ -1,0 +1,192 @@
+{
+  "company": "Signet Jewelers Limited",
+  "ciks": [
+    "0000832988"
+  ],
+  "note": "User-provided benchmark (2026-12-26), compiled from SEC Exhibit 21 copies and public deal lists; not independently re-verified.",
+  "subsidiaries": [
+    {
+      "list": "exhibit21_older_user_copy",
+      "entities": [
+        {
+          "name": "Sterling Inc.",
+          "jurisdiction": null
+        },
+        {
+          "name": "Sterling Jewelers Inc.",
+          "jurisdiction": null
+        },
+        {
+          "name": "Sterling Jewelers Reinsurance Ltd",
+          "jurisdiction": null
+        },
+        {
+          "name": "Signet US Holdings Inc.",
+          "jurisdiction": null
+        },
+        {
+          "name": "Checkbury Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": "Ernest Jones Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": "H. Samuel Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": "Leslie Davis Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": "Signet Group Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": "Signet Group Services Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": "Signet Holdings Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": "Signet Trading Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": "Signet Bermuda Finance Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": "Signet Malta Finance Limited",
+          "jurisdiction": null
+        },
+        {
+          "name": ".Signet Luxembourg Holdings Sarl",
+          "jurisdiction": null
+        },
+        {
+          "name": "Signet Luxembourg Finance Sarl",
+          "jurisdiction": null
+        },
+        {
+          "name": "Signet Luxembourg Sarl",
+          "jurisdiction": null
+        }
+      ]
+    },
+    {
+      "list": "exhibit21_newer_user_copy",
+      "entities": [
+        {
+          "name": "BC Cyan Investment Holdings Inc.",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "Blue Nile, Inc.",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "Diamonds Direct Acquisition, LLC",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "Diamonds Direct USA, Inc.",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "R2Net Inc.",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "Signet Global Insurance Services Limited",
+          "jurisdiction": "Bermuda"
+        },
+        {
+          "name": "Signet Group Limited",
+          "jurisdiction": "England"
+        },
+        {
+          "name": "Signet Group Treasury Services Inc.",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "Signet Holdings Limited",
+          "jurisdiction": "England"
+        },
+        {
+          "name": "Signet Service Plans, Inc.",
+          "jurisdiction": "Ohio, USA"
+        },
+        {
+          "name": "Signet Trading Limited",
+          "jurisdiction": "England"
+        },
+        {
+          "name": "Signet US Holdings, Inc.",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "Sterling Ecomm LLC",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "Sterling Inc.",
+          "jurisdiction": "Ohio, USA"
+        },
+        {
+          "name": "Sterling Jewelers Inc.",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "Zale Canada Co.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Zale Corporation",
+          "jurisdiction": "Delaware, USA"
+        },
+        {
+          "name": "Zale Delaware, Inc.",
+          "jurisdiction": "Delaware, USA"
+        }
+      ]
+    }
+  ],
+  "brands": [
+    "Blue Nile",
+    "H. Samuel",
+    "Ernest Jones",
+    "Sterling Jewelers",
+    "Zale Corporation"
+  ],
+  "events": [
+    {
+      "counterparty": "Zale Corporation",
+      "approx_date": "2014-05",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "R2Net",
+      "approx_date": "2017-09",
+      "type": "acquisition",
+      "aliases": [
+        "James Allen"
+      ]
+    },
+    {
+      "counterparty": "Diamonds Direct",
+      "approx_date": "2021-11",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Blue Nile",
+      "approx_date": "2022-08",
+      "type": "acquisition"
+    }
+  ],
+  "events_note": "Acquisitions implied by the user's brand and Exhibit 21 lists; dates approximate (added by Claude, review)."
+}

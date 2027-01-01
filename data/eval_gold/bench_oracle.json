@@ -1,0 +1,2717 @@
+{
+  "company": "Oracle Corporation",
+  "ciks": [
+    "0001341439",
+    "0000777676"
+  ],
+  "note": "User-provided benchmark (2026-12-26), compiled from SEC Exhibit 21 copies and public deal lists; not independently re-verified.",
+  "subsidiaries": [
+    {
+      "list": "exhibit21_user_copy",
+      "entities": [
+        {
+          "name": "nGate Software Worldwide LLC",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Logical Applications, Inc.",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Logical Apps, Inc.",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Milano Acquisition Corporation",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Oracle Credit Corporation",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Oracle Education Foundation",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Oracle International Corporation",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Oracle International Distribution, Inc.",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Oracle International Technology Corporation",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Oracle Siebel Scholars Foundation",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Sun Microsystems International, Inc.",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Sun Microsystems LLC",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Sun Microsystems Management Services Corporation",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Upshot Corporation",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "Vaau, Inc.",
+          "jurisdiction": "California"
+        },
+        {
+          "name": "MOHR Development, Inc.",
+          "jurisdiction": "Connecticut"
+        },
+        {
+          "name": "Agile Software Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "BEA Crossgain, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "BEA Systems Holding B, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "BEA Systems, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Business Online, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Castek, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Castek RGB, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Castek Software Factory, Ltd.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "ECTone, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Flashline, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Fuego, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hyperion Solutions Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Hyperion Solutions Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "i-flex Processing Services, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "InterActive WorkPlace, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Istante Software, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Jade Acquisition Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Janna Systems (US) Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Mantas, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "MetaSolv, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Moonshot Acquisition Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "MySQL Americas, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Niwot Acquisition Corp.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Octet String, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "OIC Acquisition I Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "OIC Acquisition II Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "OIC Acquisition VIII Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "OnTarget Acquisition Sub LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "OnTarget Acquisition Sub II LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "OnTarget Acquisition Sub III LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Acquisition I Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Acquisition II Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle America, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Americas Investment 2 LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Americas Investment 3 LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Americas Investment LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle BEA Spain Holding LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Financial Services Software America, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Financial Services Software, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Global Holdings, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle GKS Hungary LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Holdings, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Japan Holding, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Mauritius Holding Company",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle OTC Holdings General Partnership",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle OTC Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Systems Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Oracle Taiwan LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Orchestream USA, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Pine Acquisition Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Plumtree Software, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Q-Layer, Corp.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "RSIB, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Siebel Helpline.com, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Siebel Systems Holdings, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Siebel Systems International LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Siebel Systems International LP",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Siebel Systems, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Siebel Systems Ireland Holdings LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "SLP2 LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Sotas, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "SPL WorldGroup Holdings, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "SPL WorldGroup, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "StorageTek International Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Stratford Acquisition Corporation",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Sun Microsystems Exchange, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Sun Microsystems Global Financial Services, LLC",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "The Theory Center, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        {
+          "name": "Strategic Processing Corporation",
+          "jurisdiction": "Illinois"
+        },
+        {
+          "name": "Monaco Acquisition Corporation",
+          "jurisdiction": "Maryland"
+        },
+        {
+          "name": "Lodestar Corporation",
+          "jurisdiction": "Massachusetts"
+        },
+        {
+          "name": "RogersGrant LLP",
+          "jurisdiction": "Massachusetts"
+        },
+        {
+          "name": "nquire Software, Inc.",
+          "jurisdiction": "Minnesota"
+        },
+        {
+          "name": "Stellent, Inc.",
+          "jurisdiction": "Minnesota"
+        },
+        {
+          "name": "Delphi Asset Management Corporation",
+          "jurisdiction": "Nevada"
+        },
+        {
+          "name": "Reliaty, Inc.",
+          "jurisdiction": "New Hampshire"
+        },
+        {
+          "name": "Nomadic Systems, Inc.",
+          "jurisdiction": "New Jersey"
+        },
+        {
+          "name": "ISOPIA Corp.",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "Softport Systems, Inc.",
+          "jurisdiction": "New York"
+        },
+        {
+          "name": "The 20-20 Group, Ltd.",
+          "jurisdiction": "Ohio"
+        },
+        {
+          "name": "Primavera Software, Inc.",
+          "jurisdiction": "Pennsylvania"
+        },
+        {
+          "name": "Primavera Systems, Inc.",
+          "jurisdiction": "Pennsylvania"
+        },
+        {
+          "name": "Prodika, Inc.",
+          "jurisdiction": "Texas"
+        },
+        {
+          "name": "Oracle Argentina, S.A.",
+          "jurisdiction": "Argentina"
+        },
+        {
+          "name": "Sun Microsystems de Argentina, S.A.",
+          "jurisdiction": "Argentina"
+        },
+        {
+          "name": "A.C.N.# 075-333596",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "BEA Systems Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "edocs Asia-Pacific Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Eontec Australia Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "G-Log Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Haley (Australia) Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Hyperion Solutions Australia Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "IQMS Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "J.D. Edwards Australia Pty. Ltd",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "J.D. Edwards World Solutions Company Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "LODESTAR Solutions Australia Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "MetaSolv Australia Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "MySQL Australia Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Oracle Australia Holdings Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Oracle Australia Property Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Oracle Consolidation Australia Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Oracle Corporation Australia Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Oracle Superannuation Pty Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "PeopleSoft Australia Pty. Ltd",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Portal Software International Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Retek Information Systems Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "RuleBurst Holdings Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "SeeBeyond Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Sidewinder Asia Pacific Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Siebel Systems Australia Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "SPL (Australia) Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "SPL WorldGroup (Australia) Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "SPL WorldGroup Holdings (Australia) Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Statute Technologies Pty. Limited",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Stellent Asia Pty Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Sun Microsystems Australia Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Vantive Australia Pty. Ltd.",
+          "jurisdiction": "Australia"
+        },
+        {
+          "name": "Oracle Austria GmbH",
+          "jurisdiction": "Austria"
+        },
+        {
+          "name": "Sun Microsystems Ges.m.b.H.",
+          "jurisdiction": "Austria"
+        },
+        {
+          "name": "BEA Systems (FSC) Inc.",
+          "jurisdiction": "Barbados"
+        },
+        {
+          "name": "Hyperion Foreign Sales Corporation",
+          "jurisdiction": "Barbados"
+        },
+        {
+          "name": "J.D. Edwards & Company Foreign Sales, Inc.",
+          "jurisdiction": "Barbados"
+        },
+        {
+          "name": "Crest Group N.V.",
+          "jurisdiction": "Belgium"
+        },
+        {
+          "name": "Oracle Belgium B.V.B.A/SPRL.",
+          "jurisdiction": "Belgium"
+        },
+        {
+          "name": "Q-Layer BVBA",
+          "jurisdiction": "Belgium"
+        },
+        {
+          "name": "Sun Microsystems Belgium N.V./S.A.",
+          "jurisdiction": "Belgium"
+        },
+        {
+          "name": "GoldenGate Software Worldwide LP",
+          "jurisdiction": "Bermuda"
+        },
+        {
+          "name": "Hyperion Solutions Technologies, LP",
+          "jurisdiction": "Bermuda"
+        },
+        {
+          "name": "Solaris Indemnity, Ltd.",
+          "jurisdiction": "Bermuda"
+        },
+        {
+          "name": "StorageTek (Bermuda) Finance Limited",
+          "jurisdiction": "Bermuda"
+        },
+        {
+          "name": "Sun Microsystems Technology Ltd.",
+          "jurisdiction": "Bermuda"
+        },
+        {
+          "name": "Oracle BH d.o.o. Sarajevo",
+          "jurisdiction": "Bosnia & Herzegovina"
+        },
+        {
+          "name": "Oracle do Brasil Sistemas Limitada",
+          "jurisdiction": "Brazil"
+        },
+        {
+          "name": "Sun Microsystems do Brasil Industria e Comercio Ltda.",
+          "jurisdiction": "Brazil"
+        },
+        {
+          "name": "PSFT (BVI) Holding Corporation",
+          "jurisdiction": "British Virgin Islands"
+        },
+        {
+          "name": "PeopleSoft China Holding Corporation",
+          "jurisdiction": "British Virgin Islands"
+        },
+        {
+          "name": "3055855 Nova Scotia Company",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "514713 N.B. Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "BEA Systems, Ltd.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "i-flex Solutions Inc. (Canada)",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "ISOPIA Company",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "GoldenGate Software Canada Ltd.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Oracle Canada ULC",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Oracle Nova Scotia Company",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Oracle Numetrix Company",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Star Acquisition ULC",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Steltor Corporation",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Steltor General Partnership",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Steltor Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "Sun Microsystems (B.C.) ULC",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "WebGain (Nova Scotia) Company",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "WebGain Canada Inc.",
+          "jurisdiction": "Canada"
+        },
+        {
+          "name": "BEA CrossGain International",
+          "jurisdiction": "Cayman Islands"
+        },
+        {
+          "name": "BEA International (fka BEA Cayman Holding III)",
+          "jurisdiction": "Cayman Islands"
+        },
+        {
+          "name": "Oracle International Holding Company",
+          "jurisdiction": "Cayman Islands"
+        },
+        {
+          "name": "SPL WorldGroup International Ltd.",
+          "jurisdiction": "Cayman Islands"
+        },
+        {
+          "name": "Sun Microsystems (U.A.E.) Ltd.",
+          "jurisdiction": "Cayman Islands"
+        },
+        {
+          "name": "Centro de Capacitacion Oracle Ltda.",
+          "jurisdiction": "Chile"
+        },
+        {
+          "name": "Oracle Financial Services Software Chile Ltda.",
+          "jurisdiction": "Chile"
+        },
+        {
+          "name": "Sistemas Oracle de Chile, S.A.",
+          "jurisdiction": "Chile"
+        },
+        {
+          "name": "Sun Microsystems de Chile, S.A.",
+          "jurisdiction": "Chile"
+        },
+        {
+          "name": "Agile Software (Suzhou) Co., Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "BEA Systems (China) Co., Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "BEA Technology (Beijing) Co., Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Hyperion Solutions (China) Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "J.D. Edwards Software (Beijing) Co. Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Oracle (China) Software Systems Company Limited",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Oracle Financial Services Software (Shanghai) Limited",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Oracle Research & Development Center, Shenzhen, Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Oracle Research & Development Center, Beijing, Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "PeopleSoft (Beijing) Software Co. Ltd.",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "StorageTek (China) Services Company Limited",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Sun Microsystems (China) Co. Limited",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Sun Microsystems Consulting Limited",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Sun Microsystems Products, Limited",
+          "jurisdiction": "China"
+        },
+        {
+          "name": "Oracle Colombia Limitada",
+          "jurisdiction": "Colombia"
+        },
+        {
+          "name": "Sun Microsystems de Colombia, S.A.",
+          "jurisdiction": "Colombia"
+        },
+        {
+          "name": "Oracle CR SSC, S.A.",
+          "jurisdiction": "Costa Rica"
+        },
+        {
+          "name": "Oracle de Centroamérica, S.A.",
+          "jurisdiction": "Costa Rica"
+        },
+        {
+          "name": "Oracle Hrvatska d.o.o.",
+          "jurisdiction": "Croatia"
+        },
+        {
+          "name": "Oracle Systems Limited",
+          "jurisdiction": "Cyprus"
+        },
+        {
+          "name": "Sun Microsystems (Cyprus) Limited",
+          "jurisdiction": "Cyprus"
+        },
+        {
+          "name": "Oracle Czech s.r.o.",
+          "jurisdiction": "Czech Republic"
+        },
+        {
+          "name": "Sun Microsystems Czech s.r.o.",
+          "jurisdiction": "Czech Republic"
+        },
+        {
+          "name": "Oracle Danmark ApS",
+          "jurisdiction": "Denmark"
+        },
+        {
+          "name": "Sun Microsystems Danmark A/S",
+          "jurisdiction": "Denmark"
+        },
+        {
+          "name": "Oracle Egypt Ltd.",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "Sun Microsystems (Egypt) Ltd.",
+          "jurisdiction": "Egypt"
+        },
+        {
+          "name": "Innobase OY",
+          "jurisdiction": "Finland"
+        },
+        {
+          "name": "Oracle Finland OY",
+          "jurisdiction": "Finland"
+        },
+        {
+          "name": "Sun Microsystems OY",
+          "jurisdiction": "Finland"
+        },
+        {
+          "name": "Oracle France, S.A.S.",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Retek Information Systems S.A.",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Sun Microsystems France S.A.S.",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Sun Microsystems Services France S.A.S.",
+          "jurisdiction": "France"
+        },
+        {
+          "name": "Blitz F09-eins GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "G-Log GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "innotek GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Oracle Deutschland GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "PeopleSoft Unterstützungskasse GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Sun Microsystems GmbH",
+          "jurisdiction": "Germany"
+        },
+        {
+          "name": "Oracle Financial Services Software S.A.",
+          "jurisdiction": "Greece"
+        },
+        {
+          "name": "Oracle Hellas, S.A.",
+          "jurisdiction": "Greece"
+        },
+        {
+          "name": "Sun Microsystems (Hellas) S.A.",
+          "jurisdiction": "Greece"
+        },
+        {
+          "name": "BEA Systems Hong Kong Ltd.",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Hyperion Solutions (Hong Kong) Ltd.",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Oracle Hong Kong Holdings Limited",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Oracle Systems Hong Kong Limited",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "PeopleSoft Hong Kong Ltd.",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Portal Software (Asia Pacific) Limited",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "RuleBurst (Asia) Limited",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Sun Microsystems China Limited",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Sun Microsystems of California Limited",
+          "jurisdiction": "Hong Kong"
+        },
+        {
+          "name": "Oracle Hungary Kft.",
+          "jurisdiction": "Hungary"
+        },
+        {
+          "name": "Qualification Development Számítástechnikai Korlátolt Felelősségű Társaság",
+          "jurisdiction": "Hungary"
+        },
+        {
+          "name": "Sun Microsystems Kft.",
+          "jurisdiction": "Hungary"
+        },
+        {
+          "name": "Agile Software Enterprise Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "AmberPoint Technology India Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "BEA Systems India Private Ltd.",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "BEA Systems India Technology Center Private Ltd.",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "ECTone (India) Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "GoldenGate Technologies South Asia Pte Ltd.",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Hyperion Solutions India Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "J.D. Edwards India Software Pvt. Ltd.",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Logical Apps Solutions Pvt. Ltd.",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Mantas (India) Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "mValent Technologies Pvt. Ltd.",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Oracle Financial Services Software Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Oracle India Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Oracle (OFSS) ASP Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Oracle (OFSS) BPO Services Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Oracle (OFSS) Processing Services Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Oracle Solution Services (India) Private Ltd.",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "PeopleSoft India Private Ltd.",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Portal Information Technology India Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "ProfitLogic Software Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Relsys (India) Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Siebel Systems Software (India) Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Sophoi Technologies Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Sunday Bazaar Internet Sales",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "Sun Microsystems India Private Limited",
+          "jurisdiction": "India"
+        },
+        {
+          "name": "PT Oracle Indonesia",
+          "jurisdiction": "Indonesia"
+        },
+        {
+          "name": "BEA Systems Ireland Holding Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "BEA Systems Ireland Sales Support & Services Ltd",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Eontec Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "J.D. Edwards Europe Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "MySQL Ireland Ltd.",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Netsure Telecom Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "OCAPAC Distributor Partner",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "OCAPAC Holding Company",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "OCAPAC Korea Holding Company",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "OCAPAC NIH1 Company",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "OCAPAC NIH3 Company",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "OCAPAC Operating Company",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "OCAPAC Research Company",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "OCAPAC Research Partner",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "OCAPAC Vietnam Holding Company",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Oracle CAPAC Services Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Oracle East Central Europe Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Oracle EMEA Holdings",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Oracle EMEA Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Oracle Technology Company",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Siebel Systems EMEA Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Siebel Systems Ireland Holdings Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "SPL WorldGroup (Ireland) Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "Sun Microsystems Ireland Limited",
+          "jurisdiction": "Ireland"
+        },
+        {
+          "name": "BEA Systems Middle East Ltd.",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Convergin Israel Ltd.",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Oracle Demantra R&D Center Israel Ltd.",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Oracle HyperRoll Ltd.",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Oracle Primavera Ltd.",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Oracle Software Systems Israel Limited",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "SPL WorldGroup 2000 Ltd.",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Sun Microsystems Israel Limited",
+          "jurisdiction": "Israel"
+        },
+        {
+          "name": "Oracle Italia S.R.L.",
+          "jurisdiction": "Italy"
+        },
+        {
+          "name": "Sun Microsystems Italia S.p.A.",
+          "jurisdiction": "Italy"
+        },
+        {
+          "name": "Oracle Corporation Japan",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Oracle Information Systems (Japan) K.K.",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Sun Microsystems Global Finance K.K.",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Sun Microsystems K.K.",
+          "jurisdiction": "Japan"
+        },
+        {
+          "name": "Oracle Consulting Kazakhstan LLP",
+          "jurisdiction": "Kazazkhstan"
+        },
+        {
+          "name": "Oracle Korea, Ltd.",
+          "jurisdiction": "Korea"
+        },
+        {
+          "name": "Sun Microsystems Korea, Limited",
+          "jurisdiction": "Korea"
+        },
+        {
+          "name": "Oracle CAPAC Finance S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Oracle Finance S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "PeopleSoft Luxembourg S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "SPL Acquisition S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Sun Microsystems Investments S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "Sun Microsystems Luxembourg S.a.r.l.",
+          "jurisdiction": "Luxembourg"
+        },
+        {
+          "name": "G-Log Sdn Bhd.",
+          "jurisdiction": "Malaysia"
+        },
+        {
+          "name": "Oracle Corporation Malaysia Holdings Sdn. Bhd.",
+          "jurisdiction": "Malaysia"
+        },
+        {
+          "name": "Oracle Corporation Malaysia Sdn. Bhd.",
+          "jurisdiction": "Malaysia"
+        },
+        {
+          "name": "Oracle MSC Sdn. Bhd.",
+          "jurisdiction": "Malaysia"
+        },
+        {
+          "name": "PeopleSoft Worldwide (M) Sdn. Bhd.",
+          "jurisdiction": "Malaysia"
+        },
+        {
+          "name": "StorageTek (Malaysia) Sdn. Bhd.",
+          "jurisdiction": "Malaysia"
+        },
+        {
+          "name": "Sun Microsystems Malaysia Sdn. Bhd.",
+          "jurisdiction": "Malaysia"
+        },
+        {
+          "name": "AmberPoint Technology Mauritius Private Ltd.",
+          "jurisdiction": "Mauritius"
+        },
+        {
+          "name": "ISP Internet Mauritius Company",
+          "jurisdiction": "Mauritius"
+        },
+        {
+          "name": "OCAPAC Mauritius Holding Company",
+          "jurisdiction": "Mauritius"
+        },
+        {
+          "name": "Oracle Global (Mauritius) Ltd.",
+          "jurisdiction": "Mauritius"
+        },
+        {
+          "name": "Oracle de Mexico, S.A. de C.V.",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "Sun Microsystems de Mexico, S.A. de C.V.",
+          "jurisdiction": "Mexico"
+        },
+        {
+          "name": "BEA Systems Distribution B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "edocs Europe Netherlands B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "G-Log B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Oracle Corporation UK Finance B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Oracle Deutschland Verwaltung B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Oracle Distribution B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Oracle East Central Europe Services BV",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Oracle Financial Services Software B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Oracle Nederland B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Oracle Scheduler B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "PeopleSoft International B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "SPL WorldGroup B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Stellent Holding B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Sun Microsystems European Holding B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Sun Microsystems Europe Properties B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Sun Microsystems Global Services B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Sun Microsystems International B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Sun Microsystems International Holding B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Sun Microsystems (Middle East) B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Sun Microsystems Nederland B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Sun Microsystems Scotland B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Tinoway Nederland B.V.",
+          "jurisdiction": "Netherlands"
+        },
+        {
+          "name": "Oracle Holding Antilles N.V.",
+          "jurisdiction": "Netherlands Antilles"
+        },
+        {
+          "name": "Oracle New Zealand",
+          "jurisdiction": "New Zealand"
+        },
+        {
+          "name": "Oracle Software (Nigeria) Limited",
+          "jurisdiction": "Nigeria"
+        },
+        {
+          "name": "Oracle Norge AS",
+          "jurisdiction": "Norway"
+        },
+        {
+          "name": "Sun Microsystems AS",
+          "jurisdiction": "Norway"
+        },
+        {
+          "name": "Oracle Systems Pakistan (Private) Limited",
+          "jurisdiction": "Pakistan"
+        },
+        {
+          "name": "Sistemas Oracle del Peru, S.A.",
+          "jurisdiction": "Peru"
+        },
+        {
+          "name": "Oracle (Philippines) Corporation",
+          "jurisdiction": "Philippines"
+        },
+        {
+          "name": "SPL WorldGroup (Philippines), Inc.",
+          "jurisdiction": "Philippines"
+        },
+        {
+          "name": "BEA Systems Poland SP Z.o.o.",
+          "jurisdiction": "Poland"
+        },
+        {
+          "name": "Oracle Polska, Sp.z.o.o.",
+          "jurisdiction": "Poland"
+        },
+        {
+          "name": "Sun Microsystems Poland Sp.z.o.o.",
+          "jurisdiction": "Poland"
+        },
+        {
+          "name": "Oracle Portugal - Sistemas de Informação Lda.",
+          "jurisdiction": "Portugal"
+        },
+        {
+          "name": "Sun Microsystems (Portugal) Tecnicas de Informatica, Sociedade Unipessoal, Limitada",
+          "jurisdiction": "Portugal"
+        },
+        {
+          "name": "Oracle Caribbean, Inc.",
+          "jurisdiction": "Puerto Rico"
+        },
+        {
+          "name": "Oracle Support Renewals EMEA SRL",
+          "jurisdiction": "Romania"
+        },
+        {
+          "name": "Oracle Romania SRL",
+          "jurisdiction": "Romania"
+        },
+        {
+          "name": "MySQL LLC",
+          "jurisdiction": "Russia"
+        },
+        {
+          "name": "SPL Worldgroup LLC",
+          "jurisdiction": "Russia"
+        },
+        {
+          "name": "Sun Microsystems AO",
+          "jurisdiction": "Russia"
+        },
+        {
+          "name": "Sun Microsystems SPB LLC",
+          "jurisdiction": "Russia"
+        },
+        {
+          "name": "Saudi Oracle Limited (under liquidation)",
+          "jurisdiction": "Saudi Arabia"
+        },
+        {
+          "name": "Sun Microsystems Scotland Holding LP",
+          "jurisdiction": "Scotland"
+        },
+        {
+          "name": "Sun Microsystems Scotland Limited",
+          "jurisdiction": "Scotland"
+        },
+        {
+          "name": "Sun Microsystems Scotland LP",
+          "jurisdiction": "Scotland"
+        },
+        {
+          "name": "Oracle SRBIJA CRNA GORA d.o.o.",
+          "jurisdiction": "Serbia"
+        },
+        {
+          "name": "G-Log Pte Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "GoldenGate Software Asia Pacific Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Haley (Singapore) Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Hyperion Software Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Hyperion Solutions Asia Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Mantas Singapore Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Oracle Corporation Singapore Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Oracle Financial Services Consulting Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Oracle Financial Services Software Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Oracle Singapore Holdings Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Sun Microsystems Pte. Ltd.",
+          "jurisdiction": "Singapore"
+        },
+        {
+          "name": "Oracle Slovensko spol. s.r.o.",
+          "jurisdiction": "Slovakia"
+        },
+        {
+          "name": "Sun Microsystems Slovakia, s.r.o.",
+          "jurisdiction": "Slovakia"
+        },
+        {
+          "name": "Oracle Software d.o.o. Ljubljana",
+          "jurisdiction": "Slovenia"
+        },
+        {
+          "name": "Oracle Corporation (South Africa)(Pty) Limited",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "Oracle Empowerment (Pty) Ltd.",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "Sun Microsystems (South Africa) (Pty) Limited",
+          "jurisdiction": "South Africa"
+        },
+        {
+          "name": "Oracle Iberica, S.R.L.",
+          "jurisdiction": "Spain"
+        },
+        {
+          "name": "Sun Microsystems Iberica, S.A.U.",
+          "jurisdiction": "Spain"
+        },
+        {
+          "name": "MySQL AB",
+          "jurisdiction": "Sweden"
+        },
+        {
+          "name": "Oracle Svenska AB",
+          "jurisdiction": "Sweden"
+        },
+        {
+          "name": "Sun Microsystems AB",
+          "jurisdiction": "Sweden"
+        },
+        {
+          "name": "Oracle GmbH",
+          "jurisdiction": "Switzerland"
+        },
+        {
+          "name": "Oracle Software (Schweiz) GmbH",
+          "jurisdiction": "Switzerland"
+        },
+        {
+          "name": "Plumtree Software GmbH",
+          "jurisdiction": "Switzerland"
+        },
+        {
+          "name": "Sun Microsystems (Schweiz) AG",
+          "jurisdiction": "Switzerland"
+        },
+        {
+          "name": "J.D. Edwards (Taiwan) Company Ltd.",
+          "jurisdiction": "Taiwan"
+        },
+        {
+          "name": "PeopleSoft Taiwan Ltd. Co.",
+          "jurisdiction": "Taiwan"
+        },
+        {
+          "name": "Sun Microsystems Taiwan Limited",
+          "jurisdiction": "Taiwan"
+        },
+        {
+          "name": "Oracle Corporation (Thailand) Company Limited",
+          "jurisdiction": "Thailand"
+        },
+        {
+          "name": "Sun Microsystems (Thailand) Limited",
+          "jurisdiction": "Thailand"
+        },
+        {
+          "name": "Oracle Bilgisayar Sistemleri Limited Sirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Oracle Bilgi Sistemleri Sanayi Ve Ticaret Limited Sirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Sun Microsystems (Bilgisayar Sistemleri) Limited Sirketi",
+          "jurisdiction": "Turkey"
+        },
+        {
+          "name": "Sun Microsystems Ukraine LLC",
+          "jurisdiction": "Ukraine"
+        },
+        {
+          "name": "PeopleSoft Middle East FZ-LLC",
+          "jurisdiction": "United Arab Emirates"
+        },
+        {
+          "name": "Siebel Systems Middle East FZ-LLC",
+          "jurisdiction": "United Arab Emirates"
+        },
+        {
+          "name": "Acsera Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Advanced Visual Technology",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Advanced Visual Technology Americas",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Haley (Europe)",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Mantas Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "MySQL UK Ltd.",
+          "jurisdiction": "United Kingdomm It off"
+        },
+        {
+          "name": "Oracle Corporation Nominees Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Oracle Corporation UK Holdings Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Oracle Corporation UK Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Oracle Corporation UK Trustee Company Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Oracle EMEA Management",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Oracle Sun Acquisition",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Oracle Sun Integration Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Pertmaster Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Primavera UK Acquisition Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Relsys UK Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Siebel Systems UK",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Skywire Software",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Sun Microsystems Holdings Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Sun Microsystems Limited",
+          "jurisdiction": "United Kingdom"
+        },
+        {
+          "name": "Oracle de Venezuela, C.A.",
+          "jurisdiction": "Venezuela"
+        },
+        {
+          "name": "Sun Microsystems de Venezuela, S.A.",
+          "jurisdiction": "Venezuela"
+        },
+        {
+          "name": "Oracle Vietnam Pte. Ltd.",
+          "jurisdiction": null
+        }
+      ]
+    }
+  ],
+  "acquisitions": [
+    {
+      "counterparty": "Oracle Financial Services Software"
+    },
+    {
+      "counterparty": "The Agile Company"
+    },
+    {
+      "counterparty": "add insights.b"
+    },
+    {
+      "counterparty": "Verenia"
+    },
+    {
+      "counterparty": "Cerner"
+    },
+    {
+      "counterparty": "GloriaFood"
+    },
+    {
+      "counterparty": "CrowdTwist",
+      "corrected_from": "Crowd Twist"
+    },
+    {
+      "counterparty": "Talari Networks"
+    },
+    {
+      "counterparty": "DataFox"
+    },
+    {
+      "counterparty": "goBalto"
+    },
+    {
+      "counterparty": "Indize"
+    },
+    {
+      "counterparty": "Data Science"
+    },
+    {
+      "counterparty": "Volcado"
+    },
+    {
+      "counterparty": "Grapeshot"
+    },
+    {
+      "counterparty": "OxygenSystems"
+    },
+    {
+      "counterparty": "SparkineData"
+    },
+    {
+      "counterparty": "Zenedge"
+    },
+    {
+      "counterparty": "Aconex"
+    },
+    {
+      "counterparty": "Moat"
+    },
+    {
+      "counterparty": "Wercker"
+    },
+    {
+      "counterparty": "Apiary"
+    },
+    {
+      "counterparty": "Dyn"
+    },
+    {
+      "counterparty": "Palerra",
+      "corrected_from": "Paierra"
+    },
+    {
+      "counterparty": "LogFire"
+    },
+    {
+      "counterparty": "NetSuite"
+    },
+    {
+      "counterparty": "Opower"
+    },
+    {
+      "counterparty": "Textura"
+    },
+    {
+      "counterparty": "Crosswise"
+    },
+    {
+      "counterparty": "Ravello Systems"
+    },
+    {
+      "counterparty": "AddThis"
+    },
+    {
+      "counterparty": "StackEngine"
+    },
+    {
+      "counterparty": "Maxymiser",
+      "corrected_from": "Maxmiser"
+    },
+    {
+      "counterparty": "Cloudmonkey"
+    },
+    {
+      "counterparty": "Datalogix"
+    },
+    {
+      "counterparty": "Front Porch Digital",
+      "corrected_from": "Front Porch Digita"
+    },
+    {
+      "counterparty": "TOA Technologies"
+    },
+    {
+      "counterparty": "Micros Systems"
+    },
+    {
+      "counterparty": "LiveLOOK",
+      "corrected_from": "Live Look"
+    },
+    {
+      "counterparty": "GreenBytes",
+      "corrected_from": "Green Bytes"
+    },
+    {
+      "counterparty": "BlueKai"
+    },
+    {
+      "counterparty": "Corente"
+    },
+    {
+      "counterparty": "Responsys"
+    },
+    {
+      "counterparty": "Nirvanix"
+    },
+    {
+      "counterparty": "Bitzer Mobile"
+    },
+    {
+      "counterparty": "BigMachines",
+      "corrected_from": "Big Machines"
+    },
+    {
+      "counterparty": "Compendium"
+    },
+    {
+      "counterparty": "Tekelec"
+    },
+    {
+      "counterparty": "Nimbula"
+    },
+    {
+      "counterparty": "Acme Packet"
+    },
+    {
+      "counterparty": "Eloqua"
+    },
+    {
+      "counterparty": "DataRaker",
+      "corrected_from": "Data Raker"
+    },
+    {
+      "counterparty": "Instantis"
+    },
+    {
+      "counterparty": "SelectMind"
+    },
+    {
+      "counterparty": "Xsigo Systems"
+    },
+    {
+      "counterparty": "Skire"
+    },
+    {
+      "counterparty": "Involver",
+      "corrected_from": "Involveder"
+    },
+    {
+      "counterparty": "Collective Intellect"
+    },
+    {
+      "counterparty": "Virtue"
+    },
+    {
+      "counterparty": "ClearTrial"
+    },
+    {
+      "counterparty": "Taleo"
+    },
+    {
+      "counterparty": "RightNow Technologies",
+      "corrected_from": "Right NowTechnolosgies"
+    },
+    {
+      "counterparty": "Endeca"
+    },
+    {
+      "counterparty": "GoAhead Software"
+    },
+    {
+      "counterparty": "InQuira"
+    },
+    {
+      "counterparty": "Ksplice"
+    },
+    {
+      "counterparty": "FatWire Software"
+    },
+    {
+      "counterparty": "Pillar Data Systems",
+      "corrected_from": "PillarDataSystems"
+    },
+    {
+      "counterparty": "Datanomic"
+    },
+    {
+      "counterparty": "Ndevr"
+    },
+    {
+      "counterparty": "Art Technology Group"
+    },
+    {
+      "counterparty": "Prepaid Software"
+    },
+    {
+      "counterparty": "Market2lead"
+    },
+    {
+      "counterparty": "Secemo"
+    },
+    {
+      "counterparty": "PhaseForward"
+    },
+    {
+      "counterparty": "AmberPoint"
+    },
+    {
+      "counterparty": "Convergin"
+    },
+    {
+      "counterparty": "Sun Microsystems",
+      "corrected_from": "SunMicro Systems"
+    },
+    {
+      "counterparty": "Silver Creek Systems"
+    },
+    {
+      "counterparty": "SOPHOI"
+    },
+    {
+      "counterparty": "HyperRoll"
+    },
+    {
+      "counterparty": "GoldenGate Software",
+      "corrected_from": "Golden Gate Software"
+    },
+    {
+      "counterparty": "Conformia"
+    },
+    {
+      "counterparty": "Virtual Iron Software"
+    },
+    {
+      "counterparty": "Relsys International"
+    },
+    {
+      "counterparty": "Haley (RuleBurst Holdings)"
+    },
+    {
+      "counterparty": "Advanced Visual Technology"
+    },
+    {
+      "counterparty": "Primavera"
+    },
+    {
+      "counterparty": "Skywire Software"
+    },
+    {
+      "counterparty": "AdminServe"
+    },
+    {
+      "counterparty": "BEA Systems"
+    },
+    {
+      "counterparty": "Captovation"
+    },
+    {
+      "counterparty": "Moniforce"
+    },
+    {
+      "counterparty": "Bridgestream"
+    },
+    {
+      "counterparty": "Bharosa, Inc"
+    },
+    {
+      "counterparty": "Agile Software Corporation"
+    },
+    {
+      "counterparty": "Lodestar Corporation"
+    },
+    {
+      "counterparty": "Hyperion Solutions Corporation",
+      "corrected_from": "Hyperion Corporation"
+    },
+    {
+      "counterparty": "Tangosol Inc"
+    },
+    {
+      "counterparty": "Stellent Inc"
+    },
+    {
+      "counterparty": "SPL WorldGroup",
+      "corrected_from": "SPLWorld Group"
+    },
+    {
+      "counterparty": "Sonopsis"
+    },
+    {
+      "counterparty": "MetaSolv"
+    },
+    {
+      "counterparty": "Demantra"
+    },
+    {
+      "counterparty": "Telephony@Work"
+    },
+    {
+      "counterparty": "Net4Cal"
+    },
+    {
+      "counterparty": "Portal Software",
+      "corrected_from": "Portal Software2mHotSip"
+    },
+    {
+      "counterparty": "HotSip",
+      "corrected_from": "Portal Software2mHotSip"
+    },
+    {
+      "counterparty": "Sleepycat Software"
+    },
+    {
+      "counterparty": "360Commerce",
+      "corrected_from": "360Commerc"
+    },
+    {
+      "counterparty": "Siebel Systems"
+    },
+    {
+      "counterparty": "Temposoft"
+    },
+    {
+      "counterparty": "OctetString"
+    },
+    {
+      "counterparty": "Thor Technologies"
+    },
+    {
+      "counterparty": "Innobase"
+    },
+    {
+      "counterparty": "G-Log"
+    },
+    {
+      "counterparty": "I-flex Solutions"
+    },
+    {
+      "counterparty": "Context Media"
+    },
+    {
+      "counterparty": "Profit Logic"
+    },
+    {
+      "counterparty": "Times Ten"
+    },
+    {
+      "counterparty": "Triple"
+    },
+    {
+      "counterparty": "PeopleSoft"
+    },
+    {
+      "counterparty": "Collaxa"
+    },
+    {
+      "counterparty": "Phoas Corporation"
+    },
+    {
+      "counterparty": "SiteWorks"
+    },
+    {
+      "counterparty": "FileFish"
+    },
+    {
+      "counterparty": "Steltor"
+    },
+    {
+      "counterparty": "Netforce Corporation"
+    },
+    {
+      "counterparty": "InDiCast Corporation",
+      "corrected_from": "InDiCast Corporatio"
+    },
+    {
+      "counterparty": "TopLink"
+    },
+    {
+      "counterparty": "Carlton Corporation"
+    },
+    {
+      "counterparty": "ConCentra Corporation"
+    },
+    {
+      "counterparty": "Thinking Machines Corporation"
+    },
+    {
+      "counterparty": "Tinoway"
+    },
+    {
+      "counterparty": "Geodan EDT"
+    },
+    {
+      "counterparty": "E-Travel"
+    },
+    {
+      "counterparty": "Treasury Services Corporation"
+    },
+    {
+      "counterparty": "Clear Thinking Technology"
+    },
+    {
+      "counterparty": "IRI Software"
+    },
+    {
+      "counterparty": "Rdb division of Digital Equipment Corporation",
+      "corrected_from": "Rob Division Of Digital EquipmentCorporation"
+    }
+  ],
+  "acquisitions_note": "Names only (no dates). Many predate 2001 or were too small to be disclosed in SEC filings; recall should be read against deals Oracle actually described in its filings.",
+  "events": [
+    {
+      "counterparty": "Oracle Financial Services Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "The Agile Company",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "add insights.b",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Verenia",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Cerner",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "GloriaFood",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "CrowdTwist",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Talari Networks",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "DataFox",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "goBalto",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Indize",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Data Science",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Volcado",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Grapeshot",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "OxygenSystems",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "SparkineData",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Zenedge",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Aconex",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Moat",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Wercker",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Apiary",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Dyn",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Palerra",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "LogFire",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "NetSuite",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Opower",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Textura",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Crosswise",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Ravello Systems",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "AddThis",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "StackEngine",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Maxymiser",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Cloudmonkey",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Datalogix",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Front Porch Digital",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "TOA Technologies",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Micros Systems",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "LiveLOOK",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "GreenBytes",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "BlueKai",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Corente",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Responsys",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Nirvanix",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Bitzer Mobile",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "BigMachines",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Compendium",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Tekelec",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Nimbula",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Acme Packet",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Eloqua",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "DataRaker",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Instantis",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "SelectMind",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Xsigo Systems",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Skire",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Involver",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Collective Intellect",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Virtue",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "ClearTrial",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Taleo",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "RightNow Technologies",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Endeca",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "GoAhead Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "InQuira",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Ksplice",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "FatWire Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Pillar Data Systems",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Datanomic",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Ndevr",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Art Technology Group",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Prepaid Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Market2lead",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Secemo",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "PhaseForward",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "AmberPoint",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Convergin",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Sun Microsystems",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Silver Creek Systems",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "SOPHOI",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "HyperRoll",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "GoldenGate Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Conformia",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Virtual Iron Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Relsys International",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Haley (RuleBurst Holdings)",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Advanced Visual Technology",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Primavera",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Skywire Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "AdminServe",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "BEA Systems",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Captovation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Moniforce",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Bridgestream",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Bharosa, Inc",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Agile Software Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Lodestar Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Hyperion Solutions Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Tangosol Inc",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Stellent Inc",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "SPL WorldGroup",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Sonopsis",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "MetaSolv",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Demantra",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Telephony@Work",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Net4Cal",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Portal Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "HotSip",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Sleepycat Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "360Commerce",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Siebel Systems",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Temposoft",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "OctetString",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Thor Technologies",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Innobase",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "G-Log",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "I-flex Solutions",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Context Media",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Profit Logic",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Times Ten",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Triple",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "PeopleSoft",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Collaxa",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Phoas Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "SiteWorks",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "FileFish",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Steltor",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Netforce Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "InDiCast Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "TopLink",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Carlton Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "ConCentra Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Thinking Machines Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Tinoway",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Geodan EDT",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "E-Travel",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Treasury Services Corporation",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Clear Thinking Technology",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "IRI Software",
+      "type": "acquisition"
+    },
+    {
+      "counterparty": "Rdb division of Digital Equipment Corporation",
+      "type": "acquisition"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+name: SEC semantic research validation
+
+on:
+  pull_request:
+    paths:
+      - "code/parsers/sec_transaction_context_v*.py"
+      - "code/eval/replay_portable_sec_corpus.py"
+      - "code/helix_ma.py"
+      - "code/sec_corpus_issuer.py"
+      - "tests/test_helix_ma_fetch_completeness.py"
+      - "tests/test_helix_ma_end_to_end.py"
+      - "tests/test_helix_company_root_resolution.py"
+      - "tests/test_sec_transaction_context_v*.py"
+      - "tests/test_portable_sec_corpus_replay.py"
+      - ".github/workflows/sec-semantic-research.yml"
+  push:
+    branches:
+      - "eval/sec-semantic-recall-pilot"
+    paths:
+      - "code/parsers/sec_transaction_context_v*.py"
+      - "code/eval/replay_portable_sec_corpus.py"
+      - "tests/test_sec_transaction_context_v*.py"
+      - "tests/test_portable_sec_corpus_replay.py"
+      - ".github/workflows/sec-semantic-research.yml"
+  workflow_dispatch:
+
+jobs:
+  offline-research-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install spaCy and trained English model
+        run: |
+          python -m pip install tldextract beautifulsoup4 lxml ijson pyahocorasick "spacy>=3.8,<3.9" pytest
+          python -m spacy download en_core_web_sm
+          python - <<'PY'
+          import spacy
+          nlp = spacy.load("en_core_web_sm")
+          assert "parser" in nlp.pipe_names
+          print("spaCy", spacy.__version__, "model", nlp.meta.get("version"))
+          PY
+      - name: Run offline context, fetch, identity and portable tests
+        run: |
+          python -m unittest discover -s tests -p 'test_sec_transaction_context_v*.py' -v
+          python -m unittest discover -s tests -p 'test_portable_sec_corpus_replay.py' -v
+          python -m unittest discover -s tests -p 'test_helix_ma_fetch_completeness.py' -v
+          python tests/test_helix_company_root_resolution.py
+      - name: Inspect end-to-end archived-issuer smoke report
+        run: python -m pytest -q -s tests/test_helix_ma_end_to_end.py
+      - name: Run full repository pytest suite
+        run: |
+          python -m pytest -q tests

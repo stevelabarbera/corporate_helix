@@ -1,0 +1,65 @@
+{
+  "company": "Signet Jewelers Limited",
+  "ex21_filings_archived": 17,
+  "ex21_filings_parsed": 17,
+  "ex21_years": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "not_archived": [],
+  "lists": [
+    {
+      "list": "exhibit21_older_user_copy",
+      "gold": 17,
+      "matched_filing": {
+        "filing_date": "2011-03-30",
+        "form": "10-K",
+        "accession": "0001193125-11-082150",
+        "filename": "dex211.htm",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/832988/000119312511082150/dex211.htm"
+      },
+      "parsed_rows": 17,
+      "found": 17,
+      "recall": 1.0,
+      "precision": 1.0,
+      "union_found": 17,
+      "missing": [],
+      "extra_in_filing": []
+    },
+    {
+      "list": "exhibit21_newer_user_copy",
+      "gold": 18,
+      "matched_filing": {
+        "filing_date": "2023-03-16",
+        "form": "10-K",
+        "accession": "0000832988-23-000032",
+        "filename": "fy23q410kexhibit211.htm",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/832988/000083298823000032/fy23q410kexhibit211.htm"
+      },
+      "parsed_rows": 19,
+      "found": 18,
+      "recall": 1.0,
+      "precision": 0.9474,
+      "union_found": 18,
+      "missing": [],
+      "extra_in_filing": [
+        "Signet UK Finance plc"
+      ]
+    }
+  ]
+}
