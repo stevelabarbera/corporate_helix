@@ -382,6 +382,7 @@ def main():
         "issuer": {"cik": cik, "sec_name": issuer["sec_name"], "tickers": issuer["tickers"],
                    "former_names": issuer["other_edgar_names"], "resolved_by": look["rule"]},
         "run": stats,
+        "completeness_definition": "Archived SEC filing/document processing coverage only; does not measure whether all M&A transactions were discovered or verified.",
         "complete": (corpus["summary"]["dispositions"].get("PENDING_ANALYSIS", 0) == 0
                      and stats.get("fetch", {}).get("pending_filings", 0) == 0
                      and stats.get("fetch", {}).get("deferred_documents", 0) == 0),
@@ -407,8 +408,8 @@ def main():
     build(report, out / "report_data")
 
     print()
-    state = ("COMPLETE" if report["complete"] else
-             f"COMPLETE for deal-bearing forms ({stats['fetch']['tier3_pending']} low-yield filings, e.g. Form 4, not fetched)"
+    state = ("CORPUS COMPLETE (not acquisition recall)" if report["complete"] else
+             f"CORPUS COMPLETE for deal-bearing forms ({stats['fetch']['tier3_pending']} low-yield filings, e.g. Form 4, not fetched; recall unverified)"
              if report["complete_for_deal_forms"] else "PARTIAL: rerun to continue")
     print(f"{issuer['sec_name']} (CIK {cik})  —  {state}")
     s = corpus["summary"]
