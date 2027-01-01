@@ -5,6 +5,9 @@ on:
     paths:
       - "code/parsers/sec_transaction_context_v*.py"
       - "code/eval/replay_portable_sec_corpus.py"
+      - "code/helix_ma.py"
+      - "code/sec_corpus_issuer.py"
+      - "tests/test_helix_ma_fetch_completeness.py"
       - "tests/test_sec_transaction_context_v*.py"
       - "tests/test_portable_sec_corpus_replay.py"
       - ".github/workflows/sec-semantic-research.yml"
@@ -34,7 +37,7 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Install spaCy and trained English model
         run: |
-          python -m pip install "spacy>=3.8,<3.9"
+          python -m pip install -e . "spacy>=3.8,<3.9"
           python -m spacy download en_core_web_sm
           python - <<'PY'
           import spacy
@@ -42,7 +45,8 @@ jobs:
           assert "parser" in nlp.pipe_names
           print("spaCy", spacy.__version__, "model", nlp.meta.get("version"))
           PY
-      - name: Run offline transaction V1–V3 and portable corpus tests
+      - name: Run offline context, portable and fetch-completeness tests
         run: |
           python -m unittest discover -s tests -p 'test_sec_transaction_context_v*.py' -v
           python -m unittest discover -s tests -p 'test_portable_sec_corpus_replay.py' -v
+          python -m unittest discover -s tests -p 'test_helix_ma_fetch_completeness.py' -v
