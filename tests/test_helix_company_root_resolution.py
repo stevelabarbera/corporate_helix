@@ -111,7 +111,7 @@ def run_cli(lei, rr, *extra):
     )
 
 
-def test_company_only_resolves_then_expands():
+def test_partial_company_name_requires_review_despite_shared_parent():
     with tempfile.TemporaryDirectory() as d:
         lei, rr, lc, rc = make_dbs(Path(d))
         add_entity(lc, "A", "NTT DATA ALPHA")
@@ -122,11 +122,13 @@ def test_company_only_resolves_then_expands():
         lc.commit(); rc.commit(); lc.close(); rc.close()
 
         p = run_cli(lei, rr, "--company", "NTT")
-        assert p.returncode == 0, p.stdout + p.stderr
-        assert "ROOT CORPORATION" in p.stdout
-        assert "LEI          : R" in p.stdout
-        assert "NTT DATA ALPHA" in p.stdout
-        assert "NTT DATA BETA" in p.stdout
+        # A common graph parent is not a legal-entity identity anchor.
+        # "NTT" is only a partial/abbreviated match, so the conservative
+        # identity contract requires review rather than automatic expansion.
+        assert p.returncode == 2, p.stdout + p.stderr
+        assert "REVIEW_REQUIRED" in p.stdout
+        assert "Root identity was not safe to select automatically." in p.stdout
+        assert "LEI          : R" not in p.stdout
         print("PASS test_company_only_resolves_then_expands")
 
 
@@ -163,7 +165,7 @@ def test_ambiguous_graph_refuses_auto_selection():
 
 if __name__ == "__main__":
     suite = [
-        test_company_only_resolves_then_expands,
+        test_partial_company_name_requires_review_despite_shared_parent,
         test_explicit_lei_override_still_works,
         test_ambiguous_graph_refuses_auto_selection,
     ]
