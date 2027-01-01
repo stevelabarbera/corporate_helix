@@ -114,3 +114,14 @@ def test_archived_company_to_review_only_demo_report(tmp_path, monkeypatch, caps
         assert p.is_file(), name
         assert "rows" in json.loads(p.read_text()), name
     assert "report:" in capsys.readouterr().out
+    print("HELIX_SMOKE_REPORT " + json.dumps({
+        "issuer": report["issuer"]["sec_name"],
+        "archived_documents": report["corpus_summary"]["documents"],
+        "dispositions": report["corpus_summary"]["dispositions"],
+        "candidate_tiers": report["corpus_summary"]["candidate_tiers"],
+        "transactions": [{"target": t["target"], "status": t["status"],
+                          "date": t["transaction_date"]}
+                         for t in report["transactions"]],
+        "complete": report["complete"],
+        "exhibit21_entities": len(report["exhibit21"]["latest_entities"]),
+    }, ensure_ascii=False))
