@@ -79,9 +79,10 @@ def coverage_totals(rows):
     }
 
 
-def fetch_resolved(row, *, retry_not_found=False, retry_failed=False):
+def fetch_resolved(row, *, retry_not_found=False, retry_failed=False, include_deferred=True):
+    """Count deferrals as resolved only for explicitly fast/inventory-only fetches."""
     states = row["document_states"]
-    resolved = (row["ready_documents"] + states.get("DEFERRED_NON_TEXT", 0) +
+    resolved = (row["ready_documents"] + (states.get("DEFERRED_NON_TEXT", 0) if include_deferred else 0) +
                 (0 if retry_not_found else states.get("NOT_FOUND", 0)) +
                 (0 if retry_failed else states.get("FAILED", 0)))
     return (row["listing_status"] == "ENUMERATED" and row["documents"] > 0
