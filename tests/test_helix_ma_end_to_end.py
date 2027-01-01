@@ -105,6 +105,8 @@ def test_archived_company_to_review_only_demo_report(tmp_path, monkeypatch, caps
     assert report["transactions"], "Expected at least one research acquisition"
     assert all(t.get("status") for t in report["transactions"])
     assert report["complete"]
+    assert "not" in report["completeness_definition"].lower()
+    assert "acquisition recall" not in report["completeness_definition"].lower() or "not" in report["completeness_definition"].lower()
     assert not report.get("asm_scope_authorized", False)
     assert all(not m.get("asm_scope_authorized", False)
                for t in report["transactions"] for m in t["mentions"])
@@ -113,7 +115,9 @@ def test_archived_company_to_review_only_demo_report(tmp_path, monkeypatch, caps
         p = out / cik / "report_data" / f"{name}.json"
         assert p.is_file(), name
         assert "rows" in json.loads(p.read_text()), name
-    assert "report:" in capsys.readouterr().out
+    stdout = capsys.readouterr().out
+    assert "CORPUS COMPLETE (not acquisition recall)" in stdout
+    assert "report:" in stdout
     print("HELIX_SMOKE_REPORT " + json.dumps({
         "issuer": report["issuer"]["sec_name"],
         "archived_documents": report["corpus_summary"]["documents"],
