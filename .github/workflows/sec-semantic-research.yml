@@ -8,6 +8,7 @@ on:
       - "code/helix_ma.py"
       - "code/sec_corpus_issuer.py"
       - "tests/test_helix_ma_fetch_completeness.py"
+      - "tests/test_helix_company_root_resolution.py"
       - "tests/test_sec_transaction_context_v*.py"
       - "tests/test_portable_sec_corpus_replay.py"
       - ".github/workflows/sec-semantic-research.yml"
@@ -45,8 +46,9 @@ jobs:
           assert "parser" in nlp.pipe_names
           print("spaCy", spacy.__version__, "model", nlp.meta.get("version"))
           PY
-      - name: Run offline context, portable and fetch-completeness tests
+      - name: Run offline context, fetch, identity and portable tests
         run: |
           python -m unittest discover -s tests -p 'test_sec_transaction_context_v*.py' -v
           python -m unittest discover -s tests -p 'test_portable_sec_corpus_replay.py' -v
           python -m unittest discover -s tests -p 'test_helix_ma_fetch_completeness.py' -v
+          python tests/test_helix_company_root_resolution.py
